@@ -143,6 +143,11 @@ svg.i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:0 0 auto}
 body.busy .top:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:load 1.1s linear infinite}
 @keyframes load{from{background-position:-40% 0}to{background-position:140% 0}}
 p{margin:.5em 0}
+.sw{position:relative;width:54px;height:32px;flex:0 0 54px;border-radius:999px;border:0;background:rgba(58,10,22,.18);cursor:pointer;transition:background .2s}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:left .2s}
+.sw.on{background:linear-gradient(180deg,var(--wine2),var(--wine))}
+.sw.on:after{left:25px}
+.sw[disabled]{opacity:.5}
 </style>
 </head>
 <body>
@@ -168,7 +173,7 @@ p{margin:.5em 0}
 <div id="toast"></div>
 <script>
 'use strict';
-const APP_VER = '1.2.0';
+const APP_VER = '1.3.0';
 const DATA_URL = () => `https://raw.githubusercontent.com/juliomcm-tech/mister-pro/dados/pro.json?t=${Date.now()}`;
 const MI_URL = () => `https://raw.githubusercontent.com/juliomcm-tech/mister-mi/data/mercado.json?t=${Date.now()}`;
 const $ = s => document.querySelector(s);
@@ -213,6 +218,8 @@ const ICP = {
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   check: '<path d="M5 12l5 5 9-10"/>',
   minus: '<path d="M5 12h14"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
   save: '<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>'
 };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICP[n] || ''}</svg>`;
@@ -329,7 +336,7 @@ async function aplicarVersao() {
 }
 function viewInicio() {
   const B = D.banca, F = D.fiscal, fut = jogosFut(), val = fut.filter(temValor);
-  return `${updBanner()}${installBanner()}
+  return `${updBanner()}${installBanner()}${notifBanner()}
   <div class="pn hero">${FACE('face', 1)}<span class="tag">Banca simulada</span>
     <div class="big"><b>${eur(B.atual).replace(' €', '')}</b> €</div>
     <div class="sub">Começou com ${eur(B.inicio)}. Só aposta quando a Betano paga acima do preço justo da Pinnacle.</div>
@@ -464,11 +471,11 @@ function fiscalHistPanel() {
 }
 function viewMais() {
   return `<div class="tiles">
+    <div class="tile" onclick="abrirDefs()">${ic('gear')}<b>Definições e notificações</b></div>
     <div class="tile" onclick="openHow()">${ic('info')}<b>Como funciona</b></div>
     <div class="tile" onclick="openUso()">${ic('clock')}<b>Pedidos do mês</b></div>
     <div class="tile" onclick="doInstall()">${ic('phone')}<b>Instalar app</b></div>
     <div class="tile" onclick="exportar()">${ic('download')}<b>Exportar dados</b></div>
-    <div class="tile" onclick="go('fiscal')">${ic('scale')}<b>Fiscal</b></div>
     <div class="tile" onclick="refresh()">${ic('refresh')}<b>Atualizar</b></div></div>
   <div class="pn small muted" style="text-align:center">Mister Pro v${APP_VER} · preço justo: Pinnacle via OddsPapi · resultados: ESPN<br>Simulação: sem dinheiro real e sem ligação à Betano. +18 · Joga com responsabilidade.<br>© 2026 Júlio Melo</div>`;
 }
@@ -493,6 +500,55 @@ function exportar() {
 function openSheet(title, html, short) { const b = $('#sheetBox'); b.className = 'box' + (short ? ' short' : ''); b.innerHTML = `<div class="sh"><h3>${title}</h3><button class="x" onclick="closeSheet()" aria-label="Fechar">${ic('x')}</button></div>${html}`; $('#sheet').classList.add('on'); b.scrollTop = 0; }
 function closeSheet() { $('#sheet').classList.remove('on'); }
 
+/* notificações (Web Push): a inscrição vai para uma caixa do ntfy.sh e o robô recolhe-a; só o robô tem a chave para enviar */
+const VAPID_PUBLIC = 'BL2JK8rFxzOlIUZ095Vir_37EnBljV-aefLen5KO1bbrU66nhRgFVjwX-dcnWyy0daGA47LoFrTvFfXcqrU3RVE';
+const CAIXA = 'https://ntfy.sh/mister-pro-jmcm-inscricoes-7f3k9q';
+const b64u = x => { const p = '='.repeat((4 - x.length % 4) % 4), b = atob((x + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+const pushOK = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+let NOTIF = 'off';
+async function notifEstado() {
+  if (!pushOK()) return (NOTIF = 'sem');
+  try { const R = await navigator.serviceWorker.getRegistration(); const s = R && await R.pushManager.getSubscription(); NOTIF = s && Notification.permission === 'granted' ? 'on' : Notification.permission === 'denied' ? 'negado' : 'off'; } catch (e) { NOTIF = 'off'; }
+  return NOTIF;
+}
+async function ligarNotif() {
+  if (!pushOK()) return toast(isIOS() ? 'No iPhone: instala primeiro a app no ecrã principal' : 'Este navegador não suporta notificações');
+  if (isIOS() && !isStandalone()) return toast('No iPhone: instala primeiro a app no ecrã principal (Partilhar → Adicionar ao ecrã principal)');
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') { toast('Sem autorização para notificações'); await notifEstado(); return openDefs(); }
+  try {
+    const R = await navigator.serviceWorker.ready;
+    const sub = (await R.pushManager.getSubscription()) || await R.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUBLIC) });
+    const r = await fetch(CAIXA, { method: 'POST', body: JSON.stringify({ sub: sub.toJSON(), t: Date.now() }) });
+    if (!r.ok) throw new Error('caixa ' + r.status);
+    LS.set('notif', { on: 1, t: Date.now() });
+    R.showNotification('Mister Pro', { body: 'Teste: as notificações neste telemóvel funcionam ✅', icon: 'icon-192.png', tag: 'pro-teste' });
+    toast('Notificações ligadas');
+  } catch (e) { toast('Não consegui ligar as notificações (sem rede?)'); }
+  await notifEstado(); openDefs(); render();
+}
+async function desligarNotif() {
+  try { const R = await navigator.serviceWorker.getRegistration(); const sub = R && await R.pushManager.getSubscription(); if (sub) { fetch(CAIXA, { method: 'POST', body: JSON.stringify({ off: sub.endpoint }) }).catch(() => {}); await sub.unsubscribe(); } } catch (e) {}
+  LS.set('notif', { on: 0, t: Date.now() }); toast('Notificações desligadas'); await notifEstado(); openDefs(); render();
+}
+async function testeNotif() { try { const R = await navigator.serviceWorker.ready; R.showNotification('Mister Pro', { body: 'Teste: está tudo a funcionar ✅', icon: 'icon-192.png', tag: 'pro-teste' }); } catch (e) { toast('Não consegui mostrar o teste'); } }
+function openDefs() {
+  const on = NOTIF === 'on', n = LS.get('notif', {});
+  openSheet('Definições', `<div class="pn"><div class="row" style="gap:12px"><span style="color:var(--wine);font-size:1.4rem">${ic('bell')}</span><div style="flex:1;min-width:0"><b>Notificações</b><br><span class="small muted">Aviso quando o Pro aposta e quando saem os resultados.</span></div>
+    <button class="sw ${on ? 'on' : ''}" ${NOTIF === 'sem' ? 'disabled' : ''} onclick="${on ? 'desligarNotif()' : 'ligarNotif()'}" aria-label="Notificações"></button></div>
+    <div class="div"></div><div class="small">${NOTIF === 'sem' ? (isIOS() ? 'No iPhone as notificações só funcionam com a app instalada no ecrã principal (iOS 16.4 ou mais recente).' : 'Este navegador não suporta notificações.')
+      : NOTIF === 'negado' ? 'As notificações estão bloqueadas para este site. Ativa-as nas definições do navegador (cadeado ao lado do endereço → Notificações) e volta aqui.'
+      : on ? `✅ Ligadas neste telemóvel${n.t ? ' desde ' + new Date(n.t).toLocaleString('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''}. O robô fica a saber na próxima ronda (no máximo 8 h) e manda o aviso «Notificações ligadas».`
+      : 'Desligadas. Toca no botão para ligar: o telemóvel pede autorização.'}</div>
+    ${on ? `<button class="btn full" style="margin-top:10px" onclick="testeNotif()">${ic('bell')} Enviar notificação de teste</button>` : ''}</div>
+  <div class="pn small muted">O robô passa às 1h, 9h, 13h e 17h. Os avisos chegam mesmo com a app fechada. Só recebes avisos de apostas (simulação) e resultados — nada de publicidade.</div>`, true);
+}
+async function abrirDefs() { await notifEstado(); openDefs(); }
+function notifBanner() {
+  if (NOTIF !== 'off' || LS.get('notifHide', 0) || (isIOS() && !isStandalone())) return '';
+  return `<div class="pn inst"><span style="color:var(--wine)">${ic('bell')}</span><div class="t"><b>Avisos do Mister Pro</b><small>Recebe uma notificação quando ele apostar.</small></div><button class="btn fill sm" onclick="ligarNotif()">Ligar</button><button class="x" onclick="LS.set('notifHide',1);render()" aria-label="Fechar">${ic('x')}</button></div>`;
+}
+
 /* instalar como app */
 let DEFER_INSTALL = null;
 const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
@@ -514,7 +570,7 @@ $('#btnRefresh').innerHTML = ic('refresh');
 document.querySelectorAll('[data-ic]').forEach(el => { el.outerHTML = ic(el.dataset.ic); });
 { const h = location.hash.slice(1); if (VIEWS.includes(h)) VIEW = h; }
 window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (VIEWS.includes(v) && v !== VIEW) { VIEW = v; render(); } });
-render(); refresh();
+render(); refresh(); notifEstado().then(() => { if (VIEW === 'inicio') render(); });
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>

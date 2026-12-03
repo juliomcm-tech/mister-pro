@@ -3,8 +3,10 @@ name: Mister Pro (robô)
 # ~215 pedidos por mês dos 250 grátis; o robô corta a ronda da tarde se o mês apertar.
 on:
   schedule:
-    - cron: '7 9 * * *'
-    - cron: '7 17 * * *'
+    - cron: '7 9 * * *'     # manhã
+    - cron: '7 17 * * *'    # tarde
+    - cron: '7 1 * * *'     # conferir (sem pedidos): resultados, símbolos e notificações
+    - cron: '7 13 * * *'    # conferir (sem pedidos)
   workflow_dispatch:
     inputs:
       modo: { description: 'manha, tarde ou conferir (conferir não gasta pedidos)', default: 'conferir' }
@@ -21,6 +23,8 @@ jobs:
         with: { node-version: 22 }
       - name: Testes
         run: node --test tests/*.test.mjs
+      - name: Biblioteca das notificações
+        run: npm i --no-save --no-audit --no-fund web-push@3
       - name: Buscar dados
         run: |
           if git ls-remote --exit-code --heads origin dados >/dev/null; then
@@ -31,10 +35,14 @@ jobs:
       - name: Correr
         env:
           ODDSPAPI_KEY: '${{ secrets.ODDSPAPI_KEY }}'
+          VAPID_PRIVATE: '${{ secrets.VAPID_PRIVATE }}'
           DADOS: dados
         run: |
           MODO="${{ github.event.inputs.modo }}"
-          if [ -z "$MODO" ]; then H=$(date -u +%H); if [ "$H" -ge 14 ]; then MODO=tarde; else MODO=manha; fi; fi
+          case "${{ github.event.schedule }}" in
+            '7 9 * * *') MODO=manha ;; '7 17 * * *') MODO=tarde ;; '7 1 * * *'|'7 13 * * *') MODO=conferir ;;
+          esac
+          [ -z "$MODO" ] && MODO=conferir
           node robo/pro.mjs "$MODO"
       - name: Guardar
         run: |

@@ -4,7 +4,8 @@
    conferir: nenhum pedido — só resultados e símbolos (ESPN)
    Guarda tudo em dados/ (ramo «dados»): estado.json (memória do robô) e pro.json (o que a app lê). */
 import fs from 'node:fs';
-import { LIGAS, LOTES, CASAS, valores, analisar, casa, escolher, stake, banca, acharEspn, COND, REGRA, r4, r2, chaveNome } from './lib.mjs';
+import { notificar } from './notificar.mjs';
+import { SEL_NOME, LIGAS, LOTES, CASAS, valores, analisar, casa, escolher, stake, banca, acharEspn, COND, REGRA, r4, r2, chaveNome } from './lib.mjs';
 
 const MODO = ['tarde', 'conferir'].includes(process.argv[2]) ? process.argv[2] : 'manha';   // conferir: sem pedidos à OddsPapi (só ESPN)
 const K = process.env.ODDSPAPI_KEY, B = 'https://api.oddspapi.io/v4', DIR = process.env.DADOS || 'dados';
@@ -15,6 +16,8 @@ const ler = (f, d) => { try { return JSON.parse(fs.readFileSync(`${DIR}/${f}`, '
 const E = ler('estado.json', {});
 E.jogos = E.jogos || {}; E.logos = E.logos || {}; E.apostas = E.apostas || []; E.nomes = E.nomes || {}; E.uso = E.uso || {}; E.dias = E.dias || {}; E.notas = [];
 const nota = s => { console.log(s); E.notas.push(s); };
+const EV = { novas: [], fechadas: [] };
+const selTxt = a => a.sel === '1' ? `${a.casa} ganha` : a.sel === '2' ? `${a.fora} ganha` : a.sel === '1X' ? `${a.casa} ou empate` : a.sel === 'X2' ? `${a.fora} ou empate` : a.sel === 'X' ? 'Empate' : a.sel === '12' ? 'Não há empate' : SEL_NOME[a.sel];
 
 let n = 0;
 const get = async (p, q = {}) => {
@@ -82,7 +85,7 @@ function apostar() {
     const e = escolher(j, agora); if (!e) return;
     const s = Math.min(stake(B0.atual, e.odd, e.p), r2(livre)); if (!(s >= REGRA.minAposta)) return;
     livre -= s; feitas++;
-    E.apostas.push({ fx: j.id, t: j.t, liga: j.liga, casa: j.casa, fora: j.fora, sel: e.sel, odd: e.odd, bk: e.bk, p: r4(e.p), val: e.val, stake: s, quando: new Date().toISOString() });
+    EV.novas.push(E.apostas[E.apostas.push({ fx: j.id, t: j.t, liga: j.liga, casa: j.casa, fora: j.fora, sel: e.sel, odd: e.odd, bk: e.bk, p: r4(e.p), val: e.val, stake: s, quando: new Date().toISOString() }) - 1]);
   });
   if (feitas) nota(`apostas novas (simulação): ${feitas}`);
 }
@@ -134,7 +137,7 @@ async function conferir() {
   for (const a of pend) {
     const j = E.jogos[a.fx]; let res = j && Array.isArray(j.res) ? j.res : null;
     if (!res) { const r = await resultado(a.liga, a.casa, a.fora, a.t); if (r && r.fim) res = [r.i, r.j]; }
-    if (res) { a.res = COND[a.sel](res[0], res[1]) ? 'ganhou' : 'perdeu'; a.placar = res.join('-'); fechadas++; }
+    if (res) { a.res = COND[a.sel](res[0], res[1]) ? 'ganhou' : 'perdeu'; a.placar = res.join('-'); fechadas++; EV.fechadas.push(a); }
     else if (Date.parse(a.t) < agora - 5 * 864e5) { a.res = 'anulada'; a.placar = 'sem resultado'; }
   }
   if (pend.length) nota(`apostas conferidas: ${fechadas} de ${pend.length}`);
@@ -210,5 +213,6 @@ function publicar() {
 
 try { if (MODO !== 'conferir') await recolher(); } catch (e) { nota('recolha parou: ' + e.message); }
 try { apostar(); fecho(); await conferir(); await simbolos(); arquivar(); resumoDias(); arrumar(); } catch (e) { nota('erro: ' + e.message); }
+try { await notificar(DIR, EV, selTxt, nota); } catch (e) { nota('notificações: ' + e.message); }
 publicar();
 console.log(`pedidos nesta ronda: ${n} · este mês: ${E.uso[mes] || 0}`);

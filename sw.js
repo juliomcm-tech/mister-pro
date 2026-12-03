@@ -2,7 +2,7 @@
    - a app (index.html): rede primeiro; sem rede → a guardada
    - ícones, manifesto, imagens e tipo de letra: guardados
    - dados do robô (raw.githubusercontent.com): nunca guardados aqui (a app guarda a última cópia) */
-const VERSION = 'pro-v1.2.0';
+const VERSION = 'pro-v1.3.0';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './boneco.webp', './cara.webp', './outfit.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('pro-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -16,4 +16,18 @@ self.addEventListener('fetch', e => {
     return;
   }
   e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
+});
+
+/* notificações enviadas pelo robô */
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data && e.data.text() }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'Mister Pro', { body: d.body || '', icon: 'icon-192.png', tag: d.tag || 'pro', renotify: true, data: { url: d.url || './' } }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
+  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(L => {
+    for (const c of L) if (c.url.startsWith(self.registration.scope)) { c.navigate(url).catch(() => {}); return c.focus(); }
+    return clients.openWindow(url);
+  }));
 });
