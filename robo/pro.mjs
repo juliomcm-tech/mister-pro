@@ -1,0 +1,157 @@
+/* Mister Pro — robô (simulação, sem dinheiro real).
+   manhã: nomes dos jogos + odds da Pinnacle e da Betano em 10 ligas (5 pedidos)
+   tarde: só a Pinnacle, para o preço de fecho (2 pedidos)
+   Guarda tudo em dados/ (ramo «dados»): estado.json (memória do robô) e pro.json (o que a app lê). */
+import fs from 'node:fs';
+import { LIGAS, LOTES, analisar, casa, escolher, stake, banca, acharEspn, COND, REGRA, r4, r2 } from './lib.mjs';
+
+const MODO = process.argv[2] === 'tarde' ? 'tarde' : 'manha';
+const K = process.env.ODDSPAPI_KEY, B = 'https://api.oddspapi.io/v4', DIR = process.env.DADOS || 'dados';
+const LIMITE_MES = 240, RESERVA_TARDE = 215;             // a tarde é a primeira a ser cortada se o mês apertar
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const agora = Date.now(), mes = new Date().toISOString().slice(0, 7);
+const ler = (f, d) => { try { return JSON.parse(fs.readFileSync(`${DIR}/${f}`, 'utf8')); } catch (e) { return d; } };
+const E = ler('estado.json', {});
+E.jogos = E.jogos || {}; E.apostas = E.apostas || []; E.nomes = E.nomes || {}; E.uso = E.uso || {}; E.dias = E.dias || {}; E.notas = [];
+const nota = s => { console.log(s); E.notas.push(s); };
+
+let n = 0;
+const get = async (p, q = {}) => {
+  if ((E.uso[mes] || 0) >= LIMITE_MES) throw new Error(`limite do mês atingido (${LIMITE_MES} pedidos)`);
+  if (n) await sleep(2100);                                  // a OddsPapi limita a velocidade por endpoint
+  n++; E.uso[mes] = (E.uso[mes] || 0) + 1;
+  const u = new URL(B + p); Object.entries({ ...q, apiKey: K }).forEach(([k, v]) => u.searchParams.set(k, v));
+  const r = await fetch(u); const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) {}
+  if (!r.ok) throw new Error(`${p} → ${r.status} ${t.slice(0, 200).replaceAll(K || '§', '***')}`);
+  return j;
+};
+const lista = x => Array.isArray(x) ? x : (x && (x.fixtures || x.data)) || [];
+const dia = k => new Date(agora + k * 864e5).toISOString().slice(0, 10);
+
+async function recolher() {
+  const precisa = MODO === 'manha' ? 5 : 2, usado = E.uso[mes] || 0;
+  if (!K) { nota('sem chave ODDSPAPI_KEY: só confiro resultados'); return; }
+  if (usado + precisa > (MODO === 'tarde' ? RESERVA_TARDE : LIMITE_MES)) { nota(`poupança: ${usado} pedidos este mês, salto a ronda da ${MODO}`); return; }
+  // 1) nomes das equipas (a odds-by-tournaments só traz números)
+  if (MODO === 'manha') {
+    const F = lista(await get('/fixtures', { sportId: 10, from: dia(0), to: dia(3) }));
+    F.forEach(f => { const id = f.fixtureId || f.id; if (id && LIGAS[f.tournamentId]) E.nomes[id] = { c: f.participant1Name, f: f.participant2Name, t: f.startTime, l: f.tournamentId }; });
+    nota(`jogos das 10 ligas nos próximos dias: ${F.filter(f => LIGAS[f.tournamentId]).length}`);
+  }
+  // 2) odds: 1 pedido por casa e por lote de 5 ligas
+  const odds = { pinnacle: {}, 'betano.pt': {} };
+  for (const bk of MODO === 'manha' ? ['pinnacle', 'betano.pt'] : ['pinnacle'])
+    for (const lote of LOTES) lista(await get('/odds-by-tournaments', { tournamentIds: lote, bookmaker: bk })).forEach(fx => { odds[bk][fx.fixtureId] = fx; });
+  // 3) cada jogo ainda por começar
+  let novos = 0, vistos = 0;
+  Object.values(odds.pinnacle).forEach(fx => {
+    const id = fx.fixtureId, t = fx.startTime, nm = E.nomes[id];
+    if (fx.statusId && fx.statusId !== 0) return;
+    if (!(Date.parse(t) > agora)) return;
+    const old = E.jogos[id];
+    if (!nm && !old) return;                                  // sem nomes não se percebe o jogo
+    const betFx = odds['betano.pt'][id];
+    const A = analisar(fx, casa(fx, 'pinnacle'), betFx ? casa(betFx, 'betano.pt') : null); if (!A) return;
+    vistos++;
+    const j = old || { id, t, liga: fx.tournamentId, casa: nm.c, fora: nm.f, abre: A.J, abreEm: new Date().toISOString() };
+    j.t = t; j.J = A.J; j.pin = A.pin; j.mpin = A.mpin; j.visto = new Date().toISOString();
+    if (MODO === 'manha') { j.bet = A.bet; j.mbet = A.mbet; j.val = A.val; j.betEm = new Date().toISOString(); }
+    else if (j.bet) { j.val = {}; Object.keys(j.J).forEach(s => { if (j.bet[s]) j.val[s] = r4(j.bet[s] * j.J[s] - 1); }); }   // odds da Betano da manhã contra o preço novo
+    if (!old) novos++;
+    E.jogos[id] = j;
+  });
+  nota(`${MODO}: ${vistos} jogos com preço justo (${novos} novos), ${n} pedidos`);
+}
+
+/* apostas do Pro: só com a Betano acabada de ler (manhã) */
+function apostar() {
+  if (MODO !== 'manha') return;
+  const B0 = banca(E.apostas); let livre = B0.livre, feitas = 0;
+  Object.values(E.jogos).forEach(j => {
+    if (!j.betEm || Date.now() - Date.parse(j.betEm) > 3600e3) return;
+    if (E.apostas.some(a => a.fx === j.id)) return;
+    const e = escolher(j, agora); if (!e) return;
+    const s = Math.min(stake(B0.atual, e.odd, e.p), r2(livre)); if (!(s >= REGRA.minAposta)) return;
+    livre -= s; feitas++;
+    E.apostas.push({ fx: j.id, t: j.t, liga: j.liga, casa: j.casa, fora: j.fora, sel: e.sel, odd: e.odd, p: r4(e.p), val: e.val, stake: s, quando: new Date().toISOString() });
+  });
+  if (feitas) nota(`apostas novas (simulação): ${feitas}`);
+}
+
+/* preço de fecho: o último preço justo visto antes do jogo */
+function fecho() {
+  E.apostas.forEach(a => { const j = E.jogos[a.fx]; if (j && j.J && j.J[a.sel] && Date.parse(j.visto) > Date.parse(a.quando) && Date.parse(j.visto) < Date.parse(a.t)) a.fecho = j.J[a.sel]; });
+}
+
+/* conferir resultados na ESPN (grátis) */
+async function conferir() {
+  const pend = E.apostas.filter(a => !a.res && Date.parse(a.t) + 2.5 * 3600e3 < agora);
+  const jogosPend = Object.values(E.jogos).filter(j => j.res == null && Date.parse(j.t) + 2.5 * 3600e3 < agora && Date.parse(j.t) > agora - 6 * 864e5);
+  const cache = {};
+  const evs = async (slug, d) => {
+    const k = slug + d; if (cache[k]) return cache[k];
+    try { const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${d}`); cache[k] = r.ok ? ((await r.json()).events || []) : []; } catch (e) { cache[k] = []; }
+    return cache[k];
+  };
+  const resultado = async (liga, casaN, foraN, t) => {
+    const L = LIGAS[liga]; if (!L) return null;
+    const d0 = new Date(Date.parse(t)), ds = [0, -1].map(k => new Date(d0.getTime() + k * 864e5).toISOString().slice(0, 10).replaceAll('-', ''));
+    let ev = []; for (const d of ds) ev = ev.concat(await evs(L.espn, d));
+    return acharEspn(ev, casaN, foraN, t);
+  };
+  for (const j of jogosPend) {
+    const r = await resultado(j.liga, j.casa, j.fora, j.t);
+    if (r && r.fim) j.res = [r.i, r.j];
+    else if (Date.parse(j.t) < agora - 5 * 864e5) j.res = 'sem';
+  }
+  let fechadas = 0;
+  for (const a of pend) {
+    const j = E.jogos[a.fx]; let res = j && Array.isArray(j.res) ? j.res : null;
+    if (!res) { const r = await resultado(a.liga, a.casa, a.fora, a.t); if (r && r.fim) res = [r.i, r.j]; }
+    if (res) { a.res = COND[a.sel](res[0], res[1]) ? 'ganhou' : 'perdeu'; a.placar = res.join('-'); fechadas++; }
+    else if (Date.parse(a.t) < agora - 5 * 864e5) { a.res = 'anulada'; a.placar = 'sem resultado'; }
+  }
+  if (pend.length) nota(`apostas conferidas: ${fechadas} de ${pend.length}`);
+}
+
+/* resumo do dia para o «fiscal»: quanto a Betano cobra */
+function resumoDias() {
+  const D = {};
+  Object.values(E.jogos).forEach(j => {
+    if (!j.bet || j.mbet == null) return;
+    const d = (j.betEm || j.t).slice(0, 10), x = D[d] = D[d] || { jogos: 0, margem: 0, sel: 0, acima0: 0, acima2: 0 };
+    x.jogos++; x.margem += j.mbet; Object.values(j.val || {}).forEach(v => { x.sel++; if (v >= 0) x.acima0++; if (v >= 0.02) x.acima2++; });
+  });
+  Object.entries(D).forEach(([d, x]) => { x.margem = r4(x.margem / x.jogos); E.dias[d] = x; });
+}
+
+function arrumar() {
+  const lim = agora - 8 * 864e5;
+  Object.entries(E.jogos).forEach(([k, j]) => { if (Date.parse(j.t) < lim) delete E.jogos[k]; });
+  Object.entries(E.nomes).forEach(([k, x]) => { if (Date.parse(x.t) < lim) delete E.nomes[k]; });
+  const dk = Object.keys(E.dias).sort(); dk.slice(0, Math.max(0, dk.length - 120)).forEach(k => delete E.dias[k]);
+  Object.keys(E.uso).sort().slice(0, -6).forEach(k => delete E.uso[k]);
+}
+
+function publicar() {
+  const L = id => (LIGAS[id] || {}).n || '';
+  const jogos = Object.values(E.jogos).filter(j => Date.parse(j.t) > agora - 3 * 3600e3 && Date.parse(j.t) < agora + 4 * 864e5)
+    .sort((a, b) => Date.parse(a.t) - Date.parse(b.t))
+    .map(j => ({ id: j.id, t: j.t, liga: L(j.liga), casa: j.casa, fora: j.fora, J: j.J, pin: j.pin, bet: j.bet || null, mbet: j.mbet, mpin: j.mpin, val: j.val || null, betEm: j.betEm || null, visto: j.visto, res: j.res || null }));
+  const tot = Object.values(E.dias).reduce((s, x) => ({ jogos: s.jogos + x.jogos, m: s.m + x.margem * x.jogos, sel: s.sel + x.sel, a0: s.a0 + x.acima0, a2: s.a2 + x.acima2 }), { jogos: 0, m: 0, sel: 0, a0: 0, a2: 0 });
+  const out = {
+    atualizado: new Date().toISOString(), modo: MODO, regra: REGRA,
+    uso: { mes, pedidos: E.uso[mes] || 0, limite: 250 },
+    banca: banca(E.apostas),
+    fiscal: { jogos: tot.jogos, margem: tot.jogos ? r4(tot.m / tot.jogos) : null, selecoes: tot.sel, acima0: tot.a0, acima2: tot.a2, dias: Object.entries(E.dias).sort().slice(-30).map(([d, x]) => ({ d, ...x })) },
+    jogos, apostas: E.apostas.slice(-300).map(a => ({ ...a, liga: L(a.liga) })), notas: E.notas
+  };
+  fs.mkdirSync(DIR, { recursive: true });
+  fs.writeFileSync(`${DIR}/estado.json`, JSON.stringify(E));
+  fs.writeFileSync(`${DIR}/pro.json`, JSON.stringify(out));
+}
+
+try { await recolher(); } catch (e) { nota('recolha parou: ' + e.message); }
+try { apostar(); fecho(); await conferir(); resumoDias(); arrumar(); } catch (e) { nota('erro: ' + e.message); }
+publicar();
+console.log(`pedidos nesta ronda: ${n} · este mês: ${E.uso[mes] || 0}`);

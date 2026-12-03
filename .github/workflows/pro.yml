@@ -1,0 +1,43 @@
+name: Mister Pro (robô)
+# Manhã: odds da Pinnacle e da Betano (5 pedidos). Tarde: só a Pinnacle, para o preço de fecho (2 pedidos).
+# ~210 pedidos por mês dos 250 grátis; o robô corta a ronda da tarde se o mês apertar.
+on:
+  schedule:
+    - cron: '7 9 * * *'
+    - cron: '7 17 * * *'
+  workflow_dispatch:
+    inputs:
+      modo: { description: 'manha ou tarde', default: 'manha' }
+permissions:
+  contents: write
+concurrency: { group: oddspapi, cancel-in-progress: false }
+jobs:
+  robo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Testes
+        run: node --test tests/
+      - name: Buscar dados
+        run: |
+          if git ls-remote --exit-code --heads origin dados >/dev/null; then
+            git fetch -q origin dados:dados && git worktree add -q dados dados
+          else
+            git worktree add -q --orphan -b dados dados
+          fi
+      - name: Correr
+        env:
+          ODDSPAPI_KEY: '${{ secrets.ODDSPAPI_KEY }}'
+          DADOS: dados
+        run: |
+          MODO="${{ github.event.inputs.modo }}"
+          if [ -z "$MODO" ]; then H=$(date -u +%H); if [ "$H" -ge 14 ]; then MODO=tarde; else MODO=manha; fi; fi
+          node robo/pro.mjs "$MODO"
+      - name: Guardar
+        run: |
+          cd dados
+          git config user.name "mister-pro"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "dados $(date -u +%F\ %H:%M)" && git push -q origin dados || echo "nada para guardar"
