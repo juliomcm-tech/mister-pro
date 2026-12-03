@@ -415,7 +415,7 @@ function viewApostas() {
   ${A.length ? boletins(A) : ''}
   <div class="pn">${pnH(`${ic('list')}Todas as apostas`, `${A.length}`)}
     ${A.length ? A.map(a => `<div class="bet"><span class="who" style="--k:${a.res === 'ganhou' ? 'var(--pos)' : a.res === 'perdeu' ? 'var(--neg)' : 'var(--wine)'}">${ic(a.res === 'ganhou' ? 'check' : a.res === 'perdeu' ? 'x' : 'clock')}</span>
-      <div class="m"><div class="t">${esc(selTxt(a.sel, a))} @ ${odd(a.odd)}</div><div class="g">${esc(a.casa)} – ${esc(a.fora)} · ${esc(a.liga)} · ${dayName(dayKey(a.t))} ${hh(a.t)}</div>
+      <div class="m"><div class="t">${esc(selTxt(a.sel, a))} @ ${odd(a.odd)} <span class="tg">${a.bk === 'bwin' ? 'Bwin' : 'Betano'}</span></div><div class="g">${esc(a.casa)} – ${esc(a.fora)} · ${esc(a.liga)} · ${dayName(dayKey(a.t))} ${hh(a.t)}</div>
       <div class="g">justo ${fair(a.p)} · valor ${sgn(a.val)}${a.fecho ? ` · fecho ${fair(a.fecho)}` : ''}${a.placar ? ` · ${esc(a.placar)}` : ''} ${stTag(a)}</div></div>
       <div class="v">${eur(a.stake)}<small>${a.res === 'ganhou' ? '+' + eur(a.stake * (a.odd - 1)) : a.res === 'perdeu' ? '−' + eur(a.stake) : 'aposta'}</small></div></div>`).join('')
     : `<div class="empty">${FACE('face', 1)}<b>Ainda sem apostas.</b><br><span class="small muted">Das ${F.selecoes} odds da Betano que vi, ${F.acima2 ? F.acima2 + ' tinham' : 'nenhuma tinha'} valor suficiente. Um profissional espera.</span></div>`}</div>
@@ -428,7 +428,7 @@ function boletins(A) {
     const first = Math.min(...L.map(a => Date.parse(a.t))), fz = first <= Date.now(), dec = L.filter(a => a.res === 'ganhou' || a.res === 'perdeu');
     const ap = L.reduce((s, a) => s + a.stake, 0), ret = L.reduce((s, a) => s + (a.res === 'ganhou' ? a.stake * a.odd : a.res === 'anulada' ? a.stake : 0), 0);
     return `<div class="pn">${pnH(`${ic('list')}Boletim ${dayKey(Date.now()) === d ? 'de hoje' : new Date(d + 'T12:00').toLocaleDateString('pt-PT', { weekday: 'short', day: 'numeric', month: 'numeric' })}`, fz ? '🔒 congelado' : 'aberto até ao 1.º jogo')}
-      ${L.map(a => `<div class="why"><span>${esc(selTxt(a.sel, a))}<br><span class="small muted">${esc(a.casa)} – ${esc(a.fora)} · ${hh(a.t)}</span></span><b>${odd(a.odd)} ${stTag(a)}</b></div>`).join('')}
+      ${L.map(a => `<div class="why"><span>${esc(selTxt(a.sel, a))}<br><span class="small muted">${esc(a.casa)} – ${esc(a.fora)} · ${hh(a.t)}</span></span><b>${odd(a.odd)} <span class="small muted">${a.bk === 'bwin' ? 'Bwin' : 'Betano'}</span> ${stTag(a)}</b></div>`).join('')}
       <div class="why"><span>Apostado · retorno${dec.length < L.length ? ' (até agora)' : ''}</span><b>${eur(ap)} · ${eur(ret)}</b></div></div>`;
   }).join('');
 }

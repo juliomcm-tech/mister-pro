@@ -70,8 +70,10 @@ export function analisar(fx, pinBk, betBk, outras = {}) {
 export const REGRA = { valMin: 0.02, pMin: 0.20, pMax: 0.95, minAntes: 30, maxHoras: 48, kelly: 0.25, tetoBanca: 0.03, minAposta: 0.5, banca0: 100 };
 export function escolher(j, agora, R = REGRA) {
   const t = Date.parse(j.t); if (!(t > agora + R.minAntes * 60e3) || t > agora + R.maxHoras * 3600e3) return null;
+  // procura em todas as casas em que o Pro pode apostar e fica com a que paga mais acima do justo
   let best = null;
-  Object.entries(j.val || {}).forEach(([s, v]) => { const p = j.J[s]; if (v >= R.valMin && p >= R.pMin && p <= R.pMax && (!best || v > best.val)) best = { sel: s, odd: j.bet[s], p, val: v }; });
+  const ver = (slug, o, val) => Object.entries(val || {}).forEach(([s, v]) => { const p = j.J[s]; if (o && o[s] && v >= R.valMin && p >= R.pMin && p <= R.pMax && (!best || v > best.val)) best = { sel: s, odd: o[s], p, val: v, bk: slug }; });
+  CASAS.filter(c => c.aposta).forEach(c => { if (c.slug === 'betano.pt') ver(c.slug, j.bet, j.val); else { const b = j.bk && j.bk[c.slug]; if (b) ver(c.slug, b.o, b.v); } });
   return best;
 }
 /* quanto apostar: ¼ de Kelly, no máximo 3% da banca */

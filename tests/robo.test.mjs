@@ -20,7 +20,7 @@ test('valor da Betano e escolha do Pro', () => {
   assert.ok(A.val['1'] > 0.02, 'casa a 2.10 contra justo ~1.99 tem valor');
   assert.ok(A.val['O2.5'] < 0);
   const j = { ...A, t: new Date(Date.now() + 5 * 3600e3).toISOString() };
-  const e = escolher(j, Date.now()); assert.equal(e.sel, '1');
+  const e = escolher(j, Date.now()); assert.equal(e.sel, '1'); assert.equal(e.bk, 'betano.pt');
   assert.equal(escolher({ ...j, t: new Date(Date.now() + 10 * 60e3).toISOString() }, Date.now()), null, 'perto do início não aposta');
   const s = stake(100, e.odd, e.p); assert.ok(s >= 0.5 && s <= 3);
 });
@@ -70,7 +70,7 @@ test('robô completo com a rede simulada (manhã, tarde e conferência)', () => 
   assert.equal(pro.apostas.length, 1, 'a tarde não aposta');
   assert.match(pro.jogos[0].lc, /2250/); assert.match(pro.jogos[0].lf, /2247/);
   // poupança: mês quase cheio → tarde salta
-  const E = JSON.parse(fs.readFileSync(path.join(dir, 'estado.json'))); E.uso[new Date().toISOString().slice(0, 7)] = 215; fs.writeFileSync(path.join(dir, 'estado.json'), JSON.stringify(E));
+  const E = JSON.parse(fs.readFileSync(path.join(dir, 'estado.json'))); E.uso[new Date().toISOString().slice(0, 7)] = 210; fs.writeFileSync(path.join(dir, 'estado.json'), JSON.stringify(E));
   assert.match(run('tarde'), /poupança/);
   // o jogo acaba: confere a aposta, guarda no arquivo e publica o resultado
   const E2 = JSON.parse(fs.readFileSync(path.join(dir, 'estado.json'))); const past = new Date(Date.now() - 4 * 3600e3).toISOString();

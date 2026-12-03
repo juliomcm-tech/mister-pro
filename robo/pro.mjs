@@ -8,7 +8,7 @@ import { LIGAS, LOTES, CASAS, valores, analisar, casa, escolher, stake, banca, a
 
 const MODO = ['tarde', 'conferir'].includes(process.argv[2]) ? process.argv[2] : 'manha';   // conferir: sem pedidos à OddsPapi (só ESPN)
 const K = process.env.ODDSPAPI_KEY, B = 'https://api.oddspapi.io/v4', DIR = process.env.DADOS || 'dados';
-const LIMITE_MES = 240, RESERVA_TARDE = 215;             // a tarde é a primeira a ser cortada se o mês apertar
+const LIMITE_MES = 232, RESERVA_TARDE = 210;   // 250 grátis menos uma folga (pedidos de testes/descobertas não entram no contador)             // a tarde é a primeira a ser cortada se o mês apertar
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const agora = Date.now(), mes = new Date().toISOString().slice(0, 7);
 const ler = (f, d) => { try { return JSON.parse(fs.readFileSync(`${DIR}/${f}`, 'utf8')); } catch (e) { return d; } };
@@ -82,7 +82,7 @@ function apostar() {
     const e = escolher(j, agora); if (!e) return;
     const s = Math.min(stake(B0.atual, e.odd, e.p), r2(livre)); if (!(s >= REGRA.minAposta)) return;
     livre -= s; feitas++;
-    E.apostas.push({ fx: j.id, t: j.t, liga: j.liga, casa: j.casa, fora: j.fora, sel: e.sel, odd: e.odd, p: r4(e.p), val: e.val, stake: s, quando: new Date().toISOString() });
+    E.apostas.push({ fx: j.id, t: j.t, liga: j.liga, casa: j.casa, fora: j.fora, sel: e.sel, odd: e.odd, bk: e.bk, p: r4(e.p), val: e.val, stake: s, quando: new Date().toISOString() });
   });
   if (feitas) nota(`apostas novas (simulação): ${feitas}`);
 }
