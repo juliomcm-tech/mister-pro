@@ -1,0 +1,23 @@
+{
+  "name": "Mister Pro · Apostador profissional",
+  "short_name": "Mister Pro",
+  "description": "Simulação de um apostador profissional: preço justo da Pinnacle contra as odds da Betano, e fiscal das seleções do Boss e do Mi.",
+  "lang": "pt-PT",
+  "id": "./",
+  "start_url": "./?source=app#inicio",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#3a0a16",
+  "theme_color": "#3a0a16",
+  "categories": ["sports", "entertainment"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Jogos", "url": "./#jogos", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Fiscal", "url": "./#fiscal", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}

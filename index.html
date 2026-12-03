@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mister Pro · Apostador profissional</title>
+<meta name="theme-color" content="#3a0a16">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="outfit.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Outfit";src:url("outfit.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --ink:#2a0d14; --ink2:#4d2a31; --mut:#7d6268; --mut2:#a8949a;
+  --glass:rgba(255,255,255,.64); --glass2:rgba(255,255,255,.84); --gline:rgba(255,255,255,.92); --gshade:rgba(58,10,22,.18);
+  --wine:#7a1a2c; --wine2:#a3304a; --deep:#3a0a16; --gold:#c9993a; --gold2:#f0d48e; --gold3:#8a6420;
+  --pos:#1e7a46; --neg:#b3263a; --edge2:rgba(58,10,22,.12);
+  --f:'Outfit','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;overflow-x:clip;max-width:100%}
+body{color:var(--ink);font:15px/1.42 var(--f);min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom));background:#f3ece9}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(120% 60% at 80% -10%,rgba(240,212,142,.35),transparent 55%),radial-gradient(90% 50% at 0% 10%,rgba(163,48,74,.9),transparent 60%),linear-gradient(180deg,#5c1523 0%,#3a0a16 30%,#2a0810 46%,#f3ece9 46%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(243,236,233,0) 24%,rgba(243,236,233,.65) 26%,rgba(243,236,233,.94) 36%,#f3ece9 100%)}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--wine)}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+svg.i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:0 0 auto}
+.top{position:sticky;top:0;z-index:20;padding:calc(10px + env(safe-area-inset-top)) 0 4px;background:linear-gradient(180deg,rgba(42,8,16,.85),rgba(42,8,16,.35) 75%,rgba(42,8,16,0));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top .r1{display:flex;align-items:center;gap:10px;max-width:720px;margin:0 auto;padding:0 16px 6px}
+.top .face{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:2px solid var(--gold2);box-shadow:0 4px 10px rgba(0,0,0,.35);overflow:hidden;background:var(--deep)}
+.top .face img{width:100%;height:100%;display:block}
+.brand{min-width:0;font:300 1.55rem/1 var(--f);color:#fff;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.brand b{font-weight:800;color:var(--gold2)}
+.brand small{display:block;font:500 .6rem/1.5 var(--f);letter-spacing:.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(255,255,255,.82);text-transform:uppercase}
+.grow{flex:1}
+.ibtn{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:1px solid rgba(240,212,142,.7);background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.25rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px rgba(0,0,0,.25)}
+.ibtn.spin svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats{display:flex;gap:6px;overflow-x:auto;padding:2px 16px 6px;scrollbar-width:none;max-width:720px;margin:0 auto}
+.stats::-webkit-scrollbar{display:none}
+.st{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border:1px solid rgba(240,212,142,.55);border-radius:999px;padding:4px 11px 4px 8px;font:600 .84rem var(--f);color:#fff;white-space:nowrap;cursor:pointer}
+.st svg{color:var(--gold2)}
+.upd{font:400 .74rem var(--f);color:rgba(255,255,255,.85);padding:0 16px 4px;max-width:720px;margin:0 auto}
+#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:2px;width:min(94vw,560px);padding:6px;border-radius:30px;background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(42,8,16,.28)}
+#nav button{flex:1;position:relative;background:none;border:0;border-radius:24px;color:var(--mut);font:600 .7rem var(--f);min-height:56px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}
+#nav svg{width:24px;height:24px}
+#nav button.on{color:#fff;background:linear-gradient(180deg,var(--wine2),var(--wine));box-shadow:0 6px 14px rgba(58,10,22,.4),inset 0 1px 0 rgba(240,212,142,.5)}
+#nav button.on svg{color:var(--gold2)}
+.pn{position:relative;background:var(--glass);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--gline);border-radius:24px;margin:12px 0;padding:14px 16px;box-shadow:0 10px 30px var(--gshade),inset 0 1px 0 rgba(255,255,255,.9)}
+.pn.hl{background:var(--glass2)}
+.pn-h{font:600 1.18rem/1.15 var(--f);margin:0 0 4px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.pn-h svg{color:var(--wine)}
+.pn-h .r{margin-left:auto;font:400 .78rem var(--f);color:var(--mut)}
+.div{height:1px;margin:6px 0 10px;background:linear-gradient(90deg,transparent,rgba(201,153,58,.55),transparent)}
+.muted{color:var(--mut)} .small{font-size:.82rem} .pos{color:var(--pos)} .neg{color:var(--neg)}
+.hero{position:relative;overflow:hidden;padding:18px 18px 16px;min-height:210px;background:radial-gradient(120% 90% at 85% 0%,rgba(240,212,142,.28),transparent 55%),linear-gradient(160deg,#8a2436 0%,#561020 55%,#330812 100%);border:1px solid rgba(240,212,142,.7);color:#fff;box-shadow:0 14px 34px rgba(58,10,22,.35),inset 0 1px 0 rgba(240,212,142,.5)}
+.hero .tag{display:inline-block;background:rgba(240,212,142,.18);border:1px solid rgba(240,212,142,.7);color:var(--gold2);font:500 .66rem/1 var(--f);text-transform:uppercase;letter-spacing:.26em;padding:6px 12px;border-radius:999px}
+.hero .big{font:200 2.4rem/1 var(--f);margin:14px 0 6px;letter-spacing:-.02em;text-shadow:0 2px 16px rgba(0,0,0,.3)}
+.hero .big b{font-weight:800;color:var(--gold2)}
+.hero .sub{font-size:.88rem;color:rgba(255,255,255,.92);max-width:56%;line-height:1.38}
+.hero .face{position:absolute;right:6px;top:10px;width:132px;height:132px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.4))}
+.hero .face img{width:100%;height:100%}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;position:relative;z-index:1}
+.kpi{background:rgba(255,255,255,.8);border:1px solid var(--gline);border-radius:18px;padding:10px 6px;text-align:center;color:var(--ink);box-shadow:0 6px 16px var(--gshade);display:flex;flex-direction:column-reverse;min-width:0}
+.kpi b{display:block;font:700 clamp(1.05rem,5vw,1.45rem)/1.05 var(--f);white-space:nowrap}
+.kpi small{display:block;font:400 .66rem var(--f);color:var(--mut);margin-top:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font:500 .95rem var(--f);border:1px solid var(--gline);border-radius:999px;background:rgba(255,255,255,.7);padding:10px 16px;min-height:46px;cursor:pointer;color:var(--ink);box-shadow:0 4px 12px var(--gshade)}
+.btn.fill{background:linear-gradient(180deg,var(--wine2),var(--wine));color:#fff;border-color:rgba(240,212,142,.5);box-shadow:0 8px 18px rgba(58,10,22,.35),inset 0 1px 0 rgba(240,212,142,.45)}
+.btn.full{width:100%} .btn.sm{min-height:34px;padding:5px 12px;font-size:.8rem}
+.row{display:flex;gap:8px;align-items:center} .row.w{flex-wrap:wrap}
+.tabs{display:flex;gap:4px;margin:12px 0 0;padding:4px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid var(--gline);box-shadow:0 6px 18px var(--gshade);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;border:0;background:none;border-radius:999px;padding:9px 12px;font:500 .88rem var(--f);color:var(--ink2);cursor:pointer;min-height:40px;white-space:nowrap}
+.tabs button.on{background:linear-gradient(180deg,var(--wine2),var(--wine));color:#fff;box-shadow:0 6px 14px rgba(58,10,22,.35)}
+.dayh{font:600 .78rem var(--f);text-transform:uppercase;letter-spacing:.12em;color:var(--ink2);margin:22px 4px -12px}
+.gc{position:relative;margin:26px 0 12px;cursor:pointer;padding:22px 14px 12px;border-radius:26px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--gline);box-shadow:0 10px 30px var(--gshade),inset 0 1px 0 rgba(255,255,255,.9)}
+.gc .notch{position:absolute;left:50%;top:-14px;transform:translateX(-50%);min-width:56%;max-width:86%;padding:6px 18px;text-align:center;font:500 .76rem var(--f);color:var(--ink2);background:rgba(250,245,243,.98);border:1px solid var(--gline);clip-path:polygon(0 0,100% 0,92% 100%,8% 100%);box-shadow:0 4px 10px var(--gshade);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc .tm{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;padding:6px 2px 4px}
+.team{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;text-align:center}
+.team .nm{font:600 .98rem/1.15 var(--f);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.logo{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 .8rem var(--f);color:#fff;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.25),inset 0 -6px 12px rgba(0,0,0,.18);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.vsx{font:300 1.5rem/1 var(--f);color:var(--ink2);padding:0 4px}
+.odds3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.oc{border-radius:14px;background:rgba(255,255,255,.82);border:1px solid var(--gline);padding:7px 4px;text-align:center;box-shadow:0 3px 10px var(--gshade);min-width:0}
+.oc .k{font:500 .66rem var(--f);color:var(--mut);letter-spacing:.06em}
+.oc .o{font:700 1.12rem/1.1 var(--f)}
+.oc .j{font:400 .68rem var(--f);color:var(--mut)}
+.oc .d{font:600 .7rem var(--f)}
+.oc.val{box-shadow:0 0 0 2px var(--gold) inset,0 3px 10px var(--gshade);background:#fffaf0}
+.gc .ft{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-top:9px;font-size:.76rem;color:var(--mut)}
+.tg{display:inline-block;padding:2px 8px;border-radius:999px;font:600 .66rem var(--f);letter-spacing:.03em;border:1px solid var(--k,var(--edge2));color:var(--k,var(--mut));background:rgba(255,255,255,.7);white-space:nowrap}
+.tg.gold{--k:var(--gold3);background:#fff6df}
+.tg.wine{--k:var(--wine)}
+#sheet{position:fixed;inset:0;z-index:50;display:none;background:rgba(42,8,16,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#sheet.on{display:block}
+#sheet .box{position:absolute;left:0;right:0;bottom:0;top:max(5vh,env(safe-area-inset-top));overflow-y:auto;background:linear-gradient(180deg,rgba(251,247,245,.99),rgba(241,234,231,.99));border-radius:28px 28px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;box-shadow:0 -14px 40px rgba(0,0,0,.3)}
+#sheet .box:before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:rgba(58,10,22,.2);margin:0 auto 6px}
+#sheet .box.short{top:auto;max-height:90vh}
+#sheet .sh{display:flex;align-items:center;gap:8px;margin:4px 0 2px}
+#sheet .sh h3{margin:0;font:500 1.3rem/1.15 var(--f);flex:1;min-width:0}
+#sheet .x{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:1px solid var(--gline);background:rgba(255,255,255,.85);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px var(--gshade)}
+.tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+.tbl th{font:500 .7rem var(--f);color:var(--mut);text-align:right;padding:6px 4px;border-bottom:1px solid var(--edge2)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{text-align:right;padding:8px 4px;border-bottom:1px solid var(--edge2);white-space:nowrap}
+.tbl td:first-child{white-space:normal}
+.tbl tr.val td{background:#fff6df}
+.bet{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--edge2)}
+.bet:last-child{border-bottom:0}
+.bet .who{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--k,var(--wine))}
+.bet .m{flex:1;min-width:0}
+.bet .t{font:600 .98rem/1.2 var(--f)}
+.bet .g{font-size:.76rem;color:var(--mut)}
+.bet .v{text-align:right;font:700 1.02rem/1.15 var(--f);white-space:nowrap}
+.bet .v small{display:block;font:400 .72rem var(--f);color:var(--mut)}
+.why{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--edge2);font-size:.9rem}
+.why:last-child{border-bottom:0}
+.why b{font:600 1rem var(--f);white-space:nowrap}
+.empty{text-align:center;padding:20px 12px}
+.empty .face{width:110px;height:110px;margin:0 auto 8px}
+.empty .face img{width:100%;height:100%}
+.opinion{margin-top:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;border-radius:18px;background:rgba(255,255,255,.8);border:1px solid var(--gline);border-left:4px solid var(--k,var(--gold))}
+.opinion .face{width:50px;height:50px;flex:0 0 50px;border-radius:50%;overflow:hidden;border:2px solid var(--gold2)}
+.opinion .face img{width:100%;height:100%;display:block}
+.bars{display:flex;align-items:flex-end;gap:3px;height:70px;margin:8px 0 2px}
+.bars i{flex:1;background:linear-gradient(180deg,var(--wine2),var(--wine));border-radius:4px 4px 0 0;min-height:2px}
+.inst{display:flex;align-items:center;gap:10px}
+.inst .t{flex:1;line-height:1.25}
+.inst .t b{display:block;font:600 1rem var(--f)}
+.inst .t small{color:var(--mut)}
+.inst .x{background:none;border:0;color:var(--mut);padding:6px;cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.tile{position:relative;aspect-ratio:1/1.05;cursor:pointer;border-radius:22px;background:var(--glass);border:1px solid var(--gline);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:8px;box-shadow:0 8px 20px var(--gshade);min-width:0}
+.tile svg{width:28px;height:28px;color:var(--gold2);padding:10px;box-sizing:content-box;border-radius:16px;background:linear-gradient(180deg,var(--wine2),var(--wine));box-shadow:0 6px 12px rgba(58,10,22,.3)}
+.tile b{font:500 .78rem/1.15 var(--f);max-width:100%}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 74px);transform:translateX(-50%);z-index:60;background:var(--deep);color:#fff;border:1px solid var(--gold);border-radius:18px;padding:10px 16px;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.25);display:none;max-width:88vw;text-align:center}
+#toast.on{display:block}
+body.busy .top:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:load 1.1s linear infinite}
+@keyframes load{from{background-position:-40% 0}to{background-position:140% 0}}
+p{margin:.5em 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="r1">
+    <div class="face"><img src="cara.webp" alt="" width="46" height="46"></div>
+    <div class="brand">Mister <b>Pro</b><small>apostador pro · simulação</small></div>
+    <div class="grow"></div>
+    <button class="ibtn" id="btnRefresh" onclick="refresh()" aria-label="Atualizar"></button>
+  </div>
+  <div class="stats" id="chips"></div>
+  <div class="upd" id="upd"></div>
+</header>
+<main class="wrap" id="view"></main>
+<nav id="nav">
+  <button data-v="inicio" onclick="go('inicio')"><span data-ic="home"></span>Início</button>
+  <button data-v="jogos" onclick="go('jogos')"><span data-ic="ball"></span>Jogos</button>
+  <button data-v="apostas" onclick="go('apostas')"><span data-ic="coins"></span>Apostas</button>
+  <button data-v="fiscal" onclick="go('fiscal')"><span data-ic="scale"></span>Fiscal</button>
+  <button data-v="mais" onclick="go('mais')"><span data-ic="grid"></span>Mais</button>
+</nav>
+<div id="sheet" onclick="if(event.target===this)closeSheet()"><div class="box" id="sheetBox"></div></div>
+<div id="toast"></div>
+<script>
+'use strict';
+const APP_VER = '1.0.0';
+const DATA_URL = () => `https://raw.githubusercontent.com/juliomcm-tech/mister-pro/dados/pro.json?t=${Date.now()}`;
+const MI_URL = () => `https://raw.githubusercontent.com/juliomcm-tech/mister-mi/data/mercado.json?t=${Date.now()}`;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('pro_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('pro_' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+};
+const RAW = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const pct = (x, d = 0) => x == null ? '—' : (x * 100).toFixed(d).replace('.', ',') + '%';
+const sgn = (x, d = 1) => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x * 100).toFixed(d).replace('.', ',') + '%';
+const eur = x => x == null ? '—' : x.toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+const odd = x => x ? x.toFixed(2).replace('.', ',') : '—';
+const fair = p => p ? (1 / p).toFixed(2).replace('.', ',') : '—';
+const hh = t => new Date(t).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const dayName = k => { const t = dayKey(Date.now()), m = dayKey(Date.now() + 864e5); if (k === t) return 'Hoje'; if (k === m) return 'Amanhã'; return new Date(k + 'T12:00').toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'short' }); };
+const ago = t => { const m = Math.round((Date.now() - Date.parse(t)) / 60e3); return m < 2 ? 'agora mesmo' : m < 60 ? `há ${m} min` : m < 48 * 60 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} dias`; };
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), 2600); }
+
+const SEL_NOME = { '1': 'vitória da casa', X: 'empate', '2': 'vitória de fora', '1X': 'casa ou empate', '12': 'sem empate', X2: 'fora ou empate',
+  'O1.5': 'mais de 1,5 golos', 'U1.5': 'menos de 1,5 golos', 'O2.5': 'mais de 2,5 golos', 'U2.5': 'menos de 2,5 golos', 'O3.5': 'mais de 3,5 golos', 'U3.5': 'menos de 3,5 golos' };
+const SEL_ORD = ['1', 'X', '2', '1X', 'X2', '12', 'O1.5', 'U1.5', 'O2.5', 'U2.5', 'O3.5', 'U3.5'];
+const selTxt = (s, j) => s === '1' ? `${j.casa} ganha` : s === '2' ? `${j.fora} ganha` : s === '1X' ? `${j.casa} ou empate` : s === 'X2' ? `${j.fora} ou empate` : s === 'X' ? 'Empate' : s === '12' ? 'Não há empate' : SEL_NOME[s].replace(/^./, c => c.toUpperCase());
+
+/* ícones (traço simples, desenho próprio) */
+const ICP = {
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  ball: '<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10zM12 7V3.5M16 10l3.5-1.5M14.5 14.5l2 3.5M9.5 14.5l-2 3.5M8 10 4.5 8.5"/>',
+  coins: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+  scale: '<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM12 3l-1.5 2h3z"/>',
+  grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+  refresh: '<path d="M20 11a8 8 0 0 0-14.9-3.5M4 4v4h4M4 13a8 8 0 0 0 14.9 3.5M20 20v-4h-4"/>',
+  gem: '<path d="M6 4h12l3 5-9 11L3 9zM3 9h18M9 4 7.5 9 12 20l4.5-11L15 4"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+  phone: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2M12 6v7M9.5 10.5 12 13l2.5-2.5"/>',
+  download: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
+  chart: '<path d="M4 20V11M10 20V5M16 20v-7M2 20h20"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  check: '<path d="M5 12l5 5 9-10"/>',
+  minus: '<path d="M5 12h14"/>'
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICP[n] || ''}</svg>`;
+const pnH = (t, r) => `<div class="pn-h">${t}${r ? `<span class="r">${r}</span>` : ''}</div><div class="div"></div>`;
+const FACE = (cls, big) => `<div class="${cls}"><img src="${big ? 'boneco.webp' : 'cara.webp'}" alt="Mister Pro"></div>`;
+function logo(name) {
+  const w = String(name || '?').replace(/\b(FC|CF|SC|AC|CD|SL|AFC|SSC|US|RC|CP)\b/g, '').trim().split(/\s+/).filter(Boolean);
+  const ab = (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || '?').slice(0, 3)).toUpperCase();
+  let h = 0; for (const c of String(name)) h = (h * 31 + c.charCodeAt(0)) % 360;
+  return `<div class="logo" style="background:linear-gradient(160deg,hsl(${h},55%,42%),hsl(${(h + 30) % 360},60%,26%))">${esc(ab)}</div>`;
+}
+
+/* =================== dados =================== */
+let D = LS.get('data', null), MI = LS.get('mi', null), VIEW = 'inicio', JDAY = null;
+const VIEWS = ['inicio', 'jogos', 'apostas', 'fiscal', 'mais'];
+async function refresh() {
+  const b = $('#btnRefresh'); b.classList.add('spin'); document.body.classList.add('busy');
+  let ok = false;
+  try { const r = await fetch(DATA_URL(), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && j.atualizado) { D = j; LS.set('data', D); ok = true; } } } catch (e) {}
+  try { const r = await fetch(MI_URL(), { cache: 'no-store' }); if (r.ok) { MI = await r.json(); LS.set('mi', MI); } } catch (e) {}
+  b.classList.remove('spin'); document.body.classList.remove('busy');
+  if (!ok) toast(D ? 'Sem rede: mostro os últimos dados guardados' : 'Não consegui ler os dados do Mister Pro');
+  render();
+}
+const jogosFut = () => (D && D.jogos || []).filter(j => Date.parse(j.t) > Date.now() - 2 * 3600e3);
+const melhor = j => { let b = null; Object.entries(j.val || {}).forEach(([s, v]) => { if (!b || v > b.v) b = { s, v }; }); return b; };
+const temValor = j => Object.values(j.val || {}).some(v => v >= 0.02);
+
+/* nomes de equipas: para cruzar com o Boss/Zé e o Mi */
+const STOP = new Set(['fc', 'cf', 'sc', 'ac', 'as', 'cd', 'sd', 'ud', 'sad', 'club', 'clube', 'de', 'da', 'do', 'del', 'la', 'le', 'the', 'afc', 'ssc', 'us', 'rc', 'rcd', 'ca', 'vfb', 'vfl', 'tsg', 'sv', 'fk', 'bk', 'calcio', 'futebol', 'football', 'futbol', '1907', '1909', '1913', '1899', '1846', '1860', '04', '05', '96', '98', '1', 'e', 'cp', 'sl']);
+const ALIAS = { man: 'manchester', utd: 'united', wolves: 'wolverhampton', spurs: 'tottenham', inter: 'internazionale', psg: 'paris', boro: 'middlesbrough', brom: 'bromwich', atleti: 'atletico', gladbach: 'monchengladbach' };
+function toks(s) { const t = String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean).map(w => ALIAS[w] || w); const k = t.filter(w => !STOP.has(w)); return k.length ? k : t; }
+function sem(a, b) { const A = toks(a), B = toks(b); if (!A.length || !B.length) return 0; let n = 0; A.forEach(w => { if (B.some(x => x === w || (w.length >= 4 && x.length >= 4 && (x.startsWith(w) || w.startsWith(x))))) n++; }); return n / Math.min(A.length, B.length); }
+function achar(casa, fora, t) {
+  let best = null;
+  (D && D.jogos || []).forEach(j => { if (Math.abs(Date.parse(j.t) - Date.parse(t)) > 3 * 3600e3) return; const s = Math.min(sem(casa, j.casa), sem(fora, j.fora)); if (s >= 0.5 && (!best || s > best.s)) best = { s, j }; });
+  return best && best.j;
+}
+/* seleções de futebol do Mister Boss (do Zé) — lidas da memória deste telemóvel, só leitura */
+function bossSel() {
+  const P = RAW('boss_pass') || {}, out = [];
+  Object.values(P).forEach(x => { if (x.mi !== 'ze' || !SEL_NOME[x.mk] || !(Date.parse(x.d) > Date.now() - 2 * 3600e3)) return; const [c, f] = String(x.gl || '').split(/\s+[–-]\s+/); if (!c || !f) return; out.push({ de: 'Boss · Zé', casa: c, fora: f, t: x.d, sel: x.mk, p: x.pb != null ? x.pb : x.p, boletim: !!x.slip }); });
+  return out;
+}
+function miSel() {
+  if (!MI || !Array.isArray(MI.picks)) return [];
+  return MI.picks.filter(p => p.sport === 'football' && Date.parse(p.start) > Date.now() - 2 * 3600e3 && p.teams && p.teams.length === 2).map(p => {
+    const casaTeam = sem(p.team, p.teams[0]) >= sem(p.team, p.teams[1]);
+    const sel = p.kind === 'win' ? (casaTeam ? '1' : '2') : (casaTeam ? '1X' : 'X2');
+    return { de: 'Mi · ' + (p.src === 'kalshi' ? 'Kalshi' : 'Polymarket'), casa: p.teams[0], fora: p.teams[1], t: p.start, sel, p: p.p };
+  });
+}
+function fiscalLista() {
+  return bossSel().concat(miSel()).map(x => { const j = achar(x.casa, x.fora, x.t); return Object.assign(x, { j, pj: j && j.J ? j.J[x.sel] : null, ob: j && j.bet ? j.bet[x.sel] : null }); })
+    .sort((a, b) => (!!b.pj - !!a.pj) || (Date.parse(a.t) - Date.parse(b.t)));
+}
+
+/* =================== vistas =================== */
+function go(v) { VIEW = v; history.replaceState(null, '', '#' + v); render(); window.scrollTo(0, 0); }
+function renderTop() {
+  const B = D && D.banca, F = D && D.fiscal;
+  $('#chips').innerHTML = D ? `<span class="st" onclick="go('apostas')">${ic('coins')} ${eur(B.atual)}</span>
+    <span class="st" onclick="go('fiscal')">${ic('scale')} Betano cobra ${pct(F.margem, 1)}</span>
+    <span class="st" onclick="go('jogos')">${ic('gem')} ${F.acima2} com valor</span>
+    <span class="st" onclick="openUso()">${ic('clock')} ${D.uso.pedidos}/${D.uso.limite} pedidos</span>` : '';
+  $('#upd').textContent = D ? `Dados do robô ${ago(D.atualizado)} · ${new Date(D.atualizado).toLocaleString('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}` : '';
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === VIEW));
+}
+function render() {
+  renderTop();
+  const V = { inicio: viewInicio, jogos: viewJogos, apostas: viewApostas, fiscal: viewFiscal, mais: viewMais }[VIEW] || viewInicio;
+  $('#view').innerHTML = D || VIEW === 'mais' ? V() : `<div class="pn empty" style="margin-top:40px">${FACE('face', 1)}<b>A abrir os dados do robô…</b><br><span class="small muted">Se demorar, toca em ↻ em cima.</span></div>`;
+}
+function proSays() {
+  const F = D.fiscal, B = D.banca;
+  if (B.abertas) return `Tenho ${B.abertas} aposta${B.abertas > 1 ? 's' : ''} em jogo. Só entrei onde a Betano pagava acima do preço justo.`;
+  if (!F.acima0) return `Vi ${F.selecoes} odds da Betano e nenhuma pagava acima do preço justo. Um profissional não aposta sem valor: hoje fico de fora.`;
+  if (!F.acima2) return `Houve ${F.acima0} odds a tocar no preço justo, mas nenhuma com folga de 2%. Ainda não chega para arriscar.`;
+  return `Encontrei ${F.acima2} odds da Betano acima do preço justo. Vê o separador Apostas.`;
+}
+function viewInicio() {
+  const B = D.banca, F = D.fiscal, fut = jogosFut(), val = fut.filter(temValor);
+  return `${installBanner()}
+  <div class="pn hero">${FACE('face', 1)}<span class="tag">Banca simulada</span>
+    <div class="big"><b>${eur(B.atual).replace(' €', '')}</b> €</div>
+    <div class="sub">Começou com ${eur(B.inicio)}. Só aposta quando a Betano paga acima do preço justo da Pinnacle.</div>
+    <div class="kpis"><div class="kpi"><b class="${B.lucro > 0 ? 'pos' : B.lucro < 0 ? 'neg' : ''}">${B.lucro > 0 ? '+' : ''}${eur(B.lucro)}</b><small>lucro</small></div>
+    <div class="kpi"><b>${B.n + B.abertas}</b><small>apostas</small></div><div class="kpi"><b>${B.roi == null ? '—' : sgn(B.roi)}</b><small>ROI</small></div></div></div>
+  <div class="opinion">${FACE('face')}<div class="small">${proSays()}</div></div>
+  <div class="pn">${pnH(`${ic('scale')} O fiscal da Betano`, `${F.jogos} jogos medidos`)}
+    <div class="why"><span>A Betano fica, em média, com</span><b>${pct(F.margem, 1)} de margem</b></div>
+    <div class="why"><span>A Pinnacle (preço justo) fica com cerca de</span><b>${pct(avg(fut.map(j => j.mpin)), 1)}</b></div>
+    <div class="why"><span>Odds da Betano acima do preço justo</span><b>${F.acima0} de ${F.selecoes}</b></div>
+    <div class="why"><span>Com folga de 2% (o Pro aposta)</span><b>${F.acima2}</b></div>
+    <button class="btn full" style="margin-top:10px" onclick="go('fiscal')">${ic('scale')} Fiscalizar as seleções do Boss e do Mi</button></div>
+  <div class="pn">${pnH(`${ic('ball')} Próximos jogos`, `${fut.length} jogos · 10 ligas`)}
+    ${fut.slice(0, 3).map(j => miniRow(j)).join('') || '<div class="muted small">Sem jogos nos próximos dias.</div>'}
+    <button class="btn full" style="margin-top:10px" onclick="go('jogos')">Ver todos os jogos</button></div>
+  ${val.length ? `<div class="pn hl">${pnH(`${ic('gem')} Com valor agora`)}${val.map(j => miniRow(j)).join('')}</div>` : ''}`;
+}
+const avg = A => { const B = A.filter(x => x != null); return B.length ? B.reduce((s, x) => s + x, 0) / B.length : null; };
+function miniRow(j) {
+  const b = melhor(j);
+  return `<div class="bet" onclick="openJogo('${j.id}')" style="cursor:pointer"><span class="who" style="--k:var(--wine)">${ic('ball')}</span><div class="m"><div class="t">${esc(j.casa)} – ${esc(j.fora)}</div><div class="g">${dayName(dayKey(j.t))} ${hh(j.t)} · ${esc(j.liga)}</div></div>
+  <div class="v">${b ? `<span class="${b.v >= 0 ? 'pos' : 'neg'}">${sgn(b.v)}</span>` : '—'}<small>melhor odd vs justo</small></div></div>`;
+}
+function viewJogos() {
+  const fut = jogosFut(), dias = [...new Set(fut.map(j => dayKey(j.t)))];
+  if (!fut.length) return `<div class="pn empty">${FACE('face', 1)}Sem jogos com odds nos próximos dias.<br><span class="small muted">O robô lê as odds todos os dias às 9h.</span></div>`;
+  if (!JDAY || (JDAY !== 'valor' && !dias.includes(JDAY))) JDAY = dias[0];
+  const L = JDAY === 'valor' ? fut.filter(temValor) : fut.filter(j => dayKey(j.t) === JDAY);
+  return `<div class="tabs">${dias.map(d => `<button class="${d === JDAY ? 'on' : ''}" onclick="JDAY='${d}';render()">${dayName(d).split(',')[0].replace(/^./, c => c.toUpperCase())}</button>`).join('')}<button class="${JDAY === 'valor' ? 'on' : ''}" onclick="JDAY='valor';render()">💎 Valor</button></div>
+  <div class="pn small muted" style="padding:10px 14px">Em cada resultado: a odd da Betano, a odd justa (Pinnacle sem margem) e a diferença. <span class="pos">Verde</span> = a Betano paga acima do justo.</div>
+  ${L.map(gameCard).join('') || `<div class="pn empty">${FACE('face', 1)}Nenhuma odd da Betano acima do preço justo.<br><span class="small muted">É o normal: a casa fica sempre com margem.</span></div>`}`;
+}
+function cell(j, s, k) {
+  const ob = j.bet && j.bet[s], p = j.J && j.J[s], v = j.val && j.val[s];
+  return `<div class="oc ${v >= 0.02 ? 'val' : ''}"><div class="k">${k}</div><div class="o">${odd(ob)}</div><div class="j">justa ${fair(p)}</div><div class="d ${v >= 0 ? 'pos' : 'neg'}">${v == null ? '' : sgn(v)}</div></div>`;
+}
+function gameCard(j) {
+  const v = temValor(j);
+  return `<div class="gc" onclick="openJogo('${j.id}')"><div class="notch">${hh(j.t)} · ${esc(j.liga)}</div>
+  <div class="tm"><div class="team">${logo(j.casa)}<div class="nm">${esc(j.casa)}</div></div><div class="vsx">vs</div><div class="team">${logo(j.fora)}<div class="nm">${esc(j.fora)}</div></div></div>
+  ${j.bet ? `<div class="odds3">${cell(j, '1', '1')}${cell(j, 'X', 'X')}${cell(j, '2', '2')}</div>` : '<div class="small muted" style="text-align:center;margin-top:8px">Sem odds da Betano para este jogo.</div>'}
+  <div class="ft"><span>Betano ${pct(j.mbet, 1)} · Pinnacle ${pct(j.mpin, 1)} de margem</span>${v ? '<span class="tg gold">💎 tem valor</span>' : '<span class="tg">sem valor</span>'}</div></div>`;
+}
+function openJogo(id) {
+  const j = (D.jogos || []).find(x => x.id === id); if (!j) return;
+  const ap = (D.apostas || []).find(a => a.fx === id);
+  const marcas = fiscalLista().filter(x => x.j && x.j.id === id);
+  const rows = SEL_ORD.filter(s => j.J && j.J[s] != null).map(s => { const v = j.val && j.val[s]; const ob = j.bet && j.bet[s]; const mk = marcas.filter(x => x.sel === s).map(x => `<span class="tg wine">${esc(x.de)}</span>`).join(' ');
+    return `<tr class="${v >= 0.02 ? 'val' : ''}"><td>${esc(selTxt(s, j))} ${mk}</td><td>${pct(j.J[s])}<br><span class="muted small">${fair(j.J[s])}</span></td><td><b>${odd(ob)}</b></td><td class="${v >= 0 ? 'pos' : 'neg'}">${v == null ? '—' : sgn(v)}</td></tr>`; }).join('');
+  openSheet(`${esc(j.casa)} – ${esc(j.fora)}`, `<div class="small muted">${dayName(dayKey(j.t))} às ${hh(j.t)} · ${esc(j.liga)}</div>
+  <div class="pn hl" style="padding:10px 12px"><table class="tbl"><thead><tr><th>Seleção</th><th>Justo</th><th>Betano</th><th>Diferença</th></tr></thead><tbody>${rows}</tbody></table>
+  <p class="small muted">Justo = Pinnacle sem a margem (a odd justa por baixo). Diferença = quanto a odd da Betano paga acima (+) ou abaixo (−) do justo. A dupla hipótese justa sai do 1X2.</p></div>
+  <div class="opinion">${FACE('face')}<div class="small">${ap ? `Apostei <b>${eur(ap.stake)}</b> em <b>${esc(selTxt(ap.sel, j))}</b> a ${odd(ap.odd)} (justo ${fair(ap.p)}, ${sgn(ap.val)} de valor).` : temValor(j) ? 'Há valor aqui, mas fica fora das minhas regras (probabilidade muito baixa/alta ou jogo perto de começar).' : 'Aqui não aposto: a Betano não paga acima do preço justo em nenhum resultado.'}</div></div>
+  <div class="why"><span>Margem da Betano no 1X2</span><b>${pct(j.mbet, 1)}</b></div><div class="why"><span>Margem da Pinnacle no 1X2</span><b>${pct(j.mpin, 1)}</b></div>
+  <div class="why"><span>Odds da Betano lidas</span><b>${j.betEm ? ago(j.betEm) : '—'}</b></div><div class="why"><span>Preço justo atualizado</span><b>${ago(j.visto)}</b></div>
+  <p class="small muted">As odds mexem: confirma sempre na Betano antes de qualquer decisão.</p>`);
+}
+function stTag(a) {
+  if (a.res === 'ganhou') return '<span class="tg" style="--k:var(--pos)">ganhou</span>';
+  if (a.res === 'perdeu') return '<span class="tg" style="--k:var(--neg)">perdeu</span>';
+  if (a.res === 'anulada') return '<span class="tg">anulada</span>';
+  return Date.parse(a.t) < Date.now() ? '<span class="tg gold">a decorrer</span>' : '<span class="tg wine">aberta</span>';
+}
+function viewApostas() {
+  const B = D.banca, A = (D.apostas || []).slice().sort((a, b) => Date.parse(b.quando) - Date.parse(a.quando)), F = D.fiscal;
+  return `<div class="pn">${pnH(`${ic('coins')} Banca do Pro`, 'simulação')}
+    <div class="kpis" style="margin-top:4px"><div class="kpi"><b>${eur(B.atual)}</b><small>banca</small></div><div class="kpi"><b>${B.ganhas}–${B.perdidas}</b><small>ganhas–perdidas</small></div><div class="kpi"><b>${B.roi == null ? '—' : sgn(B.roi)}</b><small>ROI</small></div></div>
+    <div class="why" style="margin-top:8px"><span>Apostado (já decidido)</span><b>${eur(B.apostado)}</b></div>
+    <div class="why"><span>Em jogo agora</span><b>${B.abertas} aposta${B.abertas === 1 ? '' : 's'}</b></div>
+    <div class="why"><span>«O mercado deu-nos razão» (CLV médio)</span><b>${B.clv == null ? '—' : `<span class="${B.clv >= 0 ? 'pos' : 'neg'}">${sgn(B.clv)}</span>`}</b></div>
+    <p class="small muted">CLV: compara a odd que o Pro apanhou com o preço justo de fecho. Positivo de forma repetida é o sinal de um apostador profissional; ganhar ou perder poucas apostas é sorte.</p></div>
+  <div class="pn">${pnH(`${ic('list')}Apostas`, `${A.length}`)}
+    ${A.length ? A.map(a => `<div class="bet"><span class="who" style="--k:${a.res === 'ganhou' ? 'var(--pos)' : a.res === 'perdeu' ? 'var(--neg)' : 'var(--wine)'}">${ic(a.res === 'ganhou' ? 'check' : a.res === 'perdeu' ? 'x' : 'clock')}</span>
+      <div class="m"><div class="t">${esc(selTxt(a.sel, a))} @ ${odd(a.odd)}</div><div class="g">${esc(a.casa)} – ${esc(a.fora)} · ${esc(a.liga)} · ${dayName(dayKey(a.t))} ${hh(a.t)}</div>
+      <div class="g">justo ${fair(a.p)} · valor ${sgn(a.val)}${a.fecho ? ` · fecho ${fair(a.fecho)}` : ''}${a.placar ? ` · ${esc(a.placar)}` : ''} ${stTag(a)}</div></div>
+      <div class="v">${eur(a.stake)}<small>${a.res === 'ganhou' ? '+' + eur(a.stake * (a.odd - 1)) : a.res === 'perdeu' ? '−' + eur(a.stake) : 'aposta'}</small></div></div>`).join('')
+    : `<div class="empty">${FACE('face', 1)}<b>Ainda sem apostas.</b><br><span class="small muted">Das ${F.selecoes} odds da Betano que vi, ${F.acima2 ? F.acima2 + ' tinham' : 'nenhuma tinha'} valor suficiente. Um profissional espera.</span></div>`}</div>
+  <div class="pn small muted">Regras do Pro: só aposta se a odd da Betano estiver pelo menos ${pct(D.regra.valMin)} acima do justo, com probabilidade entre ${pct(D.regra.pMin)} e ${pct(D.regra.pMax)}, até ${D.regra.maxHoras} h antes e no mínimo ${D.regra.minAntes} min antes do jogo. Valor apostado: ¼ de Kelly, no máximo ${pct(D.regra.tetoBanca)} da banca.</div>`;
+}
+function viewFiscal() {
+  const L = fiscalLista(), F = D.fiscal, ds = F.dias || [];
+  const mx = Math.max(0.12, ...ds.map(d => d.margem || 0));
+  return `<div class="pn">${pnH(`${ic('scale')} Seleções do Boss e do Mi`, `${L.length}`)}
+    <p class="small muted" style="margin-top:0">Para cada seleção: a <b>odd mínima justa</b>. Se a Betano pagar menos do que isso, estás a pagar margem à casa.</p>
+    ${L.length ? L.map(x => { const v = x.ob && x.pj ? x.ob * x.pj - 1 : null;
+      return `<div class="bet" ${x.j ? `onclick="openJogo('${x.j.id}')" style="cursor:pointer"` : ''}><span class="who" style="--k:${/^Boss/.test(x.de) ? 'var(--wine)' : 'var(--gold3)'}">${ic(/^Boss/.test(x.de) ? 'shield' : 'target')}</span>
+      <div class="m"><div class="t">${esc(selTxt(x.sel, x))}</div><div class="g">${esc(x.casa)} – ${esc(x.fora)} · ${dayName(dayKey(x.t))} ${hh(x.t)}</div><div class="g"><span class="tg ${/^Boss/.test(x.de) ? 'wine' : 'gold'}">${esc(x.de)}</span>${x.boletim ? ' <span class="tg wine">no boletim</span>' : ''} confiança ${pct(x.p)}</div></div>
+      <div class="v">${x.pj ? `≥ ${fair(x.pj)}<small>odd mínima justa</small>` : `—<small>${x.j ? 'sem preço justo nesta linha' : 'jogo fora das 10 ligas'}</small>`}${x.ob ? `<small>Betano ${odd(x.ob)} · <span class="${v >= 0 ? 'pos' : 'neg'}">${sgn(v)}</span></small>` : ''}</div></div>`; }).join('')
+    : `<div class="empty">${FACE('face', 1)}Sem seleções de futebol do Boss (Zé) ou do Mi para os próximos dias.<br><span class="small muted">As do Boss aparecem aqui se abrires o Mister Boss neste telemóvel.</span></div>`}</div>
+  <div class="pn">${pnH(`${ic('chart')} Margem da Betano por dia`, 'últimos 30 dias')}
+    <div class="bars">${ds.map(d => `<i style="height:${Math.round((d.margem || 0) / mx * 100)}%" title="${d.d}: ${pct(d.margem, 1)}"></i>`).join('')}</div>
+    <div class="why"><span>Média</span><b>${pct(F.margem, 1)}</b></div>
+    <div class="why"><span>Odds acima do justo (todas)</span><b>${F.acima0} de ${F.selecoes} (${pct(F.selecoes ? F.acima0 / F.selecoes : null, 1)})</b></div>
+    <p class="small muted">Margem = quanto a Betano fica, em média, em cada 100 € apostados no 1X2. Nos grandes jogos portugueses costuma ser mais baixa (2–5%); nas ligas menores sobe muito.</p></div>`;
+}
+function viewMais() {
+  return `<div class="tiles">
+    <div class="tile" onclick="openHow()">${ic('info')}<b>Como funciona</b></div>
+    <div class="tile" onclick="openUso()">${ic('clock')}<b>Pedidos do mês</b></div>
+    <div class="tile" onclick="doInstall()">${ic('phone')}<b>Instalar app</b></div>
+    <div class="tile" onclick="exportar()">${ic('download')}<b>Exportar dados</b></div>
+    <div class="tile" onclick="go('fiscal')">${ic('scale')}<b>Fiscal</b></div>
+    <div class="tile" onclick="refresh()">${ic('refresh')}<b>Atualizar</b></div></div>
+  <div class="pn small muted" style="text-align:center">Mister Pro v${APP_VER} · preço justo: Pinnacle via OddsPapi · resultados: ESPN<br>Simulação: sem dinheiro real e sem ligação à Betano. +18 · Joga com responsabilidade.<br>© 2026 Júlio Melo</div>`;
+}
+function openHow() {
+  openSheet('Como funciona', `<div class="pn"><b>1. O preço justo.</b> A Pinnacle é a casa com menos margem do mundo e as odds dela são as que melhor acertam. Tiramos-lhe a margem e fica a probabilidade justa de cada resultado.</div>
+  <div class="pn"><b>2. A odd da Betano.</b> Comparamos a odd da Betano (a única casa licenciada em Portugal que conseguimos ler) com a odd justa. Se a Betano paga mais do que o justo, há <b>valor</b>.</div>
+  <div class="pn"><b>3. O apostador profissional.</b> O Pro só aposta (em simulação) quando há pelo menos 2% de valor. O valor apostado segue ¼ de Kelly: mais valor e mais certeza → aposta maior, nunca mais de 3% da banca.</div>
+  <div class="pn"><b>4. O fiscal.</b> Para as seleções do Boss (Zé) e do Mi mostra a odd mínima justa. Abaixo dela, a aposta perde dinheiro a longo prazo, mesmo que acerte muitas vezes.</div>
+  <div class="pn"><b>5. O robô.</b> Corre às 9h (Pinnacle + Betano) e às 17h (só Pinnacle, para o preço de fecho). Confere os resultados na ESPN. Gasta cerca de 7 dos 250 pedidos grátis por dia.</div>
+  <div class="pn small muted">Nota honesta: com margens de 5–10% e só uma casa portuguesa, é raro haver valor. Se o Pro ficar semanas sem apostar, isso já é a resposta.</div>`);
+}
+function openUso() {
+  const u = D ? D.uso : null;
+  openSheet('Pedidos à OddsPapi', u ? `<div class="pn"><div class="why"><span>Este mês (${u.mes})</span><b>${u.pedidos} de ${u.limite}</b></div><div class="why"><span>Por dia</span><b>cerca de 7</b></div>
+  <p class="small muted">Plano grátis: 250 pedidos por mês. Se o mês apertar, o robô salta primeiro a ronda da tarde.</p></div>${(D.notas || []).length ? `<div class="pn small"><b>Última ronda do robô</b><br>${D.notas.map(esc).join('<br>')}</div>` : ''}` : '<div class="pn">Sem dados.</div>', true);
+}
+function exportar() {
+  if (!D) return toast('Sem dados para exportar');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'mister-pro', ver: APP_VER, t: Date.now(), dados: D, fiscal: fiscalLista().map(x => ({ de: x.de, jogo: x.casa + ' – ' + x.fora, hora: x.t, selecao: x.sel, p_mister: x.p, p_justa: x.pj, odd_justa: x.pj ? +(1 / x.pj).toFixed(3) : null, odd_betano: x.ob })) }, null, 1)], { type: 'application/json' }));
+  a.download = `mister-pro-${dayKey(Date.now())}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function openSheet(title, html, short) { const b = $('#sheetBox'); b.className = 'box' + (short ? ' short' : ''); b.innerHTML = `<div class="sh"><h3>${title}</h3><button class="x" onclick="closeSheet()" aria-label="Fechar">${ic('x')}</button></div>${html}`; $('#sheet').classList.add('on'); b.scrollTop = 0; }
+function closeSheet() { $('#sheet').classList.remove('on'); }
+
+/* instalar como app */
+let DEFER_INSTALL = null;
+const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); DEFER_INSTALL = e; if (VIEW === 'inicio') render(); });
+window.addEventListener('appinstalled', () => { DEFER_INSTALL = null; LS.set('instHide', 1); toast('Mister Pro instalado!'); render(); });
+function installBanner() {
+  if (isStandalone() || LS.get('instHide', 0)) return '';
+  return `<div class="pn inst"><span style="color:var(--wine)">${ic('phone')}</span><div class="t"><b>Instala o Mister Pro</b><small>Fica no ecrã do telemóvel, como uma app.</small></div><button class="btn fill sm" onclick="doInstall()">Instalar</button><button class="x" onclick="LS.set('instHide',1);render()" aria-label="Fechar">${ic('x')}</button></div>`;
+}
+async function doInstall() {
+  if (DEFER_INSTALL) { DEFER_INSTALL.prompt(); try { const r = await DEFER_INSTALL.userChoice; if (r && r.outcome === 'accepted') LS.set('instHide', 1); } catch (e) {} DEFER_INSTALL = null; render(); return; }
+  openSheet('Instalar como app', isStandalone() ? '<div class="pn">Já estás a usar o Mister Pro como app.</div>' : `<div class="pn">${isIOS() ? '<b>iPhone:</b> abre no <b>Safari</b>, toca em <b>Partilhar</b> (□↑) e escolhe <b>«Adicionar ao ecrã principal»</b>.' : '<b>Android (Chrome):</b> toca nos <b>⋮</b> em cima à direita e escolhe <b>«Instalar app»</b>.'}</div>`, true);
+}
+
+/* arranque */
+ICP.list = '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>';
+$('#btnRefresh').innerHTML = ic('refresh');
+document.querySelectorAll('[data-ic]').forEach(el => { el.outerHTML = ic(el.dataset.ic); });
+{ const h = location.hash.slice(1); if (VIEWS.includes(h)) VIEW = h; }
+window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (VIEWS.includes(v) && v !== VIEW) { VIEW = v; render(); } });
+render(); refresh();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
