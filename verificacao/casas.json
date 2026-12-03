@@ -1,0 +1,241 @@
+{
+ "quando": "2026-12-03T22:48:07.673Z",
+ "estado": 200,
+ "total": 325,
+ "exemplo": {
+  "bookmakerName": "18Bet",
+  "slug": "18bet",
+  "liveOdds": true,
+  "cloneOf": null
+ },
+ "candidatas": [
+  {
+   "bookmakerName": "500 Casino",
+   "slug": "500.casino",
+   "liveOdds": true,
+   "cloneOf": "bcgame"
+  },
+  {
+   "bookmakerName": "888Sport",
+   "slug": "888sport",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "888Sport CA",
+   "slug": "888sport.ca",
+   "liveOdds": true,
+   "cloneOf": "888sport"
+  },
+  {
+   "bookmakerName": "888Sport DE",
+   "slug": "888sport.de",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "888Sport DK",
+   "slug": "888sport.dk",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "888Sport ES",
+   "slug": "888sport.es",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "888Sport IT",
+   "slug": "888sport.it",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "All British Casino",
+   "slug": "allbritishcasino",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "Betano PT",
+   "slug": "betano.pt",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "Betway",
+   "slug": "betway",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "Betway DE",
+   "slug": "betway.de",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "Betway ES",
+   "slug": "betway.es",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "Bwin",
+   "slug": "bwin",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "Bwin DE",
+   "slug": "bwin.de",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "Bwin DK",
+   "slug": "bwin.dk",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "Bwin ES",
+   "slug": "bwin.es",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "Bwin FR",
+   "slug": "bwin.fr",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "Crypto.com",
+   "slug": "crypto.com",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "CryptoLeo",
+   "slug": "cryptoleo",
+   "liveOdds": true,
+   "cloneOf": "bcgame"
+  },
+  {
+   "bookmakerName": "ESPN Bet",
+   "slug": "espnbet",
+   "liveOdds": false,
+   "cloneOf": "thescore"
+  },
+  {
+   "bookmakerName": "GoldenBet",
+   "slug": "goldenbet",
+   "liveOdds": true,
+   "cloneOf": "mystake"
+  },
+  {
+   "bookmakerName": "Golden Palace Sports BE",
+   "slug": "goldenpalacesports.be",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "LiveScoreBet",
+   "slug": "livescorebet",
+   "liveOdds": true,
+   "cloneOf": "virginbet"
+  },
+  {
+   "bookmakerName": "MerkurXtip CZ",
+   "slug": "merkurxtip.cz",
+   "liveOdds": true,
+   "cloneOf": "allbritishcasino"
+  },
+  {
+   "bookmakerName": "MrBit RO",
+   "slug": "mrbit.ro",
+   "liveOdds": true,
+   "cloneOf": "allbritishcasino"
+  },
+  {
+   "bookmakerName": "Ninecasino",
+   "slug": "ninecasino",
+   "liveOdds": true,
+   "cloneOf": "bcgame"
+  },
+  {
+   "bookmakerName": "Partycasino",
+   "slug": "partycasino",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "PokerStars",
+   "slug": "pokerstars",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "PokerStars ES",
+   "slug": "pokerstars.es",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "PokerStars FR",
+   "slug": "pokerstars.fr",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "PokerStars IT",
+   "slug": "pokerstars.it",
+   "liveOdds": true,
+   "cloneOf": "sisal.it"
+  },
+  {
+   "bookmakerName": "PokerStars RO",
+   "slug": "pokerstars.ro",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "Powbet",
+   "slug": "powbet",
+   "liveOdds": true,
+   "cloneOf": "allbritishcasino"
+  },
+  {
+   "bookmakerName": "QuickWin",
+   "slug": "quickwin",
+   "liveOdds": true,
+   "cloneOf": "allbritishcasino"
+  },
+  {
+   "bookmakerName": "Rabona",
+   "slug": "rabona",
+   "liveOdds": true,
+   "cloneOf": "allbritishcasino"
+  },
+  {
+   "bookmakerName": "Starcasino BE",
+   "slug": "starcasino.be",
+   "liveOdds": true,
+   "cloneOf": "7bet.lt"
+  },
+  {
+   "bookmakerName": "theScore",
+   "slug": "thescore",
+   "liveOdds": true,
+   "cloneOf": null
+  },
+  {
+   "bookmakerName": "TipTorro",
+   "slug": "tiptorro",
+   "liveOdds": false,
+   "cloneOf": null
+  }
+ ]
+}
