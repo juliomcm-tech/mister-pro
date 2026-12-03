@@ -1,909 +1,562 @@
 {
- "quando": "2026-12-03T22:00:07.572Z",
- "pedidos": 4,
+ "quando": "2026-12-03T22:01:46.940Z",
+ "pedidos": 7,
  "jogos": [
   {
-   "jogo": "New Zealand – Philippines",
-   "liga": "international/int-friendly-games-w",
-   "hora": "2026-12-04T04:00:00.000Z",
-   "casas": 218,
+   "jogo": "Leixoes SC – CD Feirense",
+   "liga": "portugal/liga-portugal-2",
+   "hora": "2026-12-04T18:00:00.000Z",
+   "casas": 268,
    "pinnacle": [
-    1.271,
-    5.2,
-    9.68
+    1.671,
+    3.82,
+    5.23
    ],
    "justo": [
-    0.7269,
-    0.1777,
-    0.0954
+    0.5692,
+    0.249,
+    0.1819
    ],
-   "margem_pinnacle": 0.0824,
+   "margem_pinnacle": 0.0514,
    "pt": {
-    "888sport": {
-     "odds": [
-      1.25,
-      4.6,
-      9
-     ],
-     "margem": 0.1285,
-     "valor": [
-      -0.0914,
-      -0.1827,
-      -0.141
-     ]
-    },
-    "888sport.ca": {
-     "odds": [
-      1.25,
-      4.6,
-      9
-     ],
-     "margem": 0.1285,
-     "valor": [
-      -0.0914,
-      -0.1827,
-      -0.141
-     ]
-    },
-    "888sport.de": {
-     "odds": [
-      1.25,
-      4.6,
-      9
-     ],
-     "margem": 0.1285,
-     "valor": [
-      -0.0914,
-      -0.1827,
-      -0.141
-     ]
-    },
-    "888sport.dk": {
-     "odds": [
-      1.25,
-      4.6,
-      9
-     ],
-     "margem": 0.1285,
-     "valor": [
-      -0.0914,
-      -0.1827,
-      -0.141
-     ]
-    },
-    "888sport.es": {
-     "odds": [
-      1.25,
-      4.6,
-      9
-     ],
-     "margem": 0.1285,
-     "valor": [
-      -0.0914,
-      -0.1827,
-      -0.141
-     ]
-    },
-    "888sport.it": {
-     "odds": [
-      1.24,
-      4.8,
-      8
-     ],
-     "margem": 0.1398,
-     "valor": [
-      -0.0987,
-      -0.1472,
-      -0.2365
-     ]
-    },
-    "betano": {
-     "odds": [
-      1.28,
-      4.9,
-      8
-     ],
-     "margem": 0.1103,
-     "valor": [
-      -0.0696,
-      -0.1294,
-      -0.2365
-     ]
-    },
-    "betano.bg": {
-     "odds": [
-      1.28,
-      4.9,
-      8
-     ],
-     "margem": 0.1103,
-     "valor": [
-      -0.0696,
-      -0.1294,
-      -0.2365
-     ]
-    },
-    "betano.ca": {
-     "odds": [
-      1.28,
-      4.9,
-      8
-     ],
-     "margem": 0.1103,
-     "valor": [
-      -0.0696,
-      -0.1294,
-      -0.2365
-     ]
-    },
-    "betano.cz": {
-     "odds": [
-      1.28,
-      4.8,
-      7.8
-     ],
-     "margem": 0.1178,
-     "valor": [
-      -0.0696,
-      -0.1472,
-      -0.2556
-     ]
-    },
-    "betano.dk": {
-     "odds": [
-      1.28,
-      4.9,
-      8
-     ],
-     "margem": 0.1103,
-     "valor": [
-      -0.0696,
-      -0.1294,
-      -0.2365
-     ]
-    },
-    "betano.mx": {
-     "odds": [
-      1.28,
-      4.9,
-      8
-     ],
-     "margem": 0.1103,
-     "valor": [
-      -0.0696,
-      -0.1294,
-      -0.2365
-     ]
-    },
-    "betano.pe": {
-     "odds": [
-      1.28,
-      4.9,
-      8
-     ],
-     "margem": 0.1103,
-     "valor": [
-      -0.0696,
-      -0.1294,
-      -0.2365
-     ]
-    },
     "betano.pt": {
      "odds": [
-      1.21,
-      4.35,
-      6.8
+      1.7,
+      3.4,
+      4.6
      ],
-     "margem": 0.2034,
+     "margem": 0.0997,
      "valor": [
-      -0.1205,
-      -0.2271,
-      -0.351
-     ]
-    },
-    "betano.ro": {
-     "odds": [
-      1.28,
-      4.9,
-      8
-     ],
-     "margem": 0.1103,
-     "valor": [
-      -0.0696,
-      -0.1294,
-      -0.2365
-     ]
-    },
-    "bwin": {
-     "odds": [
-      1.26,
-      5,
-      8.75
-     ],
-     "margem": 0.1079,
-     "valor": [
-      -0.0841,
-      -0.1117,
-      -0.1649
-     ]
-    },
-    "bwin.dk": {
-     "odds": [
-      1.26,
-      5,
-      8.75
-     ],
-     "margem": 0.1079,
-     "valor": [
-      -0.0841,
-      -0.1117,
-      -0.1649
-     ]
-    },
-    "bwin.es": {
-     "odds": [
-      1.26,
-      5,
-      8.75
-     ],
-     "margem": 0.1079,
-     "valor": [
-      -0.0841,
-      -0.1117,
-      -0.1649
-     ]
-    },
-    "pokerstars.it": {
-     "odds": [
-      1.25,
-      5.25,
-      8.5
-     ],
-     "margem": 0.1081,
-     "valor": [
-      -0.0914,
-      -0.0672,
-      -0.1887
+      -0.0324,
+      -0.1535,
+      -0.1635
      ]
     }
    },
    "melhor_pt": [
     {
-     "casa": "betano",
-     "odd": 1.28,
-     "valor": -0.0696
+     "casa": "betano.pt",
+     "odd": 1.7,
+     "valor": -0.0324
     },
     {
-     "casa": "pokerstars.it",
-     "odd": 5.25,
-     "valor": -0.0672
+     "casa": "betano.pt",
+     "odd": 3.4,
+     "valor": -0.1535
     },
     {
-     "casa": "888sport",
-     "odd": 9,
-     "valor": -0.141
+     "casa": "betano.pt",
+     "odd": 4.6,
+     "valor": -0.1635
     }
    ]
   },
   {
-   "jogo": "Albania – Thailand",
-   "liga": "international/int-friendly-games-w",
-   "hora": "2026-12-04T07:00:00.000Z",
-   "casas": 189,
+   "jogo": "AD Marco 09 – Varzim SC",
+   "liga": "portugal/liga-portugal-3",
+   "hora": "2026-12-04T20:00:00.000Z",
+   "casas": 160,
    "pinnacle": [
-    1.483,
-    4.21,
-    5.13
+    2.12,
+    3.23,
+    3.45
    ],
    "justo": [
-    0.6093,
-    0.2146,
-    0.1761
+    0.4404,
+    0.289,
+    0.2706
    ],
-   "margem_pinnacle": 0.1068,
+   "margem_pinnacle": 0.0712,
    "pt": {
-    "888sport": {
-     "odds": [
-      1.5,
-      3.9,
-      4.8
-     ],
-     "margem": 0.1314,
-     "valor": [
-      -0.0861,
-      -0.163,
-      -0.1546
-     ]
-    },
-    "888sport.ca": {
-     "odds": [
-      1.5,
-      3.9,
-      4.8
-     ],
-     "margem": 0.1314,
-     "valor": [
-      -0.0861,
-      -0.163,
-      -0.1546
-     ]
-    },
-    "888sport.de": {
-     "odds": [
-      1.5,
-      3.9,
-      4.8
-     ],
-     "margem": 0.1314,
-     "valor": [
-      -0.0861,
-      -0.163,
-      -0.1546
-     ]
-    },
-    "888sport.dk": {
-     "odds": [
-      1.5,
-      3.9,
-      4.8
-     ],
-     "margem": 0.1314,
-     "valor": [
-      -0.0861,
-      -0.163,
-      -0.1546
-     ]
-    },
-    "888sport.es": {
-     "odds": [
-      1.5,
-      3.9,
-      4.8
-     ],
-     "margem": 0.1314,
-     "valor": [
-      -0.0861,
-      -0.163,
-      -0.1546
-     ]
-    },
-    "betano": {
-     "odds": [
-      1.53,
-      4.1,
-      4.7
-     ],
-     "margem": 0.1103,
-     "valor": [
-      -0.0678,
-      -0.1201,
-      -0.1722
-     ]
-    },
-    "betano.bg": {
-     "odds": [
-      1.53,
-      4.1,
-      4.7
-     ],
-     "margem": 0.1103,
-     "valor": [
-      -0.0678,
-      -0.1201,
-      -0.1722
-     ]
-    },
-    "betano.ca": {
-     "odds": [
-      1.53,
-      4.1,
-      4.7
-     ],
-     "margem": 0.1103,
-     "valor": [
-      -0.0678,
-      -0.1201,
-      -0.1722
-     ]
-    },
-    "betano.cz": {
-     "odds": [
-      1.52,
-      4.05,
-      4.6
-     ],
-     "margem": 0.1222,
-     "valor": [
-      -0.0739,
-      -0.1308,
-      -0.1898
-     ]
-    },
-    "betano.dk": {
-     "odds": [
-      1.53,
-      4.1,
-      4.7
-     ],
-     "margem": 0.1103,
-     "valor": [
-      -0.0678,
-      -0.1201,
-      -0.1722
-     ]
-    },
-    "betano.mx": {
-     "odds": [
-      1.53,
-      4.1,
-      4.7
-     ],
-     "margem": 0.1103,
-     "valor": [
-      -0.0678,
-      -0.1201,
-      -0.1722
-     ]
-    },
-    "betano.pe": {
-     "odds": [
-      1.53,
-      4.1,
-      4.7
-     ],
-     "margem": 0.1103,
-     "valor": [
-      -0.0678,
-      -0.1201,
-      -0.1722
-     ]
-    },
     "betano.pt": {
      "odds": [
-      1.42,
-      3.8,
-      4.25
+      1.93,
+      2.9,
+      3.05
      ],
-     "margem": 0.2027,
+     "margem": 0.1908,
      "valor": [
-      -0.1349,
-      -0.1845,
-      -0.2515
-     ]
-    },
-    "betano.ro": {
-     "odds": [
-      1.53,
-      4.1,
-      4.7
-     ],
-     "margem": 0.1103,
-     "valor": [
-      -0.0678,
-      -0.1201,
-      -0.1722
-     ]
-    },
-    "bwin": {
-     "odds": [
-      1.53,
-      4.1,
-      4.6
-     ],
-     "margem": 0.1149,
-     "valor": [
-      -0.0678,
-      -0.1201,
-      -0.1898
-     ]
-    },
-    "bwin.dk": {
-     "odds": [
-      1.53,
-      4.1,
-      4.6
-     ],
-     "margem": 0.1149,
-     "valor": [
-      -0.0678,
-      -0.1201,
-      -0.1898
-     ]
-    },
-    "bwin.es": {
-     "odds": [
-      1.53,
-      4.1,
-      4.6
-     ],
-     "margem": 0.1149,
-     "valor": [
-      -0.0678,
-      -0.1201,
-      -0.1898
-     ]
-    },
-    "pokerstars.it": {
-     "odds": [
-      1.5,
-      4,
-      5
-     ],
-     "margem": 0.1167,
-     "valor": [
-      -0.0861,
-      -0.1415,
-      -0.1194
+      -0.1501,
+      -0.1618,
+      -0.1747
      ]
     }
    },
    "melhor_pt": [
     {
-     "casa": "betano",
-     "odd": 1.53,
-     "valor": -0.0678
+     "casa": "betano.pt",
+     "odd": 1.93,
+     "valor": -0.1501
     },
     {
-     "casa": "betano",
-     "odd": 4.1,
-     "valor": -0.1201
+     "casa": "betano.pt",
+     "odd": 2.9,
+     "valor": -0.1618
     },
     {
-     "casa": "pokerstars.it",
-     "odd": 5,
+     "casa": "betano.pt",
+     "odd": 3.05,
+     "valor": -0.1747
+    }
+   ]
+  },
+  {
+   "jogo": "Sporting CP – Maritimo Madeira",
+   "liga": "portugal/liga-portugal",
+   "hora": "2026-12-04T20:15:00.000Z",
+   "casas": 287,
+   "pinnacle": [
+    1.139,
+    9.03,
+    18.26
+   ],
+   "justo": [
+    0.8414,
+    0.1061,
+    0.0525
+   ],
+   "margem_pinnacle": 0.0435,
+   "pt": {
+    "betano.pt": {
+     "odds": [
+      1.18,
+      8.25,
+      18
+     ],
+     "margem": 0.0242,
+     "valor": [
+      -0.0072,
+      -0.1244,
+      -0.0553
+     ]
+    }
+   },
+   "melhor_pt": [
+    {
+     "casa": "betano.pt",
+     "odd": 1.18,
+     "valor": -0.0072
+    },
+    {
+     "casa": "betano.pt",
+     "odd": 8.25,
+     "valor": -0.1244
+    },
+    {
+     "casa": "betano.pt",
+     "odd": 18,
+     "valor": -0.0553
+    }
+   ]
+  },
+  {
+   "jogo": "AS Roma – Bologna FC",
+   "liga": "italy/primavera-1",
+   "hora": "2026-12-04T15:00:00.000Z",
+   "casas": 10,
+   "falta": "sem 1X2 da Pinnacle"
+  },
+  {
+   "jogo": "Arminia Bielefeld – Dynamo Dresden",
+   "liga": "germany/2-bundesliga",
+   "hora": "2026-12-04T17:30:00.000Z",
+   "casas": 283,
+   "pinnacle": [
+    1.833,
+    4.01,
+    4.19
+   ],
+   "justo": [
+    0.5278,
+    0.2413,
+    0.2309
+   ],
+   "margem_pinnacle": 0.0336,
+   "pt": {
+    "betano.pt": {
+     "odds": [
+      1.82,
+      3.65,
+      3.9
+     ],
+     "margem": 0.0798,
+     "valor": [
+      -0.0394,
+      -0.1194,
+      -0.0995
+     ]
+    }
+   },
+   "melhor_pt": [
+    {
+     "casa": "betano.pt",
+     "odd": 1.82,
+     "valor": -0.0394
+    },
+    {
+     "casa": "betano.pt",
+     "odd": 3.65,
      "valor": -0.1194
+    },
+    {
+     "casa": "betano.pt",
+     "odd": 3.9,
+     "valor": -0.0995
+    }
+   ]
+  },
+  {
+   "jogo": "Energie Cottbus – VfL 1899 Osnabruck",
+   "liga": "germany/2-bundesliga",
+   "hora": "2026-12-04T17:30:00.000Z",
+   "casas": 283,
+   "pinnacle": [
+    2.67,
+    3.56,
+    2.67
+   ],
+   "justo": [
+    0.3636,
+    0.2727,
+    0.3636
+   ],
+   "margem_pinnacle": 0.03,
+   "pt": {
+    "betano.pt": {
+     "odds": [
+      2.5,
+      3.5,
+      2.52
+     ],
+     "margem": 0.0825,
+     "valor": [
+      -0.0909,
+      -0.0455,
+      -0.0836
+     ]
+    }
+   },
+   "melhor_pt": [
+    {
+     "casa": "betano.pt",
+     "odd": 2.5,
+     "valor": -0.0909
+    },
+    {
+     "casa": "betano.pt",
+     "odd": 3.5,
+     "valor": -0.0455
+    },
+    {
+     "casa": "betano.pt",
+     "odd": 2.52,
+     "valor": -0.0836
     }
    ]
   }
  ],
  "casas_vistas": {
-  "18bet": 2,
-  "1xbet": 2,
-  "1xbit": 2,
-  "20bet": 2,
-  "22bet": 2,
-  "31bet": 2,
-  "500.casino": 2,
-  "7bet.co.uk": 2,
-  "7bet.lt": 2,
-  "888sport": 2,
-  "888sport.ca": 2,
-  "888sport.de": 2,
-  "888sport.dk": 2,
-  "888sport.es": 2,
-  "888sport.it": 1,
-  "admiralbet.ba": 2,
-  "admiralbet.me": 2,
-  "admiralbet.rs": 2,
-  "allbritishcasino": 2,
-  "alphawin": 2,
-  "apuestatotal": 2,
-  "asports.bet": 2,
-  "atg.se": 1,
-  "balkanbet.rs": 2,
-  "bcgame": 2,
-  "bet3000": 2,
-  "bet365": 2,
-  "bet365-nj": 2,
-  "bet365.bet.ar": 2,
-  "bet365.de": 2,
-  "bet365.es": 2,
-  "bet365.fr": 2,
-  "bet365.gr": 2,
-  "bet365.it": 2,
-  "bet365.nl": 2,
-  "bet487": 2,
-  "betano": 2,
-  "betano.bg": 2,
-  "betano.ca": 2,
-  "betano.cz": 2,
-  "betano.dk": 2,
-  "betano.mx": 2,
-  "betano.pe": 2,
-  "betano.pt": 2,
-  "betano.ro": 2,
-  "betfair-ex": 2,
-  "betfirst.be": 1,
-  "betflag.it": 2,
-  "betfred": 2,
-  "betfury": 2,
-  "betify": 2,
-  "betika": 2,
-  "betinia.dk": 2,
-  "betmgm": 2,
-  "betmgm.co.uk": 1,
-  "betonred": 2,
-  "betpawa.cm": 2,
-  "betplay.io": 2,
-  "betsafe": 1,
-  "betsson": 1,
-  "betuk": 1,
-  "betwhale.ag": 2,
-  "betwinner": 2,
-  "bingoal.be": 1,
-  "blaze": 2,
-  "blaze.bet.br": 2,
-  "bluechip": 2,
-  "bodog.eu": 2,
-  "bolsadeaposta-spb": 2,
-  "borgata": 2,
-  "bovada.lv": 2,
-  "bwin": 2,
-  "bwin.dk": 2,
-  "bwin.es": 2,
-  "caesars": 2,
-  "campobet.dk": 2,
-  "casapariurilor.ro": 2,
-  "cloudbet": 2,
-  "cmd368": 2,
-  "coolbet": 2,
-  "coolzino": 2,
-  "coral": 2,
-  "cryptoleo": 2,
-  "dafabet": 2,
-  "duel": 2,
-  "duelbits": 2,
-  "efortuna.pl": 2,
-  "efortuna.ro": 2,
-  "esportivabet": 2,
-  "estrelabet": 2,
-  "estrelabet.bet.br": 2,
-  "eurobet.it": 2,
-  "expekt.dk": 2,
-  "expekt.se": 2,
-  "fair999-ex": 2,
-  "fairpari": 2,
-  "fanduel": 2,
-  "fdj": 1,
-  "fezbet": 2,
-  "fortunejack": 2,
-  "freshbet": 2,
-  "goldbet.it": 2,
-  "goldenbet": 2,
-  "goldenpalacesports.be": 2,
-  "greatwin": 2,
-  "grosvenor": 1,
-  "hardrockbet": 2,
-  "hth": 2,
-  "iddaa": 2,
-  "inkabet": 1,
-  "ivibet": 2,
-  "jackbit": 2,
-  "kaiyun": 2,
-  "kto": 1,
-  "kto.bet.br": 1,
-  "ladbrokes": 2,
-  "leovegas": 1,
-  "leovegas.dk": 2,
-  "leovegas.es": 1,
-  "leyusports": 2,
-  "librabet": 2,
-  "livescorebet": 1,
-  "lottoland": 2,
-  "lottomatica.it": 2,
-  "mansion88": 2,
-  "marathonbet": 2,
-  "maxbet.ro": 2,
-  "megadice": 2,
-  "megapari": 2,
-  "melbet": 2,
-  "merkurxtip.cz": 2,
-  "mozzartbet": 2,
-  "mrbit.ro": 2,
-  "mrgreen": 2,
-  "mrgreen.dk": 2,
-  "mystake": 2,
-  "napoleonsports.be": 2,
-  "netbet": 2,
-  "netbet.co.uk": 2,
-  "netbet.it": 2,
-  "nextbet": 2,
-  "ninecasino": 2,
-  "nordicbet": 1,
-  "ole777": 2,
-  "orbitx": 2,
-  "paddypower": 2,
-  "paf": 1,
-  "paf.es": 1,
-  "pamestoixima.gr": 2,
-  "partycasino": 2,
-  "partypoker": 2,
-  "pin88": 2,
-  "pinnacle": 2,
-  "pinnacle+30": 2,
-  "piwi247-ex": 2,
-  "piwi247-spb": 2,
-  "pixbet": 2,
-  "planetwin365.it": 2,
-  "pmu": 1,
-  "pointsbet.com.au": 2,
-  "pokerstars": 2,
-  "pokerstars.it": 2,
-  "pokerstars.ro": 2,
-  "powbet": 2,
-  "prolineplus": 1,
-  "ps3838": 2,
-  "quickwin": 2,
-  "rabona": 2,
-  "rainbet": 2,
-  "rajbets": 2,
-  "razed": 2,
-  "rollbit": 2,
-  "rolletto": 2,
-  "roobet": 2,
-  "rushbet.co": 1,
-  "sabasports": 2,
-  "scooore.be": 1,
-  "sharpbet": 1,
-  "sharpxch": 2,
-  "sisal.it": 2,
-  "snai.it": 2,
-  "soccerbet.rs": 2,
-  "spelet.lv": 2,
-  "sportaza": 2,
-  "sportingbet": 2,
-  "sportsinteraction": 2,
-  "sportuna": 2,
-  "stake": 2,
-  "starcasino.be": 2,
-  "stoiximan": 2,
-  "superbet": 2,
-  "superbet.pl": 2,
-  "superbet.ro": 2,
-  "superbet.rs": 2,
-  "svenskaspel": 1,
-  "tab.com.au": 1,
-  "tabtouch": 1,
-  "tiptorro": 2,
-  "tonybet": 2,
-  "toto.nl": 2,
-  "unibet": 1,
-  "unibet.be": 1,
-  "unibet.com.au": 1,
-  "unibet.dk": 1,
-  "unibet.fr": 1,
-  "unibet.ie": 1,
-  "unibet.se": 1,
-  "vave": 2,
-  "velobet": 2,
-  "virginbet": 1,
-  "wazamba": 2,
-  "wettarena": 2,
-  "williamhill-nj": 2,
-  "winamax.es": 2,
-  "winbet.bg": 2,
-  "winbet.ro": 2,
-  "winpot.mx": 2,
-  "zebet.fr": 1,
-  "admiralbet.it": 1,
-  "betonline.ag": 1,
-  "lowvig.ag": 1,
-  "quigioco.it": 1,
-  "sbobet": 1,
-  "sportsbetting.ag": 1,
-  "tigergaming": 1
+  "18bet": 5,
+  "198bet": 4,
+  "1xbet": 6,
+  "1xbit": 6,
+  "20bet": 5,
+  "22bet": 6,
+  "31bet": 5,
+  "4casters": 4,
+  "500.casino": 4,
+  "7bet.co.uk": 5,
+  "7bet.lt": 5,
+  "888sport": 5,
+  "888sport.ca": 5,
+  "888sport.de": 5,
+  "888sport.dk": 5,
+  "888sport.es": 5,
+  "888sport.it": 5,
+  "admiralbet.ba": 4,
+  "admiralbet.it": 5,
+  "admiralbet.me": 4,
+  "admiralbet.rs": 4,
+  "afb88": 4,
+  "allbritishcasino": 4,
+  "alphawin": 5,
+  "apuestatotal": 5,
+  "asports.bet": 5,
+  "atg.se": 5,
+  "balkanbet.rs": 4,
+  "ballybet": 4,
+  "bcgame": 4,
+  "bet3000": 5,
+  "bet365": 5,
+  "bet365-nj": 5,
+  "bet365.bet.ar": 5,
+  "bet365.de": 5,
+  "bet365.es": 5,
+  "bet365.fr": 5,
+  "bet365.gr": 5,
+  "bet365.it": 5,
+  "bet365.nl": 5,
+  "bet487": 5,
+  "betano": 5,
+  "betano.bg": 5,
+  "betano.ca": 5,
+  "betano.cz": 5,
+  "betano.de": 5,
+  "betano.dk": 5,
+  "betano.mx": 5,
+  "betano.pe": 5,
+  "betano.pt": 5,
+  "betano.ro": 5,
+  "betcenter.be": 4,
+  "betcity.nl": 5,
+  "betfair-ex": 5,
+  "betfirst.be": 5,
+  "betflag.it": 5,
+  "betfred": 5,
+  "betfury": 4,
+  "betify": 4,
+  "betika": 5,
+  "betinia.dk": 5,
+  "betmgm": 4,
+  "betmgm.co.uk": 5,
+  "betonline.ag": 4,
+  "betonred": 4,
+  "betparx": 4,
+  "betpawa.cm": 5,
+  "betplay": 4,
+  "betplay.io": 4,
+  "betrivers": 5,
+  "betsafe": 5,
+  "betsson": 5,
+  "betuk": 5,
+  "betway": 5,
+  "betway.es": 4,
+  "betwhale.ag": 4,
+  "betwinner": 6,
+  "bingoal.be": 4,
+  "blaze": 4,
+  "blaze.bet.br": 4,
+  "bluechip": 4,
+  "bodog.eu": 6,
+  "bolsadeaposta-spb": 5,
+  "borgata": 4,
+  "bovada.lv": 6,
+  "bwin": 4,
+  "bwin.de": 4,
+  "bwin.dk": 4,
+  "bwin.es": 4,
+  "bwin.fr": 4,
+  "caesars": 4,
+  "campobet.dk": 5,
+  "casapariurilor.ro": 5,
+  "cashpoint": 4,
+  "cloudbet": 5,
+  "cmd368": 5,
+  "codere.es": 4,
+  "coolbet": 4,
+  "coolzino": 4,
+  "coral": 4,
+  "cryptoleo": 4,
+  "dafabet": 5,
+  "desertdiamond": 4,
+  "draftkings": 4,
+  "duel": 4,
+  "duelbits": 5,
+  "efortuna.pl": 5,
+  "efortuna.ro": 5,
+  "espnbet": 4,
+  "esportivabet": 4,
+  "estrelabet": 5,
+  "estrelabet.bet.br": 5,
+  "eurobet.it": 5,
+  "expekt.dk": 4,
+  "expekt.se": 4,
+  "fair999-ex": 5,
+  "fairpari": 6,
+  "fanduel": 4,
+  "fdj": 4,
+  "fezbet": 5,
+  "fonbet": 5,
+  "fortunejack": 4,
+  "freshbet": 5,
+  "gamdom": 5,
+  "goldbet.it": 5,
+  "goldenbet": 5,
+  "goldenpalacesports.be": 4,
+  "greatwin": 5,
+  "grosvenor": 5,
+  "hardrockbet": 4,
+  "hth": 5,
+  "iddaa": 5,
+  "inkabet": 5,
+  "ivibet": 5,
+  "jackbit": 5,
+  "jacks.nl": 5,
+  "kaiyun": 5,
+  "kalshi": 4,
+  "kto": 4,
+  "kto.bet.br": 4,
+  "ladbrokes": 4,
+  "leovegas": 5,
+  "leovegas.dk": 4,
+  "leovegas.es": 4,
+  "leovegas.it": 4,
+  "leyusports": 5,
+  "librabet": 5,
+  "livescorebet": 5,
+  "lottoland": 5,
+  "lottomatica.it": 5,
+  "lowvig.ag": 4,
+  "mansion88": 5,
+  "marathonbet": 5,
+  "maxbet.ro": 5,
+  "maxbet.rs": 4,
+  "megadice": 4,
+  "megapari": 6,
+  "melbet": 6,
+  "merkurbets": 4,
+  "merkurxtip.cz": 4,
+  "midnite": 4,
+  "mozzartbet": 5,
+  "mrbit.ro": 4,
+  "mrgreen": 5,
+  "mrgreen.dk": 5,
+  "mystake": 5,
+  "napoleonsports.be": 5,
+  "netbet": 5,
+  "netbet.co.uk": 5,
+  "netbet.it": 5,
+  "nextbet": 5,
+  "ninecasino": 4,
+  "nordicbet": 5,
+  "oddset": 4,
+  "ole777": 5,
+  "orbitx": 5,
+  "overtime.io": 4,
+  "paddypower": 4,
+  "paf": 5,
+  "paf.es": 4,
+  "pamestoixima.gr": 4,
+  "partycasino": 4,
+  "partypoker": 4,
+  "pin88": 5,
+  "pinnacle": 5,
+  "pinnacle+30": 5,
+  "piwi247-ex": 5,
+  "piwi247-spb": 5,
+  "pixbet": 4,
+  "planetwin365.it": 5,
+  "pmu": 4,
+  "pointsbet.com.au": 4,
+  "pokerstars": 4,
+  "pokerstars.fr": 4,
+  "pokerstars.it": 5,
+  "pokerstars.ro": 4,
+  "polymarket": 4,
+  "powbet": 4,
+  "prolineplus": 4,
+  "ps3838": 5,
+  "quickwin": 4,
+  "quigioco.it": 4,
+  "rabona": 4,
+  "rainbet": 4,
+  "rajbets": 4,
+  "razed": 4,
+  "rollbit": 4,
+  "rolletto": 5,
+  "roobet": 4,
+  "rushbet.co": 5,
+  "sabasports": 5,
+  "sbobet": 4,
+  "scooore.be": 4,
+  "sharpbet": 4,
+  "sharpxch": 5,
+  "singbet": 5,
+  "singbet-b": 5,
+  "singbet-c": 5,
+  "sisal.it": 5,
+  "snai.it": 5,
+  "soccerbet.rs": 5,
+  "solabet": 4,
+  "spelet.lv": 6,
+  "sportaza": 5,
+  "sportingbet": 4,
+  "sportsbetting.ag": 4,
+  "sportsinteraction": 4,
+  "sportuna": 5,
+  "sportwetten.de": 5,
+  "stake": 4,
+  "starcasino.be": 5,
+  "stoiximan": 5,
+  "sugarhouse": 5,
+  "superbet": 5,
+  "superbet.pl": 5,
+  "superbet.ro": 5,
+  "superbet.rs": 5,
+  "svenskaspel": 5,
+  "tab.com.au": 5,
+  "tabtouch": 5,
+  "thescore": 4,
+  "thunderpick.io": 4,
+  "tigergaming": 4,
+  "tipico": 5,
+  "tiptorro": 5,
+  "tonybet": 5,
+  "toto.nl": 5,
+  "unibet": 5,
+  "unibet.be": 4,
+  "unibet.com.au": 4,
+  "unibet.dk": 4,
+  "unibet.fr": 4,
+  "unibet.ie": 5,
+  "unibet.nl": 5,
+  "unibet.se": 5,
+  "vave": 5,
+  "velobet": 5,
+  "virginbet": 5,
+  "wazamba": 5,
+  "wettarena": 5,
+  "williamhill-nj": 4,
+  "winamax.de": 5,
+  "winamax.es": 5,
+  "winamax.fr": 4,
+  "winbet.bg": 5,
+  "winbet.ro": 5,
+  "winpot.mx": 5,
+  "zebet.fr": 4,
+  "3et": 3,
+  "aceshigh.ag": 3,
+  "bet99": 3,
+  "betdex": 3,
+  "betus": 1,
+  "betwar": 3,
+  "betway.de": 3,
+  "buckeye": 3,
+  "draftkings-predictions": 1,
+  "fanaticsmarkets": 1,
+  "fourwinds": 3,
+  "limitless-ex": 1,
+  "matchbook": 3,
+  "paradisewager": 3,
+  "polymarket.us": 3,
+  "prophetx": 1,
+  "sx.bet": 3,
+  "topodds": 3,
+  "vertex": 3,
+  "jazzsports": 2
  },
  "notas": [
-  "jogos com odds nos próximos 2 dias: 304",
-  "parou: /odds → 429 {\"error\":{\"message\":\"You are being rate limited. Please wait before making more requests to this endpoint.\",\"code\":\"RATE_LIMITED\",\"details\":\"Please wait 0.19 seconds before making another request to /"
+  "jogos com odds nos próximos 2 dias: 304"
  ],
  "resumo": {
-  "jogos_medidos": 2,
-  "resultados": 6,
+  "jogos_medidos": 5,
+  "resultados": 15,
   "melhor_pt_acima_0": 0,
   "melhor_pt_acima_3": 0,
   "por_casa": {
-   "888sport": {
-    "jogos": 2,
-    "margem": 0.13,
-    "acima3": 0,
-    "acima0": 0
-   },
-   "888sport.ca": {
-    "jogos": 2,
-    "margem": 0.13,
-    "acima3": 0,
-    "acima0": 0
-   },
-   "888sport.de": {
-    "jogos": 2,
-    "margem": 0.13,
-    "acima3": 0,
-    "acima0": 0
-   },
-   "888sport.dk": {
-    "jogos": 2,
-    "margem": 0.13,
-    "acima3": 0,
-    "acima0": 0
-   },
-   "888sport.es": {
-    "jogos": 2,
-    "margem": 0.13,
-    "acima3": 0,
-    "acima0": 0
-   },
-   "888sport.it": {
-    "jogos": 1,
-    "margem": 0.1398,
-    "acima3": 0,
-    "acima0": 0
-   },
-   "betano": {
-    "jogos": 2,
-    "margem": 0.1103,
-    "acima3": 0,
-    "acima0": 0
-   },
-   "betano.bg": {
-    "jogos": 2,
-    "margem": 0.1103,
-    "acima3": 0,
-    "acima0": 0
-   },
-   "betano.ca": {
-    "jogos": 2,
-    "margem": 0.1103,
-    "acima3": 0,
-    "acima0": 0
-   },
-   "betano.cz": {
-    "jogos": 2,
-    "margem": 0.12,
-    "acima3": 0,
-    "acima0": 0
-   },
-   "betano.dk": {
-    "jogos": 2,
-    "margem": 0.1103,
-    "acima3": 0,
-    "acima0": 0
-   },
-   "betano.mx": {
-    "jogos": 2,
-    "margem": 0.1103,
-    "acima3": 0,
-    "acima0": 0
-   },
-   "betano.pe": {
-    "jogos": 2,
-    "margem": 0.1103,
-    "acima3": 0,
-    "acima0": 0
-   },
    "betano.pt": {
-    "jogos": 2,
-    "margem": 0.2031,
-    "acima3": 0,
-    "acima0": 0
-   },
-   "betano.ro": {
-    "jogos": 2,
-    "margem": 0.1103,
-    "acima3": 0,
-    "acima0": 0
-   },
-   "bwin": {
-    "jogos": 2,
-    "margem": 0.1114,
-    "acima3": 0,
-    "acima0": 0
-   },
-   "bwin.dk": {
-    "jogos": 2,
-    "margem": 0.1114,
-    "acima3": 0,
-    "acima0": 0
-   },
-   "bwin.es": {
-    "jogos": 2,
-    "margem": 0.1114,
-    "acima3": 0,
-    "acima0": 0
-   },
-   "pokerstars.it": {
-    "jogos": 2,
-    "margem": 0.1124,
+    "jogos": 5,
+    "margem": 0.0954,
     "acima3": 0,
     "acima0": 0
    }
