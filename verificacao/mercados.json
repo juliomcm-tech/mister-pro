@@ -1,0 +1,1784 @@
+{
+ "quando": "2026-12-03T22:16:22.184Z",
+ "total": 4814,
+ "mercados": [
+  {
+   "id": 101,
+   "nome": "Full Time Result",
+   "tipo": "1x2",
+   "h": 0,
+   "o": "103:2 101:1 102:X"
+  },
+  {
+   "id": 106,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 0.5,
+   "o": "106:Over 107:Under"
+  },
+  {
+   "id": 108,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 1.5,
+   "o": "108:Over 109:Under"
+  },
+  {
+   "id": 1010,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 2.5,
+   "o": "1011:Under 1010:Over"
+  },
+  {
+   "id": 1012,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 3.5,
+   "o": "1012:Over 1013:Under"
+  },
+  {
+   "id": 1014,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 4.5,
+   "o": "1015:Under 1014:Over"
+  },
+  {
+   "id": 1016,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 5.5,
+   "o": "1017:Under 1016:Over"
+  },
+  {
+   "id": 1018,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 6.5,
+   "o": "1018:Over 1019:Under"
+  },
+  {
+   "id": 1020,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 7.5,
+   "o": "1020:Over 1021:Under"
+  },
+  {
+   "id": 1022,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 8.5,
+   "o": "1022:Over 1023:Under"
+  },
+  {
+   "id": 10158,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 0.25,
+   "o": "10159:Under 10158:Over"
+  },
+  {
+   "id": 10160,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 0.75,
+   "o": "10160:Over 10161:Under"
+  },
+  {
+   "id": 10162,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 1,
+   "o": "10162:Over 10163:Under"
+  },
+  {
+   "id": 10164,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 1.25,
+   "o": "10165:Under 10164:Over"
+  },
+  {
+   "id": 10166,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 1.75,
+   "o": "10167:Under 10166:Over"
+  },
+  {
+   "id": 10168,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 2,
+   "o": "10169:Under 10168:Over"
+  },
+  {
+   "id": 10170,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 2.25,
+   "o": "10171:Under 10170:Over"
+  },
+  {
+   "id": 10172,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 2.75,
+   "o": "10173:Under 10172:Over"
+  },
+  {
+   "id": 10174,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 3,
+   "o": "10175:Under 10174:Over"
+  },
+  {
+   "id": 10176,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 3.25,
+   "o": "10176:Over 10177:Under"
+  },
+  {
+   "id": 10178,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 3.75,
+   "o": "10178:Over 10179:Under"
+  },
+  {
+   "id": 10180,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 4,
+   "o": "10181:Under 10180:Over"
+  },
+  {
+   "id": 10182,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 4.25,
+   "o": "10182:Over 10183:Under"
+  },
+  {
+   "id": 10184,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 4.75,
+   "o": "10185:Under 10184:Over"
+  },
+  {
+   "id": 10186,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 5,
+   "o": "10187:Under 10186:Over"
+  },
+  {
+   "id": 10188,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 5.25,
+   "o": "10188:Over 10189:Under"
+  },
+  {
+   "id": 10190,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 5.75,
+   "o": "10190:Over 10191:Under"
+  },
+  {
+   "id": 10192,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 6,
+   "o": "10193:Under 10192:Over"
+  },
+  {
+   "id": 10194,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 6.25,
+   "o": "10195:Under 10194:Over"
+  },
+  {
+   "id": 10196,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 6.75,
+   "o": "10197:Under 10196:Over"
+  },
+  {
+   "id": 10198,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 7,
+   "o": "10198:Over 10199:Under"
+  },
+  {
+   "id": 10200,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 7.25,
+   "o": "10201:Under 10200:Over"
+  },
+  {
+   "id": 10202,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 7.75,
+   "o": "10203:Under 10202:Over"
+  },
+  {
+   "id": 10204,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 8,
+   "o": "10205:Under 10204:Over"
+  },
+  {
+   "id": 10206,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 8.25,
+   "o": "10206:Over 10207:Under"
+  },
+  {
+   "id": 10214,
+   "nome": "Draw No Bet",
+   "tipo": "drawnobet",
+   "h": 0,
+   "o": "10214:1 10215:2"
+  },
+  {
+   "id": 101902,
+   "nome": "Double Chance Full Time",
+   "tipo": "doublechance",
+   "h": 0,
+   "o": "101903:12 101902:1X 101904:2X"
+  },
+  {
+   "id": 102895,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 0.5,
+   "o": "102896:Under 102895:Over"
+  },
+  {
+   "id": 102897,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 1,
+   "o": "102897:Over 102898:Under"
+  },
+  {
+   "id": 102899,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 1.5,
+   "o": "102900:Under 102899:Over"
+  },
+  {
+   "id": 102901,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 2,
+   "o": "102902:Under 102901:Over"
+  },
+  {
+   "id": 102903,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 2.5,
+   "o": "102904:Under 102903:Over"
+  },
+  {
+   "id": 102905,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 3,
+   "o": "102905:Over 102906:Under"
+  },
+  {
+   "id": 102907,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 3.5,
+   "o": "102907:Over 102908:Under"
+  },
+  {
+   "id": 102909,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 4,
+   "o": "102910:Under 102909:Over"
+  },
+  {
+   "id": 102911,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 4.5,
+   "o": "102911:Over 102912:Under"
+  },
+  {
+   "id": 102913,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 5,
+   "o": "102914:Under 102913:Over"
+  },
+  {
+   "id": 102915,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 5.5,
+   "o": "102916:Under 102915:Over"
+  },
+  {
+   "id": 102917,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 6,
+   "o": "102918:Under 102917:Over"
+  },
+  {
+   "id": 102919,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 6.5,
+   "o": "102919:Over 102920:Under"
+  },
+  {
+   "id": 102921,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 7,
+   "o": "102921:Over 102922:Under"
+  },
+  {
+   "id": 102923,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 7.5,
+   "o": "102924:Under 102923:Over"
+  },
+  {
+   "id": 102925,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 8,
+   "o": "102925:Over 102926:Under"
+  },
+  {
+   "id": 102927,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 8.5,
+   "o": "102927:Over 102928:Under"
+  },
+  {
+   "id": 102929,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 9,
+   "o": "102929:Over 102930:Under"
+  },
+  {
+   "id": 102931,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 9.5,
+   "o": "102932:Under 102931:Over"
+  },
+  {
+   "id": 102933,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 10,
+   "o": "102934:Under 102933:Over"
+  },
+  {
+   "id": 102935,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 10.5,
+   "o": "102936:Under 102935:Over"
+  },
+  {
+   "id": 102937,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 11,
+   "o": "102938:Under 102937:Over"
+  },
+  {
+   "id": 102939,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 11.5,
+   "o": "102939:Over 102940:Under"
+  },
+  {
+   "id": 102941,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 12,
+   "o": "102941:Over 102942:Under"
+  },
+  {
+   "id": 102943,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 12.5,
+   "o": "102943:Over 102944:Under"
+  },
+  {
+   "id": 102945,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 13,
+   "o": "102946:Under 102945:Over"
+  },
+  {
+   "id": 102947,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 13.5,
+   "o": "102947:Over 102948:Under"
+  },
+  {
+   "id": 102949,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 14,
+   "o": "102949:Over 102950:Under"
+  },
+  {
+   "id": 102951,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 14.5,
+   "o": "102951:Over 102952:Under"
+  },
+  {
+   "id": 102953,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 15,
+   "o": "102953:Over 102954:Under"
+  },
+  {
+   "id": 102955,
+   "nome": "Goalkeeper Saves - Over Under Full Time",
+   "tipo": "totals-saves",
+   "h": 15.5,
+   "o": "102956:Under 102955:Over"
+  },
+  {
+   "id": 103629,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 0.5,
+   "o": "103630:Under 103629:Over"
+  },
+  {
+   "id": 103631,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 1,
+   "o": "103631:Over 103632:Under"
+  },
+  {
+   "id": 103633,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 1.5,
+   "o": "103634:Under 103633:Over"
+  },
+  {
+   "id": 103635,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 2,
+   "o": "103635:Over 103636:Under"
+  },
+  {
+   "id": 103637,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 2.5,
+   "o": "103637:Over 103638:Under"
+  },
+  {
+   "id": 103639,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 3,
+   "o": "103639:Over 103640:Under"
+  },
+  {
+   "id": 103641,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 3.5,
+   "o": "103641:Over 103642:Under"
+  },
+  {
+   "id": 103643,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 4,
+   "o": "103644:Under 103643:Over"
+  },
+  {
+   "id": 103645,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 4.5,
+   "o": "103646:Under 103645:Over"
+  },
+  {
+   "id": 103647,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 5,
+   "o": "103647:Over 103648:Under"
+  },
+  {
+   "id": 103649,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 5.5,
+   "o": "103649:Over 103650:Under"
+  },
+  {
+   "id": 103651,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 6,
+   "o": "103651:Over 103652:Under"
+  },
+  {
+   "id": 103653,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 6.5,
+   "o": "103654:Under 103653:Over"
+  },
+  {
+   "id": 103655,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 7,
+   "o": "103656:Under 103655:Over"
+  },
+  {
+   "id": 103657,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 7.5,
+   "o": "103658:Under 103657:Over"
+  },
+  {
+   "id": 103659,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 8,
+   "o": "103660:Under 103659:Over"
+  },
+  {
+   "id": 103661,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 8.5,
+   "o": "103662:Under 103661:Over"
+  },
+  {
+   "id": 103663,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 9,
+   "o": "103663:Over 103664:Under"
+  },
+  {
+   "id": 103665,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 9.5,
+   "o": "103665:Over 103666:Under"
+  },
+  {
+   "id": 103667,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 10,
+   "o": "103668:Under 103667:Over"
+  },
+  {
+   "id": 103669,
+   "nome": "Substitutions - Over Under Full Time",
+   "tipo": "totals-substitutions",
+   "h": 10.5,
+   "o": "103670:Under 103669:Over"
+  },
+  {
+   "id": 104061,
+   "nome": "Penalties Awarded - Over Under Full Time",
+   "tipo": "totals-penalties-awarded",
+   "h": 0.5,
+   "o": "104061:Over 104062:Under"
+  },
+  {
+   "id": 104063,
+   "nome": "Penalties Awarded - Over Under Full Time",
+   "tipo": "totals-penalties-awarded",
+   "h": 1,
+   "o": "104063:Over 104064:Under"
+  },
+  {
+   "id": 104065,
+   "nome": "Penalties Awarded - Over Under Full Time",
+   "tipo": "totals-penalties-awarded",
+   "h": 1.5,
+   "o": "104066:Under 104065:Over"
+  },
+  {
+   "id": 104067,
+   "nome": "Penalties Awarded - Over Under Full Time",
+   "tipo": "totals-penalties-awarded",
+   "h": 2,
+   "o": "104068:Under 104067:Over"
+  },
+  {
+   "id": 104069,
+   "nome": "Penalties Awarded - Over Under Full Time",
+   "tipo": "totals-penalties-awarded",
+   "h": 2.5,
+   "o": "104069:Over 104070:Under"
+  },
+  {
+   "id": 104071,
+   "nome": "Penalties Awarded - Over Under Full Time",
+   "tipo": "totals-penalties-awarded",
+   "h": 3,
+   "o": "104071:Over 104072:Under"
+  },
+  {
+   "id": 104073,
+   "nome": "Penalties Awarded - Over Under Full Time",
+   "tipo": "totals-penalties-awarded",
+   "h": 3.5,
+   "o": "104073:Over 104074:Under"
+  },
+  {
+   "id": 104075,
+   "nome": "Penalties Awarded - Over Under Full Time",
+   "tipo": "totals-penalties-awarded",
+   "h": 4,
+   "o": "104075:Over 104076:Under"
+  },
+  {
+   "id": 104077,
+   "nome": "Penalties Awarded - Over Under Full Time",
+   "tipo": "totals-penalties-awarded",
+   "h": 4.5,
+   "o": "104077:Over 104078:Under"
+  },
+  {
+   "id": 104079,
+   "nome": "Penalties Awarded - Over Under Full Time",
+   "tipo": "totals-penalties-awarded",
+   "h": 5,
+   "o": "104079:Over 104080:Under"
+  },
+  {
+   "id": 104081,
+   "nome": "Penalties Awarded - Over Under Full Time",
+   "tipo": "totals-penalties-awarded",
+   "h": 5.5,
+   "o": "104081:Over 104082:Under"
+  },
+  {
+   "id": 104413,
+   "nome": "Penalties Missed - Over Under Full Time",
+   "tipo": "totals-penalties-missed",
+   "h": 0.5,
+   "o": "104414:Under 104413:Over"
+  },
+  {
+   "id": 104415,
+   "nome": "Penalties Missed - Over Under Full Time",
+   "tipo": "totals-penalties-missed",
+   "h": 1,
+   "o": "104416:Under 104415:Over"
+  },
+  {
+   "id": 104417,
+   "nome": "Penalties Missed - Over Under Full Time",
+   "tipo": "totals-penalties-missed",
+   "h": 1.5,
+   "o": "104417:Over 104418:Under"
+  },
+  {
+   "id": 104419,
+   "nome": "Penalties Missed - Over Under Full Time",
+   "tipo": "totals-penalties-missed",
+   "h": 2,
+   "o": "104420:Under 104419:Over"
+  },
+  {
+   "id": 104421,
+   "nome": "Penalties Missed - Over Under Full Time",
+   "tipo": "totals-penalties-missed",
+   "h": 2.5,
+   "o": "104421:Over 104422:Under"
+  },
+  {
+   "id": 104423,
+   "nome": "Penalties Missed - Over Under Full Time",
+   "tipo": "totals-penalties-missed",
+   "h": 3,
+   "o": "104424:Under 104423:Over"
+  },
+  {
+   "id": 104425,
+   "nome": "Penalties Missed - Over Under Full Time",
+   "tipo": "totals-penalties-missed",
+   "h": 3.5,
+   "o": "104425:Over 104426:Under"
+  },
+  {
+   "id": 104427,
+   "nome": "Penalties Missed - Over Under Full Time",
+   "tipo": "totals-penalties-missed",
+   "h": 4,
+   "o": "104427:Over 104428:Under"
+  },
+  {
+   "id": 104429,
+   "nome": "Penalties Missed - Over Under Full Time",
+   "tipo": "totals-penalties-missed",
+   "h": 4.5,
+   "o": "104429:Over 104430:Under"
+  },
+  {
+   "id": 104683,
+   "nome": "Own Goals - Over Under Full Time",
+   "tipo": "totals-own-goals",
+   "h": 0.5,
+   "o": "104684:Under 104683:Over"
+  },
+  {
+   "id": 104685,
+   "nome": "Own Goals - Over Under Full Time",
+   "tipo": "totals-own-goals",
+   "h": 1,
+   "o": "104685:Over 104686:Under"
+  },
+  {
+   "id": 104687,
+   "nome": "Own Goals - Over Under Full Time",
+   "tipo": "totals-own-goals",
+   "h": 1.5,
+   "o": "104688:Under 104687:Over"
+  },
+  {
+   "id": 104689,
+   "nome": "Own Goals - Over Under Full Time",
+   "tipo": "totals-own-goals",
+   "h": 2,
+   "o": "104689:Over 104690:Under"
+  },
+  {
+   "id": 104691,
+   "nome": "Own Goals - Over Under Full Time",
+   "tipo": "totals-own-goals",
+   "h": 2.5,
+   "o": "104691:Over 104692:Under"
+  },
+  {
+   "id": 104693,
+   "nome": "Own Goals - Over Under Full Time",
+   "tipo": "totals-own-goals",
+   "h": 3,
+   "o": "104694:Under 104693:Over"
+  },
+  {
+   "id": 104695,
+   "nome": "Own Goals - Over Under Full Time",
+   "tipo": "totals-own-goals",
+   "h": 3.5,
+   "o": "104696:Under 104695:Over"
+  },
+  {
+   "id": 104697,
+   "nome": "Own Goals - Over Under Full Time",
+   "tipo": "totals-own-goals",
+   "h": 4,
+   "o": "104697:Over 104698:Under"
+  },
+  {
+   "id": 104699,
+   "nome": "Own Goals - Over Under Full Time",
+   "tipo": "totals-own-goals",
+   "h": 4.5,
+   "o": "104699:Over 104700:Under"
+  },
+  {
+   "id": 105229,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 0.5,
+   "o": "105230:Under 105229:Over"
+  },
+  {
+   "id": 105231,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 1,
+   "o": "105231:Over 105232:Under"
+  },
+  {
+   "id": 105233,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 1.5,
+   "o": "105234:Under 105233:Over"
+  },
+  {
+   "id": 105235,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 2,
+   "o": "105235:Over 105236:Under"
+  },
+  {
+   "id": 105237,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 2.5,
+   "o": "105238:Under 105237:Over"
+  },
+  {
+   "id": 105239,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 3,
+   "o": "105240:Under 105239:Over"
+  },
+  {
+   "id": 105241,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 3.5,
+   "o": "105241:Over 105242:Under"
+  },
+  {
+   "id": 105243,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 4,
+   "o": "105244:Under 105243:Over"
+  },
+  {
+   "id": 105245,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 4.5,
+   "o": "105245:Over 105246:Under"
+  },
+  {
+   "id": 105247,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 5,
+   "o": "105248:Under 105247:Over"
+  },
+  {
+   "id": 105249,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 5.5,
+   "o": "105249:Over 105250:Under"
+  },
+  {
+   "id": 105251,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 6,
+   "o": "105252:Under 105251:Over"
+  },
+  {
+   "id": 105253,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 6.5,
+   "o": "105254:Under 105253:Over"
+  },
+  {
+   "id": 105255,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 7,
+   "o": "105255:Over 105256:Under"
+  },
+  {
+   "id": 105257,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 7.5,
+   "o": "105257:Over 105258:Under"
+  },
+  {
+   "id": 105259,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 8,
+   "o": "105259:Over 105260:Under"
+  },
+  {
+   "id": 105261,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 8.5,
+   "o": "105262:Under 105261:Over"
+  },
+  {
+   "id": 105263,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 9,
+   "o": "105264:Under 105263:Over"
+  },
+  {
+   "id": 105265,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 9.5,
+   "o": "105266:Under 105265:Over"
+  },
+  {
+   "id": 105267,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 10,
+   "o": "105267:Over 105268:Under"
+  },
+  {
+   "id": 105269,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 10.5,
+   "o": "105269:Over 105270:Under"
+  },
+  {
+   "id": 105271,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 11,
+   "o": "105272:Under 105271:Over"
+  },
+  {
+   "id": 105273,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 11.5,
+   "o": "105274:Under 105273:Over"
+  },
+  {
+   "id": 105275,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 12,
+   "o": "105275:Over 105276:Under"
+  },
+  {
+   "id": 105277,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 12.5,
+   "o": "105278:Under 105277:Over"
+  },
+  {
+   "id": 105279,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 13,
+   "o": "105279:Over 105280:Under"
+  },
+  {
+   "id": 105281,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 13.5,
+   "o": "105281:Over 105282:Under"
+  },
+  {
+   "id": 105283,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 14,
+   "o": "105283:Over 105284:Under"
+  },
+  {
+   "id": 105285,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 14.5,
+   "o": "105286:Under 105285:Over"
+  },
+  {
+   "id": 105287,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 15,
+   "o": "105287:Over 105288:Under"
+  },
+  {
+   "id": 105289,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 15.5,
+   "o": "105290:Under 105289:Over"
+  },
+  {
+   "id": 105291,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 16,
+   "o": "105291:Over 105292:Under"
+  },
+  {
+   "id": 105293,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 16.5,
+   "o": "105294:Under 105293:Over"
+  },
+  {
+   "id": 105295,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 17,
+   "o": "105296:Under 105295:Over"
+  },
+  {
+   "id": 105297,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 17.5,
+   "o": "105298:Under 105297:Over"
+  },
+  {
+   "id": 105299,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 18,
+   "o": "105300:Under 105299:Over"
+  },
+  {
+   "id": 105301,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 18.5,
+   "o": "105301:Over 105302:Under"
+  },
+  {
+   "id": 105303,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 19,
+   "o": "105304:Under 105303:Over"
+  },
+  {
+   "id": 105305,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 19.5,
+   "o": "105305:Over 105306:Under"
+  },
+  {
+   "id": 105307,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 20,
+   "o": "105307:Over 105308:Under"
+  },
+  {
+   "id": 105309,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 20.5,
+   "o": "105310:Under 105309:Over"
+  },
+  {
+   "id": 105311,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 21,
+   "o": "105312:Under 105311:Over"
+  },
+  {
+   "id": 105313,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 21.5,
+   "o": "105313:Over 105314:Under"
+  },
+  {
+   "id": 105315,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 22,
+   "o": "105315:Over 105316:Under"
+  },
+  {
+   "id": 105317,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 22.5,
+   "o": "105317:Over 105318:Under"
+  },
+  {
+   "id": 105319,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 23,
+   "o": "105319:Over 105320:Under"
+  },
+  {
+   "id": 105321,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 23.5,
+   "o": "105321:Over 105322:Under"
+  },
+  {
+   "id": 105323,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 24,
+   "o": "105323:Over 105324:Under"
+  },
+  {
+   "id": 105325,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 24.5,
+   "o": "105326:Under 105325:Over"
+  },
+  {
+   "id": 105327,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 25,
+   "o": "105328:Under 105327:Over"
+  },
+  {
+   "id": 105329,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 25.5,
+   "o": "105330:Under 105329:Over"
+  },
+  {
+   "id": 105331,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 26,
+   "o": "105331:Over 105332:Under"
+  },
+  {
+   "id": 105333,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 26.5,
+   "o": "105333:Over 105334:Under"
+  },
+  {
+   "id": 105335,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 27,
+   "o": "105336:Under 105335:Over"
+  },
+  {
+   "id": 105337,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 27.5,
+   "o": "105338:Under 105337:Over"
+  },
+  {
+   "id": 105339,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 28,
+   "o": "105339:Over 105340:Under"
+  },
+  {
+   "id": 105341,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 28.5,
+   "o": "105341:Over 105342:Under"
+  },
+  {
+   "id": 105343,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 29,
+   "o": "105344:Under 105343:Over"
+  },
+  {
+   "id": 105345,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 29.5,
+   "o": "105346:Under 105345:Over"
+  },
+  {
+   "id": 105347,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 30,
+   "o": "105347:Over 105348:Under"
+  },
+  {
+   "id": 105349,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 30.5,
+   "o": "105350:Under 105349:Over"
+  },
+  {
+   "id": 105351,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 31,
+   "o": "105351:Over 105352:Under"
+  },
+  {
+   "id": 105353,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 31.5,
+   "o": "105354:Under 105353:Over"
+  },
+  {
+   "id": 105355,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 32,
+   "o": "105355:Over 105356:Under"
+  },
+  {
+   "id": 105357,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 32.5,
+   "o": "105357:Over 105358:Under"
+  },
+  {
+   "id": 105359,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 33,
+   "o": "105359:Over 105360:Under"
+  },
+  {
+   "id": 105361,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 33.5,
+   "o": "105362:Under 105361:Over"
+  },
+  {
+   "id": 105363,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 34,
+   "o": "105364:Under 105363:Over"
+  },
+  {
+   "id": 105365,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 34.5,
+   "o": "105366:Under 105365:Over"
+  },
+  {
+   "id": 105367,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 35,
+   "o": "105368:Under 105367:Over"
+  },
+  {
+   "id": 105369,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 35.5,
+   "o": "105370:Under 105369:Over"
+  },
+  {
+   "id": 105371,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 36,
+   "o": "105372:Under 105371:Over"
+  },
+  {
+   "id": 105373,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 36.5,
+   "o": "105373:Over 105374:Under"
+  },
+  {
+   "id": 105375,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 37,
+   "o": "105376:Under 105375:Over"
+  },
+  {
+   "id": 105377,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 37.5,
+   "o": "105377:Over 105378:Under"
+  },
+  {
+   "id": 105379,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 38,
+   "o": "105379:Over 105380:Under"
+  },
+  {
+   "id": 105381,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 38.5,
+   "o": "105382:Under 105381:Over"
+  },
+  {
+   "id": 105383,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 39,
+   "o": "105384:Under 105383:Over"
+  },
+  {
+   "id": 105385,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 39.5,
+   "o": "105385:Over 105386:Under"
+  },
+  {
+   "id": 105387,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 40,
+   "o": "105388:Under 105387:Over"
+  },
+  {
+   "id": 105389,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 40.5,
+   "o": "105389:Over 105390:Under"
+  },
+  {
+   "id": 105391,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 41,
+   "o": "105391:Over 105392:Under"
+  },
+  {
+   "id": 105393,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 41.5,
+   "o": "105393:Over 105394:Under"
+  },
+  {
+   "id": 105395,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 42,
+   "o": "105396:Under 105395:Over"
+  },
+  {
+   "id": 105397,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 42.5,
+   "o": "105397:Over 105398:Under"
+  },
+  {
+   "id": 105399,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 43,
+   "o": "105399:Over 105400:Under"
+  },
+  {
+   "id": 105401,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 43.5,
+   "o": "105402:Under 105401:Over"
+  },
+  {
+   "id": 105403,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 44,
+   "o": "105403:Over 105404:Under"
+  },
+  {
+   "id": 105405,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 44.5,
+   "o": "105405:Over 105406:Under"
+  },
+  {
+   "id": 105407,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 45,
+   "o": "105407:Over 105408:Under"
+  },
+  {
+   "id": 105409,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 45.5,
+   "o": "105410:Under 105409:Over"
+  },
+  {
+   "id": 105411,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 46,
+   "o": "105411:Over 105412:Under"
+  },
+  {
+   "id": 105413,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 46.5,
+   "o": "105413:Over 105414:Under"
+  },
+  {
+   "id": 105415,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 47,
+   "o": "105416:Under 105415:Over"
+  },
+  {
+   "id": 105417,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 47.5,
+   "o": "105417:Over 105418:Under"
+  },
+  {
+   "id": 105419,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 48,
+   "o": "105420:Under 105419:Over"
+  },
+  {
+   "id": 105421,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 48.5,
+   "o": "105422:Under 105421:Over"
+  },
+  {
+   "id": 105423,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 49,
+   "o": "105423:Over 105424:Under"
+  },
+  {
+   "id": 105425,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 49.5,
+   "o": "105426:Under 105425:Over"
+  },
+  {
+   "id": 105427,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 50,
+   "o": "105427:Over 105428:Under"
+  },
+  {
+   "id": 105429,
+   "nome": "Shots - Over Under Full Time",
+   "tipo": "totals-shots",
+   "h": 50.5,
+   "o": "105430:Under 105429:Over"
+  },
+  {
+   "id": 107855,
+   "nome": "Shots On Goal - 1X2",
+   "tipo": "1x2-shotsongoal",
+   "h": 0,
+   "o": "107857:2 107856:X 107855:1"
+  },
+  {
+   "id": 1010699,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 8.75,
+   "o": "1010700:Under 1010699:Over"
+  },
+  {
+   "id": 1010701,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 9,
+   "o": "1010701:Over 1010702:Under"
+  },
+  {
+   "id": 1010703,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 9.25,
+   "o": "1010704:Under 1010703:Over"
+  },
+  {
+   "id": 1010705,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 9.5,
+   "o": "1010705:Over 1010706:Under"
+  },
+  {
+   "id": 1010707,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 9.75,
+   "o": "1010708:Under 1010707:Over"
+  },
+  {
+   "id": 1010709,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 10,
+   "o": "1010709:Over 1010710:Under"
+  },
+  {
+   "id": 1010711,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 10.25,
+   "o": "1010711:Over 1010712:Under"
+  },
+  {
+   "id": 1010713,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 10.5,
+   "o": "1010713:Over 1010714:Under"
+  },
+  {
+   "id": 1010715,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 10.75,
+   "o": "1010716:Under 1010715:Over"
+  },
+  {
+   "id": 1010717,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 11,
+   "o": "1010717:Over 1010718:Under"
+  },
+  {
+   "id": 1010719,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 11.25,
+   "o": "1010720:Under 1010719:Over"
+  },
+  {
+   "id": 1010721,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 11.5,
+   "o": "1010721:Over 1010722:Under"
+  },
+  {
+   "id": 1010723,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 11.75,
+   "o": "1010724:Under 1010723:Over"
+  },
+  {
+   "id": 1010725,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 12,
+   "o": "1010725:Over 1010726:Under"
+  },
+  {
+   "id": 1010727,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 12.25,
+   "o": "1010727:Over 1010728:Under"
+  },
+  {
+   "id": 1010729,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 12.5,
+   "o": "1010729:Over 1010730:Under"
+  },
+  {
+   "id": 1010731,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 12.75,
+   "o": "1010731:Over 1010732:Under"
+  },
+  {
+   "id": 1010733,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 13,
+   "o": "1010734:Under 1010733:Over"
+  },
+  {
+   "id": 1010735,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 13.25,
+   "o": "1010736:Under 1010735:Over"
+  },
+  {
+   "id": 1010737,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 13.5,
+   "o": "1010738:Under 1010737:Over"
+  },
+  {
+   "id": 1010739,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 13.75,
+   "o": "1010739:Over 1010740:Under"
+  },
+  {
+   "id": 1010741,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 14,
+   "o": "1010741:Over 1010742:Under"
+  },
+  {
+   "id": 1010743,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 14.25,
+   "o": "1010744:Under 1010743:Over"
+  },
+  {
+   "id": 1010745,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 14.5,
+   "o": "1010746:Under 1010745:Over"
+  },
+  {
+   "id": 1010747,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 14.75,
+   "o": "1010747:Over 1010748:Under"
+  },
+  {
+   "id": 1010749,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 15,
+   "o": "1010750:Under 1010749:Over"
+  },
+  {
+   "id": 1010751,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 15.25,
+   "o": "1010751:Over 1010752:Under"
+  },
+  {
+   "id": 1010753,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 15.5,
+   "o": "1010753:Over 1010754:Under"
+  },
+  {
+   "id": 1010755,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 15.75,
+   "o": "1010755:Over 1010756:Under"
+  },
+  {
+   "id": 1010757,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 16,
+   "o": "1010758:Under 1010757:Over"
+  },
+  {
+   "id": 1010759,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 16.25,
+   "o": "1010760:Under 1010759:Over"
+  },
+  {
+   "id": 1010761,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 16.5,
+   "o": "1010762:Under 1010761:Over"
+  },
+  {
+   "id": 1010763,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 16.75,
+   "o": "1010763:Over 1010764:Under"
+  },
+  {
+   "id": 1010765,
+   "nome": "Over Under Full Time",
+   "tipo": "totals",
+   "h": 17,
+   "o": "1010765:Over 1010766:Under"
+  }
+ ]
+}
