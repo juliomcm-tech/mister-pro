@@ -1,0 +1,2417 @@
+{
+ "quando": "2026-12-03T22:14:49.332Z",
+ "notas": [],
+ "n_torneios": 2020,
+ "exemplo_torneio": {
+  "tournamentId": 1,
+  "tournamentSlug": "uefa-euro",
+  "tournamentName": "UEFA Euro",
+  "categorySlug": "international",
+  "categoryName": "International",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ "torneios": [
+  {
+   "id": 7,
+   "slug": "international-clubs/uefa-champions-league",
+   "nome": "UEFA Champions League",
+   "fut": 72,
+   "up": 0
+  },
+  {
+   "id": 8,
+   "slug": "spain/laliga",
+   "nome": "LaLiga",
+   "fut": 250,
+   "up": 1
+  },
+  {
+   "id": 17,
+   "slug": "england/premier-league",
+   "nome": "Premier League",
+   "fut": 270,
+   "up": 1
+  },
+  {
+   "id": 18,
+   "slug": "england/championship",
+   "nome": "Championship",
+   "fut": 360,
+   "up": 0
+  },
+  {
+   "id": 23,
+   "slug": "italy/serie-a",
+   "nome": "Serie A",
+   "fut": 260,
+   "up": 1
+  },
+  {
+   "id": 34,
+   "slug": "france/ligue-1",
+   "nome": "Ligue 1",
+   "fut": 211,
+   "up": 0
+  },
+  {
+   "id": 35,
+   "slug": "germany/bundesliga",
+   "nome": "Bundesliga",
+   "fut": 216,
+   "up": 0
+  },
+  {
+   "id": 37,
+   "slug": "netherlands/eredivisie",
+   "nome": "Eredivisie",
+   "fut": 189,
+   "up": 0
+  },
+  {
+   "id": 54,
+   "slug": "spain/laliga-2",
+   "nome": "LaLiga 2",
+   "fut": 300,
+   "up": 1
+  },
+  {
+   "id": 238,
+   "slug": "portugal/liga-portugal",
+   "nome": "Liga Portugal",
+   "fut": 207,
+   "up": 0
+  },
+  {
+   "id": 239,
+   "slug": "portugal/liga-portugal-2",
+   "nome": "Liga Portugal 2",
+   "fut": 210,
+   "up": 0
+  },
+  {
+   "id": 336,
+   "slug": "portugal/taca-de-portugal",
+   "nome": "Taca de Portugal",
+   "fut": 8,
+   "up": 0
+  },
+  {
+   "id": 679,
+   "slug": "international-clubs/uefa-europa-league",
+   "nome": "UEFA Europa League",
+   "fut": 72,
+   "up": 0
+  },
+  {
+   "id": 696,
+   "slug": "international-clubs/uefa-champions-league-women",
+   "nome": "UEFA Champions League Women",
+   "fut": 9,
+   "up": 0
+  },
+  {
+   "id": 1127,
+   "slug": "spain/primera-division-women",
+   "nome": "Primera Division Women",
+   "fut": 145,
+   "up": 1
+  },
+  {
+   "id": 2270,
+   "slug": "netherlands/eredivisie-women",
+   "nome": "Eredivisie, Women",
+   "fut": 35,
+   "up": 0
+  },
+  {
+   "id": 20808,
+   "slug": "italy/serie-a-women",
+   "nome": "Serie A, Women",
+   "fut": 84,
+   "up": 0
+  },
+  {
+   "id": 34480,
+   "slug": "international-clubs/uefa-conference-league",
+   "nome": "UEFA Conference League",
+   "fut": 54,
+   "up": 0
+  },
+  {
+   "id": 34834,
+   "slug": "spain/primera-federacion",
+   "nome": "Primera Federacion",
+   "fut": 510,
+   "up": 0
+  },
+  {
+   "id": 34900,
+   "slug": "portugal/liga-portugal-3",
+   "nome": "Liga Portugal 3",
+   "fut": 89,
+   "up": 0
+  },
+  {
+   "id": 47548,
+   "slug": "spain/primera-federacion-women",
+   "nome": "Primera Federacion, Women",
+   "fut": 122,
+   "up": 0
+  },
+  {
+   "id": 47660,
+   "slug": "italy/serie-a-cup-women",
+   "nome": "Serie A Cup, Women",
+   "fut": 0,
+   "up": 0
+  },
+  {
+   "id": 48603,
+   "slug": "international-clubs/uefa-europa-cup-women",
+   "nome": "UEFA Europa Cup, Women",
+   "fut": 8,
+   "up": 0
+  },
+  {
+   "id": 49214,
+   "slug": "portugal/taca-da-liga-women",
+   "nome": "Taca da Liga, Women",
+   "fut": 0,
+   "up": 0
+  },
+  {
+   "id": 53328,
+   "slug": "international-clubs/uefa-champions-league-qualification-playoff",
+   "nome": "UEFA Champions League, Qualification Playoff",
+   "fut": 0,
+   "up": 0
+  },
+  {
+   "id": 53330,
+   "slug": "international-clubs/uefa-champions-league-qualification",
+   "nome": "UEFA Champions League, Qualification",
+   "fut": 0,
+   "up": 0
+  },
+  {
+   "id": 53332,
+   "slug": "international-clubs/uefa-europa-league-qualification-playoff",
+   "nome": "UEFA Europa League, Qualification Playoff",
+   "fut": 0,
+   "up": 0
+  },
+  {
+   "id": 53334,
+   "slug": "international-clubs/uefa-europa-league-qualification",
+   "nome": "UEFA Europa League, Qualification",
+   "fut": 0,
+   "up": 0
+  },
+  {
+   "id": 53336,
+   "slug": "international-clubs/uefa-conference-league-qualification-playoff",
+   "nome": "UEFA Conference League, Qualification Playoff",
+   "fut": 0,
+   "up": 0
+  },
+  {
+   "id": 53338,
+   "slug": "international-clubs/uefa-conference-league-qualification",
+   "nome": "UEFA Conference League, Qualification",
+   "fut": 0,
+   "up": 0
+  },
+  {
+   "id": 53340,
+   "slug": "international-clubs/uefa-champions-league-women-qualification",
+   "nome": "UEFA Champions League, Women, Qualification",
+   "fut": 0,
+   "up": 0
+  },
+  {
+   "id": 53650,
+   "slug": "portugal/taca-de-portugal-women",
+   "nome": "Taca de Portugal, Women",
+   "fut": 0,
+   "up": 0
+  },
+  {
+   "id": 53652,
+   "slug": "portugal/taca-da-liga-women-53652",
+   "nome": "Taca da Liga, Women",
+   "fut": 0,
+   "up": 0
+  }
+ ],
+ "n_mercados": 4814,
+ "exemplo_mercado": {
+  "marketId": 101,
+  "marketLength": 3,
+  "marketName": "Full Time Result",
+  "playerProp": false,
+  "sportId": 10,
+  "handicap": 0,
+  "period": "fulltime",
+  "marketType": "1x2",
+  "outcomes": [
+   {
+    "outcomeId": 101,
+    "outcomeName": "1"
+   },
+   {
+    "outcomeId": 102,
+    "outcomeName": "X"
+   },
+   {
+    "outcomeId": 103,
+    "outcomeName": "2"
+   }
+  ]
+ },
+ "mercados": [],
+ "amostra_pinnacle": {
+  "n_jogos": 49,
+  "chaves": [
+   "fixtureId",
+   "participant1Id",
+   "participant2Id",
+   "sportId",
+   "tournamentId",
+   "seasonId",
+   "statusId",
+   "hasOdds",
+   "startTime",
+   "trueStartTime",
+   "trueEndTime",
+   "updatedAt",
+   "bookmakerOdds"
+  ],
+  "primeiro": {
+   "fixtureId": "id1000000872478746",
+   "participant1Id": 2885,
+   "participant2Id": 2814,
+   "sportId": 10,
+   "tournamentId": 8,
+   "seasonId": 142176,
+   "statusId": 0,
+   "hasOdds": true,
+   "startTime": "2026-12-04T20:00:00.000Z",
+   "trueStartTime": null,
+   "trueEndTime": null,
+   "updatedAt": "2026-12-01T14:45:25.825Z",
+   "bookmakerOdds": {
+    "pinnacle": {
+     "bookmakerIsActive": true,
+     "bookmakerFixtureId": "1640822641",
+     "fixturePath": "https://www.pinnacle.com/en/e/e/e/1640822641",
+     "suspended": false,
+     "markets": {
+      "101": {
+       "outcomes": {
+        "101": {
+         "price": 1.943,
+         "active": true,
+         "mainLine": true
+        },
+        "102": {
+         "price": 3.5,
+         "active": true,
+         "mainLine": true
+        },
+        "103": {
+         "price": 4.3,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "104": {
+       "outcomes": {
+        "104": {
+         "price": 1.934,
+         "active": true,
+         "mainLine": true
+        },
+        "105": {
+         "price": 1.917,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "106": {
+       "outcomes": {
+        "106": {
+         "price": 1.075,
+         "active": true,
+         "mainLine": false
+        },
+        "107": {
+         "price": 9.98,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "108": {
+       "outcomes": {
+        "108": {
+         "price": 1.359,
+         "active": true,
+         "mainLine": false
+        },
+        "109": {
+         "price": 3.27,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "1010": {
+       "outcomes": {
+        "1010": {
+         "price": 2.14,
+         "active": true,
+         "mainLine": false
+        },
+        "1011": {
+         "price": 1.769,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "1060": {
+       "outcomes": {
+        "1060": {
+         "price": 3.72,
+         "active": true,
+         "mainLine": false
+        },
+        "1061": {
+         "price": 1.303,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "1062": {
+       "outcomes": {
+        "1062": {
+         "price": 3.28,
+         "active": true,
+         "mainLine": false
+        },
+        "1063": {
+         "price": 1.367,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "1064": {
+       "outcomes": {
+        "1064": {
+         "price": 2.85,
+         "active": true,
+         "mainLine": false
+        },
+        "1065": {
+         "price": 1.469,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "1066": {
+       "outcomes": {
+        "1066": {
+         "price": 2.25,
+         "active": true,
+         "mainLine": false
+        },
+        "1067": {
+         "price": 1.709,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "1068": {
+       "outcomes": {
+        "1068": {
+         "price": 1.952,
+         "active": true,
+         "mainLine": true
+        },
+        "1069": {
+         "price": 1.952,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "1070": {
+       "outcomes": {
+        "1070": {
+         "price": 1.675,
+         "active": true,
+         "mainLine": false
+        },
+        "1071": {
+         "price": 2.32,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "1072": {
+       "outcomes": {
+        "1072": {
+         "price": 1.404,
+         "active": true,
+         "mainLine": false
+        },
+        "1073": {
+         "price": 3.13,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "1074": {
+       "outcomes": {
+        "1074": {
+         "price": 1.308,
+         "active": true,
+         "mainLine": false
+        },
+        "1075": {
+         "price": 3.68,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "1076": {
+       "outcomes": {
+        "1076": {
+         "price": 1.251,
+         "active": true,
+         "mainLine": false
+        },
+        "1077": {
+         "price": 4.24,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10137": {
+       "outcomes": {
+        "10137": {
+         "price": 1.248,
+         "active": true,
+         "mainLine": false
+        },
+        "10138": {
+         "price": 6.24,
+         "active": true,
+         "mainLine": false
+        },
+        "10139": {
+         "price": 11.23,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10140": {
+       "outcomes": {
+        "10140": {
+         "price": 3.71,
+         "active": true,
+         "mainLine": true
+        },
+        "10141": {
+         "price": 3.88,
+         "active": true,
+         "mainLine": true
+        },
+        "10142": {
+         "price": 1.925,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "10143": {
+       "outcomes": {
+        "10143": {
+         "price": 8.63,
+         "active": true,
+         "mainLine": false
+        },
+        "10144": {
+         "price": 6.01,
+         "active": true,
+         "mainLine": false
+        },
+        "10145": {
+         "price": 1.301,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10164": {
+       "outcomes": {
+        "10164": {
+         "price": 1.228,
+         "active": true,
+         "mainLine": false
+        },
+        "10165": {
+         "price": 4.41,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10166": {
+       "outcomes": {
+        "10166": {
+         "price": 1.45,
+         "active": true,
+         "mainLine": false
+        },
+        "10167": {
+         "price": 2.89,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10168": {
+       "outcomes": {
+        "10168": {
+         "price": 1.588,
+         "active": true,
+         "mainLine": false
+        },
+        "10169": {
+         "price": 2.47,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10170": {
+       "outcomes": {
+        "10170": {
+         "price": 1.869,
+         "active": true,
+         "mainLine": true
+        },
+        "10171": {
+         "price": 2.02,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "10172": {
+       "outcomes": {
+        "10172": {
+         "price": 2.47,
+         "active": true,
+         "mainLine": false
+        },
+        "10173": {
+         "price": 1.584,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10174": {
+       "outcomes": {
+        "10174": {
+         "price": 3.07,
+         "active": true,
+         "mainLine": false
+        },
+        "10175": {
+         "price": 1.398,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10176": {
+       "outcomes": {
+        "10176": {
+         "price": 3.44,
+         "active": true,
+         "mainLine": false
+        },
+        "10177": {
+         "price": 1.332,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10208": {
+       "outcomes": {
+        "10208": {
+         "price": 2.57,
+         "active": true,
+         "mainLine": true
+        },
+        "10209": {
+         "price": 2.23,
+         "active": true,
+         "mainLine": true
+        },
+        "10210": {
+         "price": 4.93,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "10214": {
+       "outcomes": {
+        "10214": {
+         "price": 1.396,
+         "active": true,
+         "mainLine": false
+        },
+        "10215": {
+         "price": 3.1,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10216": {
+       "outcomes": {
+        "10216": {
+         "price": 1.684,
+         "active": true,
+         "mainLine": false
+        },
+        "10217": {
+         "price": 9.98,
+         "active": true,
+         "mainLine": false
+        },
+        "10218": {
+         "price": 2.8,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10222": {
+       "outcomes": {
+        "10222": {
+         "price": 1.99,
+         "active": true,
+         "mainLine": false
+        },
+        "10223": {
+         "price": 1.869,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10224": {
+       "outcomes": {
+        "10224": {
+         "price": 1.217,
+         "active": true,
+         "mainLine": false
+        },
+        "10225": {
+         "price": 4.37,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10226": {
+       "outcomes": {
+        "10226": {
+         "price": 2.12,
+         "active": true,
+         "mainLine": true
+        },
+        "10227": {
+         "price": 1.751,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "10228": {
+       "outcomes": {
+        "10228": {
+         "price": 4.61,
+         "active": true,
+         "mainLine": false
+        },
+        "10229": {
+         "price": 1.2,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10240": {
+       "outcomes": {
+        "10240": {
+         "price": 1.546,
+         "active": true,
+         "mainLine": true
+        },
+        "10241": {
+         "price": 2.52,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "10242": {
+       "outcomes": {
+        "10242": {
+         "price": 3.79,
+         "active": true,
+         "mainLine": false
+        },
+        "10243": {
+         "price": 1.27,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10256": {
+       "outcomes": {
+        "10256": {
+         "price": 1.427,
+         "active": true,
+         "mainLine": false
+        },
+        "10257": {
+         "price": 2.86,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10258": {
+       "outcomes": {
+        "10258": {
+         "price": 3.14,
+         "active": true,
+         "mainLine": false
+        },
+        "10259": {
+         "price": 1.367,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10284": {
+       "outcomes": {
+        "10284": {
+         "price": 1.229,
+         "active": true,
+         "mainLine": false
+        },
+        "10285": {
+         "price": 4.47,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10286": {
+       "outcomes": {
+        "10286": {
+         "price": 1.552,
+         "active": true,
+         "mainLine": false
+        },
+        "10287": {
+         "price": 2.53,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10288": {
+       "outcomes": {
+        "10288": {
+         "price": 1.9,
+         "active": true,
+         "mainLine": false
+        },
+        "10289": {
+         "price": 1.917,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10290": {
+       "outcomes": {
+        "10290": {
+         "price": 2.82,
+         "active": true,
+         "mainLine": false
+        },
+        "10291": {
+         "price": 1.442,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10300": {
+       "outcomes": {
+        "10300": {
+         "price": 5.39,
+         "active": true,
+         "mainLine": true
+        },
+        "10301": {
+         "price": 1.164,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "mercados_vistos": [
+   "101",
+   "104",
+   "106",
+   "108",
+   "1010",
+   "1060",
+   "1062",
+   "1064",
+   "1066",
+   "1068",
+   "1070",
+   "1072",
+   "1074",
+   "1076",
+   "10137",
+   "10140",
+   "10143",
+   "10164",
+   "10166",
+   "10168",
+   "10170",
+   "10172",
+   "10174",
+   "10176",
+   "10208",
+   "10214",
+   "10216",
+   "10222",
+   "10224",
+   "10226",
+   "10228",
+   "10240",
+   "10242",
+   "10256",
+   "10258",
+   "10284",
+   "10286",
+   "10288",
+   "10290",
+   "10300",
+   "10316",
+   "10318",
+   "10320",
+   "10328",
+   "10332",
+   "10334",
+   "10336",
+   "10490",
+   "10492",
+   "10494",
+   "10598",
+   "10600",
+   "10602",
+   "10604",
+   "10606",
+   "10799",
+   "10801",
+   "10803",
+   "10805",
+   "10807",
+   "10867",
+   "10869",
+   "10871",
+   "10873",
+   "10875",
+   "10911",
+   "10930",
+   "10932",
+   "10934",
+   "10936",
+   "10938",
+   "10996",
+   "10998",
+   "101000",
+   "101030",
+   "101070",
+   "101432",
+   "101484",
+   "101549",
+   "101551",
+   "101553",
+   "101611",
+   "101613",
+   "101615",
+   "101902",
+   "101905",
+   "101911",
+   "101913",
+   "101936",
+   "101979",
+   "102053",
+   "102074",
+   "102095",
+   "102116",
+   "102131",
+   "102146",
+   "102206",
+   "102220",
+   "102462",
+   "108168",
+   "1012",
+   "1014",
+   "1016",
+   "1046",
+   "1048",
+   "1050",
+   "1052",
+   "1054",
+   "1056",
+   "1058",
+   "10146",
+   "10149",
+   "10178",
+   "10180",
+   "10230",
+   "10496",
+   "10498",
+   "10592",
+   "10594",
+   "10596",
+   "10857",
+   "10859",
+   "10861",
+   "10863",
+   "10865",
+   "101436",
+   "101480",
+   "101605",
+   "101607",
+   "101609",
+   "102208",
+   "1078",
+   "1080",
+   "1082",
+   "10131",
+   "10134",
+   "10244",
+   "10608",
+   "10610",
+   "10809",
+   "10877",
+   "10879",
+   "10881",
+   "10883",
+   "10928",
+   "10994",
+   "101428",
+   "101492",
+   "101617",
+   "101619",
+   "10182",
+   "10811",
+   "101488",
+   "101555",
+   "10926",
+   "101002",
+   "101026",
+   "101440",
+   "10797",
+   "10924",
+   "101547",
+   "10922",
+   "101066",
+   "1084",
+   "1086",
+   "1088",
+   "1090",
+   "1092",
+   "1094",
+   "1096",
+   "1098",
+   "10128",
+   "10246",
+   "10612",
+   "10614",
+   "10616",
+   "102222",
+   "1042",
+   "1044",
+   "10152",
+   "10155",
+   "10184",
+   "10186",
+   "10188",
+   "10232",
+   "10500",
+   "10590",
+   "10851",
+   "10853",
+   "10855",
+   "101476",
+   "101603",
+   "10885",
+   "10887",
+   "10889",
+   "10891",
+   "10992",
+   "101424",
+   "101621",
+   "10162"
+  ],
+  "jogos": [
+   {
+    "id": "id1000000872478746",
+    "t": "2026-12-04T20:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000023872531052",
+    "t": "2026-12-04T20:15:00.000Z",
+    "tid": 238,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221462",
+    "t": "2026-12-05T12:30:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478758",
+    "t": "2026-12-05T13:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221456",
+    "t": "2026-12-05T15:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221458",
+    "t": "2026-12-05T15:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221466",
+    "t": "2026-12-05T15:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221468",
+    "t": "2026-12-05T15:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478760",
+    "t": "2026-12-05T15:15:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000023872531046",
+    "t": "2026-12-05T15:30:00.000Z",
+    "tid": 238,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478764",
+    "t": "2026-12-05T17:30:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221472",
+    "t": "2026-12-05T17:30:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000023872531050",
+    "t": "2026-12-05T18:00:00.000Z",
+    "tid": 238,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478752",
+    "t": "2026-12-05T20:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221460",
+    "t": "2026-12-05T20:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000023872531040",
+    "t": "2026-12-05T20:30:00.000Z",
+    "tid": 238,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478756",
+    "t": "2026-12-06T13:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221464",
+    "t": "2026-12-06T14:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221470",
+    "t": "2026-12-06T14:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478748",
+    "t": "2026-12-06T15:15:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000023872531038",
+    "t": "2026-12-06T15:30:00.000Z",
+    "tid": 238,
+    "st": 0
+   },
+   {
+    "id": "id1000023872531048",
+    "t": "2026-12-06T15:30:00.000Z",
+    "tid": 238,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221474",
+    "t": "2026-12-06T16:30:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478754",
+    "t": "2026-12-06T17:30:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000023872531042",
+    "t": "2026-12-06T18:00:00.000Z",
+    "tid": 238,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478750",
+    "t": "2026-12-06T20:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000023872531044",
+    "t": "2026-12-06T20:30:00.000Z",
+    "tid": 238,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478762",
+    "t": "2026-12-07T20:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000023872531036",
+    "t": "2026-12-07T20:15:00.000Z",
+    "tid": 238,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478772",
+    "t": "2026-12-11T20:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478776",
+    "t": "2026-12-12T13:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221484",
+    "t": "2026-12-12T15:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221488",
+    "t": "2026-12-12T15:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221490",
+    "t": "2026-12-12T15:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478784",
+    "t": "2026-12-12T15:15:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478778",
+    "t": "2026-12-12T17:30:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221492",
+    "t": "2026-12-12T17:30:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478768",
+    "t": "2026-12-12T20:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478766",
+    "t": "2026-12-13T13:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221476",
+    "t": "2026-12-13T14:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   }
+  ]
+ },
+ "amostra_betano.pt": {
+  "n_jogos": 49,
+  "chaves": [
+   "fixtureId",
+   "participant1Id",
+   "participant2Id",
+   "sportId",
+   "tournamentId",
+   "seasonId",
+   "statusId",
+   "hasOdds",
+   "startTime",
+   "trueStartTime",
+   "trueEndTime",
+   "updatedAt",
+   "bookmakerOdds"
+  ],
+  "primeiro": {
+   "fixtureId": "id1000000872478746",
+   "participant1Id": 2885,
+   "participant2Id": 2814,
+   "sportId": 10,
+   "tournamentId": 8,
+   "seasonId": 142176,
+   "statusId": 0,
+   "hasOdds": true,
+   "startTime": "2026-12-04T20:00:00.000Z",
+   "trueStartTime": null,
+   "trueEndTime": null,
+   "updatedAt": "2026-12-01T14:45:25.825Z",
+   "bookmakerOdds": {
+    "betano.pt": {
+     "bookmakerIsActive": true,
+     "bookmakerFixtureId": "92462315",
+     "fixturePath": "https://www.betano.pt/en/match-odds/e-e/92462315",
+     "suspended": false,
+     "markets": {
+      "101": {
+       "outcomes": {
+        "101": {
+         "price": 1.93,
+         "active": true,
+         "mainLine": true
+        },
+        "102": {
+         "price": 3.3,
+         "active": true,
+         "mainLine": true
+        },
+        "103": {
+         "price": 3.85,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "104": {
+       "outcomes": {
+        "104": {
+         "price": 1.75,
+         "active": true,
+         "mainLine": true
+        },
+        "105": {
+         "price": 1.78,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "106": {
+       "outcomes": {
+        "106": {
+         "price": 1.06,
+         "active": true,
+         "mainLine": false
+        },
+        "107": {
+         "price": 5.6,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "108": {
+       "outcomes": {
+        "108": {
+         "price": 1.31,
+         "active": true,
+         "mainLine": false
+        },
+        "109": {
+         "price": 2.8,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "1010": {
+       "outcomes": {
+        "1010": {
+         "price": 1.93,
+         "active": true,
+         "mainLine": true
+        },
+        "1011": {
+         "price": 1.65,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "1012": {
+       "outcomes": {
+        "1012": {
+         "price": 3.1,
+         "active": true,
+         "mainLine": false
+        },
+        "1013": {
+         "price": 1.26,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "1014": {
+       "outcomes": {
+        "1014": {
+         "price": 4.9,
+         "active": true,
+         "mainLine": false
+        },
+        "1015": {
+         "price": 1.09,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "1016": {
+       "outcomes": {
+        "1016": {
+         "price": 6.4,
+         "active": true,
+         "mainLine": false
+        },
+        "1017": {
+         "price": 1.03,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "1018": {
+       "outcomes": {
+        "1018": {
+         "price": 8.75,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10134": {
+       "outcomes": {
+        "10134": {
+         "price": 1.06,
+         "active": true,
+         "mainLine": false
+        },
+        "10135": {
+         "price": 7,
+         "active": true,
+         "mainLine": false
+        },
+        "10136": {
+         "price": 14,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10137": {
+       "outcomes": {
+        "10137": {
+         "price": 1.24,
+         "active": true,
+         "mainLine": false
+        },
+        "10138": {
+         "price": 4.55,
+         "active": true,
+         "mainLine": false
+        },
+        "10139": {
+         "price": 7.6,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10140": {
+       "outcomes": {
+        "10140": {
+         "price": 3.35,
+         "active": true,
+         "mainLine": true
+        },
+        "10141": {
+         "price": 3.3,
+         "active": true,
+         "mainLine": true
+        },
+        "10142": {
+         "price": 1.8,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "10143": {
+       "outcomes": {
+        "10143": {
+         "price": 6.7,
+         "active": true,
+         "mainLine": false
+        },
+        "10144": {
+         "price": 4.7,
+         "active": true,
+         "mainLine": false
+        },
+        "10145": {
+         "price": 1.26,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10146": {
+       "outcomes": {
+        "10146": {
+         "price": 11.75,
+         "active": true,
+         "mainLine": false
+        },
+        "10147": {
+         "price": 6.9,
+         "active": true,
+         "mainLine": false
+        },
+        "10148": {
+         "price": 1.07,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10208": {
+       "outcomes": {
+        "10208": {
+         "price": 2.47,
+         "active": true,
+         "mainLine": true
+        },
+        "10209": {
+         "price": 1.98,
+         "active": true,
+         "mainLine": true
+        },
+        "10210": {
+         "price": 4,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "10211": {
+       "outcomes": {
+        "10211": {
+         "price": 2.22,
+         "active": true,
+         "mainLine": true
+        },
+        "10212": {
+         "price": 2.42,
+         "active": true,
+         "mainLine": true
+        },
+        "10213": {
+         "price": 3.9,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "10214": {
+       "outcomes": {
+        "10214": {
+         "price": 1.35,
+         "active": true,
+         "mainLine": false
+        },
+        "10215": {
+         "price": 2.4,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10216": {
+       "outcomes": {
+        "10216": {
+         "price": 1.7,
+         "active": true,
+         "mainLine": false
+        },
+        "10217": {
+         "price": 5.3,
+         "active": true,
+         "mainLine": false
+        },
+        "10218": {
+         "price": 2.4,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10222": {
+       "outcomes": {
+        "10222": {
+         "price": 1.82,
+         "active": true,
+         "mainLine": false
+        },
+        "10223": {
+         "price": 1.75,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10224": {
+       "outcomes": {
+        "10224": {
+         "price": 1.21,
+         "active": true,
+         "mainLine": false
+        },
+        "10225": {
+         "price": 3.55,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10226": {
+       "outcomes": {
+        "10226": {
+         "price": 1.98,
+         "active": true,
+         "mainLine": true
+        },
+        "10227": {
+         "price": 1.65,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "10228": {
+       "outcomes": {
+        "10228": {
+         "price": 3.75,
+         "active": true,
+         "mainLine": false
+        },
+        "10229": {
+         "price": 1.19,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10230": {
+       "outcomes": {
+        "10230": {
+         "price": 6.5,
+         "active": true,
+         "mainLine": false
+        },
+        "10231": {
+         "price": 1.05,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10232": {
+       "outcomes": {
+        "10232": {
+         "price": 9,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10240": {
+       "outcomes": {
+        "10240": {
+         "price": 1.47,
+         "active": true,
+         "mainLine": true
+        },
+        "10241": {
+         "price": 2.32,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "10242": {
+       "outcomes": {
+        "10242": {
+         "price": 3.05,
+         "active": true,
+         "mainLine": false
+        },
+        "10243": {
+         "price": 1.28,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10244": {
+       "outcomes": {
+        "10244": {
+         "price": 6,
+         "active": true,
+         "mainLine": false
+        },
+        "10245": {
+         "price": 1.06,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10246": {
+       "outcomes": {
+        "10246": {
+         "price": 9,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10256": {
+       "outcomes": {
+        "10256": {
+         "price": 1.4,
+         "active": true,
+         "mainLine": true
+        },
+        "10257": {
+         "price": 2.35,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "10258": {
+       "outcomes": {
+        "10258": {
+         "price": 2.62,
+         "active": true,
+         "mainLine": false
+        },
+        "10259": {
+         "price": 1.32,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10260": {
+       "outcomes": {
+        "10260": {
+         "price": 4.85,
+         "active": true,
+         "mainLine": false
+        },
+        "10261": {
+         "price": 1.07,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10262": {
+       "outcomes": {
+        "10262": {
+         "price": 6.8,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10270": {
+       "outcomes": {
+        "10270": {
+         "price": 1.24,
+         "active": true,
+         "mainLine": false
+        },
+        "10271": {
+         "price": 3.2,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10272": {
+       "outcomes": {
+        "10272": {
+         "price": 2.02,
+         "active": true,
+         "mainLine": true
+        },
+        "10273": {
+         "price": 1.6,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "10274": {
+       "outcomes": {
+        "10274": {
+         "price": 3.85,
+         "active": true,
+         "mainLine": false
+        },
+        "10275": {
+         "price": 1.16,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10296": {
+       "outcomes": {
+        "10296": {
+         "price": 3.1,
+         "active": true,
+         "mainLine": false
+        },
+        "10297": {
+         "price": 1.34,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10298": {
+       "outcomes": {
+        "10298": {
+         "price": 5,
+         "active": true,
+         "mainLine": false
+        },
+        "10299": {
+         "price": 1.15,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      },
+      "10300": {
+       "outcomes": {
+        "10300": {
+         "price": 3.9,
+         "active": true,
+         "mainLine": true
+        },
+        "10301": {
+         "price": 1.16,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "10302": {
+       "outcomes": {
+        "10302": {
+         "price": 2.95,
+         "active": true,
+         "mainLine": true
+        },
+        "10303": {
+         "price": 1.28,
+         "active": true,
+         "mainLine": true
+        }
+       }
+      },
+      "10304": {
+       "outcomes": {
+        "10304": {
+         "price": 1.47,
+         "active": true,
+         "mainLine": false
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "mercados_vistos": [
+   "101",
+   "104",
+   "106",
+   "108",
+   "1010",
+   "1012",
+   "1014",
+   "1016",
+   "1018",
+   "10134",
+   "10137",
+   "10140",
+   "10143",
+   "10146",
+   "10208",
+   "10211",
+   "10214",
+   "10216",
+   "10222",
+   "10224",
+   "10226",
+   "10228",
+   "10230",
+   "10232",
+   "10240",
+   "10242",
+   "10244",
+   "10246",
+   "10256",
+   "10258",
+   "10260",
+   "10262",
+   "10270",
+   "10272",
+   "10274",
+   "10296",
+   "10298",
+   "10300",
+   "10302",
+   "10304",
+   "10306",
+   "10308",
+   "10310",
+   "10312",
+   "10314",
+   "10320",
+   "10322",
+   "10336",
+   "10730",
+   "10731",
+   "10732",
+   "10764",
+   "10775",
+   "10779",
+   "10783",
+   "10787",
+   "10791",
+   "10795",
+   "10799",
+   "10803",
+   "10807",
+   "10811",
+   "10815",
+   "10819",
+   "10823",
+   "10827",
+   "10831",
+   "10835",
+   "10839",
+   "10867",
+   "10871",
+   "101420",
+   "101424",
+   "101428",
+   "101432",
+   "101436",
+   "101440",
+   "101444",
+   "101448",
+   "101452",
+   "101472",
+   "101476",
+   "101480",
+   "101484",
+   "101488",
+   "101492",
+   "101496",
+   "101500",
+   "101504",
+   "101532",
+   "101535",
+   "101539",
+   "101543",
+   "101547",
+   "101551",
+   "101555",
+   "101559",
+   "101563",
+   "101567",
+   "101571",
+   "101637",
+   "101641",
+   "101645",
+   "101649",
+   "101653",
+   "101657",
+   "101661",
+   "101665",
+   "101677",
+   "101681",
+   "101685",
+   "101689",
+   "101693",
+   "101697",
+   "101724",
+   "101728",
+   "101732",
+   "101736",
+   "101740",
+   "101744",
+   "101748",
+   "101752",
+   "101756",
+   "101902",
+   "101905",
+   "101908",
+   "101919",
+   "101936",
+   "102041",
+   "102050",
+   "102053",
+   "102074",
+   "102116",
+   "102131",
+   "102176",
+   "102206",
+   "102208",
+   "102210",
+   "102220",
+   "102222",
+   "102224",
+   "102462",
+   "105313",
+   "105317",
+   "105321",
+   "105325",
+   "105329",
+   "105333",
+   "105337",
+   "105341",
+   "105345",
+   "106145",
+   "106149",
+   "106153",
+   "106157",
+   "106161",
+   "106165",
+   "106169",
+   "106303",
+   "106307",
+   "106311",
+   "106315",
+   "106319",
+   "106323",
+   "106327",
+   "106331",
+   "106991",
+   "108266",
+   "108688",
+   "108692",
+   "1020",
+   "10149",
+   "10152",
+   "10234",
+   "10236",
+   "10264",
+   "10859",
+   "10863",
+   "102212",
+   "105349",
+   "106173",
+   "106177",
+   "106181",
+   "106185",
+   "106295",
+   "106299",
+   "10131",
+   "10248",
+   "10250",
+   "10879",
+   "10883",
+   "101416",
+   "101508",
+   "101512",
+   "101701",
+   "101705",
+   "102226",
+   "106141",
+   "106335",
+   "106339"
+  ],
+  "jogos": [
+   {
+    "id": "id1000000872478746",
+    "t": "2026-12-04T20:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000023872531052",
+    "t": "2026-12-04T20:15:00.000Z",
+    "tid": 238,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221462",
+    "t": "2026-12-05T12:30:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478758",
+    "t": "2026-12-05T13:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221456",
+    "t": "2026-12-05T15:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221458",
+    "t": "2026-12-05T15:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221466",
+    "t": "2026-12-05T15:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221468",
+    "t": "2026-12-05T15:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478760",
+    "t": "2026-12-05T15:15:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000023872531046",
+    "t": "2026-12-05T15:30:00.000Z",
+    "tid": 238,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478764",
+    "t": "2026-12-05T17:30:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221472",
+    "t": "2026-12-05T17:30:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000023872531050",
+    "t": "2026-12-05T18:00:00.000Z",
+    "tid": 238,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478752",
+    "t": "2026-12-05T20:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221460",
+    "t": "2026-12-05T20:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000023872531040",
+    "t": "2026-12-05T20:30:00.000Z",
+    "tid": 238,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478756",
+    "t": "2026-12-06T13:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221464",
+    "t": "2026-12-06T14:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221470",
+    "t": "2026-12-06T14:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478748",
+    "t": "2026-12-06T15:15:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000023872531038",
+    "t": "2026-12-06T15:30:00.000Z",
+    "tid": 238,
+    "st": 0
+   },
+   {
+    "id": "id1000023872531048",
+    "t": "2026-12-06T15:30:00.000Z",
+    "tid": 238,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221474",
+    "t": "2026-12-06T16:30:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478754",
+    "t": "2026-12-06T17:30:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000023872531042",
+    "t": "2026-12-06T18:00:00.000Z",
+    "tid": 238,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478750",
+    "t": "2026-12-06T20:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000023872531044",
+    "t": "2026-12-06T20:30:00.000Z",
+    "tid": 238,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478762",
+    "t": "2026-12-07T20:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000023872531036",
+    "t": "2026-12-07T20:15:00.000Z",
+    "tid": 238,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478772",
+    "t": "2026-12-11T20:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478776",
+    "t": "2026-12-12T13:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221484",
+    "t": "2026-12-12T15:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221488",
+    "t": "2026-12-12T15:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221490",
+    "t": "2026-12-12T15:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478784",
+    "t": "2026-12-12T15:15:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478778",
+    "t": "2026-12-12T17:30:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221492",
+    "t": "2026-12-12T17:30:00.000Z",
+    "tid": 17,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478768",
+    "t": "2026-12-12T20:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000000872478766",
+    "t": "2026-12-13T13:00:00.000Z",
+    "tid": 8,
+    "st": 0
+   },
+   {
+    "id": "id1000001772221476",
+    "t": "2026-12-13T14:00:00.000Z",
+    "tid": 17,
+    "st": 0
+   }
+  ]
+ },
+ "pedidos": 4
+}
