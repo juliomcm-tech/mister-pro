@@ -5,6 +5,7 @@ import { justo, analisar, escolher, stake, banca, acharEspn, semelhanca, oddsDe,
 const P = o => ({ players: { 0: { price: o, active: true } } });
 const bk = (m) => ({ bookmakerIsActive: true, markets: Object.fromEntries(Object.entries(m).map(([k, v]) => [k, { outcomes: Object.fromEntries(Object.entries(v).map(([o, x]) => [o, P(x)])) }])) });
 const pinA = bk({ 101: { 101: 1.943, 102: 3.5, 103: 4.3 }, 1010: { 1010: 2.14, 1011: 1.769 }, 108: { 108: 1.359, 109: 3.27 } });
+const bwA = bk({ 101: { 101: 2.05, 102: 3.4, 103: 3.7 } });
 const betA = bk({ 101: { 101: 2.10, 102: 3.3, 103: 3.85 }, 1010: { 1010: 1.93, 1011: 1.65 }, 101902: { 101902: 1.28, 101903: 1.33, 101904: 1.85 } });
 
 test('preço justo sem margem e dupla hipótese a partir do 1X2', () => {
@@ -44,30 +45,32 @@ test('robô completo com a rede simulada (manhã, tarde e conferência)', () => 
   const fx = { fixtureId: 'f1', tournamentId: 238, statusId: 0, startTime: t1 };
   const mock = path.join(dir, 'mock.mjs');
   fs.writeFileSync(mock, `
-    const pin = ${JSON.stringify(pinA)}, bet = ${JSON.stringify(betA)}, fx = ${JSON.stringify(fx)};
+    const pin = ${JSON.stringify(pinA)}, bet = ${JSON.stringify(betA)}, bw = ${JSON.stringify(bwA)}, fx = ${JSON.stringify(fx)};
     globalThis.__n = 0;
     globalThis.fetch = async (u) => { u = String(u); globalThis.__n++;
       const R = b => ({ ok: true, status: 200, text: async () => JSON.stringify(b), json: async () => b });
       if (u.includes('/fixtures')) return R([{ fixtureId: 'f1', tournamentId: 238, participant1Name: 'Sporting CP', participant2Name: 'Maritimo Madeira', startTime: fx.startTime }]);
       if (u.includes('bookmaker=pinnacle')) return R(u.includes('238') ? [{ ...fx, bookmakerOdds: { pinnacle: pin } }] : []);
       if (u.includes('bookmaker=betano.pt')) return R(u.includes('238') ? [{ ...fx, bookmakerOdds: { 'betano.pt': bet } }] : []);
+      if (u.includes('bookmaker=bwin')) return R(u.includes('238') ? [{ ...fx, bookmakerOdds: { bwin: bw } }] : []);
       if (u.includes('espn')) return R({ events: process.env.ESPN_T ? [{ date: process.env.ESPN_T, competitions: [{ status: { type: { completed: true } }, competitors: [{ homeAway: 'home', score: '2', team: { displayName: 'Sporting CP', logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/2250.png' } }, { homeAway: 'away', score: '0', team: { displayName: 'Marítimo', logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/2247.png' } }] }] }] : [] });
       return { ok: false, status: 404, text: async () => 'x' };
     };`);
   const run = (m, x = {}) => execFileSync(process.execPath, ['--import', mock, 'robo/pro.mjs', m], { env: { ...process.env, ODDSPAPI_KEY: 'k', DADOS: dir, ...x }, encoding: 'utf8' });
   const o1 = run('manha');
-  assert.match(o1, /pedidos nesta ronda: 5/);
+  assert.match(o1, /pedidos nesta ronda: 7/);
   let pro = JSON.parse(fs.readFileSync(path.join(dir, 'pro.json')));
   assert.equal(pro.jogos.length, 1); assert.equal(pro.jogos[0].casa, 'Sporting CP');
-  assert.equal(pro.apostas.length, 1); assert.equal(pro.apostas[0].sel, '1'); assert.equal(pro.uso.pedidos, 5);
+  assert.equal(pro.apostas.length, 1); assert.equal(pro.apostas[0].sel, '1'); assert.equal(pro.uso.pedidos, 7);
+  assert.equal(pro.jogos[0].bk.bwin.o['1'], 2.05); assert.ok(pro.fiscal.casas.bwin.comuns >= 3); assert.equal(pro.fiscal.casas.bwin.pior, 2); assert.equal(pro.fiscal.casas.bwin.melhor, 1);
   assert.ok(pro.fiscal.margem > 0.03);
-  const o2 = run('tarde', { ESPN_T: t1 }); assert.match(o2, /pedidos nesta ronda: 2/); assert.match(o2, /símbolos novos/);
+  const o2 = run('tarde', { ESPN_T: t1 }); assert.match(o2, /pedidos nesta ronda: 1/); assert.match(o2, /símbolos novos/);
   pro = JSON.parse(fs.readFileSync(path.join(dir, 'pro.json')));
   assert.ok(pro.apostas[0].fecho > 0, 'fecho registado');
   assert.equal(pro.apostas.length, 1, 'a tarde não aposta');
   assert.match(pro.jogos[0].lc, /2250/); assert.match(pro.jogos[0].lf, /2247/);
   // poupança: mês quase cheio → tarde salta
-  const E = JSON.parse(fs.readFileSync(path.join(dir, 'estado.json'))); E.uso[new Date().toISOString().slice(0, 7)] = 214; fs.writeFileSync(path.join(dir, 'estado.json'), JSON.stringify(E));
+  const E = JSON.parse(fs.readFileSync(path.join(dir, 'estado.json'))); E.uso[new Date().toISOString().slice(0, 7)] = 215; fs.writeFileSync(path.join(dir, 'estado.json'), JSON.stringify(E));
   assert.match(run('tarde'), /poupança/);
   // o jogo acaba: confere a aposta, guarda no arquivo e publica o resultado
   const E2 = JSON.parse(fs.readFileSync(path.join(dir, 'estado.json'))); const past = new Date(Date.now() - 4 * 3600e3).toISOString();

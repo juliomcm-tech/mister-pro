@@ -1,10 +1,10 @@
 /* Mister Pro — robô (simulação, sem dinheiro real).
-   manhã: nomes dos jogos + odds da Pinnacle e da Betano em 10 ligas (5 pedidos)
-   tarde: só a Pinnacle, para o preço de fecho (2 pedidos)
+   manhã: nomes dos jogos + odds da Pinnacle, da Betano e da Bwin em 10 ligas (7 pedidos)
+   tarde: só a Pinnacle e só nos lotes onde o Pro tem apostas por começar, para o preço de fecho (0 a 2 pedidos)
    conferir: nenhum pedido — só resultados e símbolos (ESPN)
    Guarda tudo em dados/ (ramo «dados»): estado.json (memória do robô) e pro.json (o que a app lê). */
 import fs from 'node:fs';
-import { LIGAS, LOTES, analisar, casa, escolher, stake, banca, acharEspn, COND, REGRA, r4, r2, chaveNome } from './lib.mjs';
+import { LIGAS, LOTES, CASAS, valores, analisar, casa, escolher, stake, banca, acharEspn, COND, REGRA, r4, r2, chaveNome } from './lib.mjs';
 
 const MODO = ['tarde', 'conferir'].includes(process.argv[2]) ? process.argv[2] : 'manha';   // conferir: sem pedidos à OddsPapi (só ESPN)
 const K = process.env.ODDSPAPI_KEY, B = 'https://api.oddspapi.io/v4', DIR = process.env.DADOS || 'dados';
@@ -30,8 +30,12 @@ const lista = x => Array.isArray(x) ? x : (x && (x.fixtures || x.data)) || [];
 const dia = k => new Date(agora + k * 864e5).toISOString().slice(0, 10);
 
 async function recolher() {
-  const precisa = MODO === 'manha' ? 5 : 2, usado = E.uso[mes] || 0;
+  const OUTRAS = CASAS.filter(c => c.slug !== 'betano.pt').map(c => c.slug);
+  // tarde: só vale a pena onde há apostas do Pro ainda por começar (é para o preço de fecho)
+  const lotesTarde = LOTES.filter(l => E.apostas.some(a => !a.res && Date.parse(a.t) > agora && l.split(',').includes(String(a.liga))));
+  const precisa = MODO === 'manha' ? 1 + 2 * (2 + OUTRAS.length) : lotesTarde.length, usado = E.uso[mes] || 0;
   if (!K) { nota('sem chave ODDSPAPI_KEY: só confiro resultados'); return; }
+  if (MODO === 'tarde' && !lotesTarde.length) { nota('tarde: sem apostas por começar, não gasto pedidos'); return; }
   if (usado + precisa > (MODO === 'tarde' ? RESERVA_TARDE : LIMITE_MES)) { nota(`poupança: ${usado} pedidos este mês, salto a ronda da ${MODO}`); return; }
   // 1) nomes das equipas (a odds-by-tournaments só traz números)
   if (MODO === 'manha') {
@@ -40,9 +44,12 @@ async function recolher() {
     nota(`jogos das 10 ligas nos próximos dias: ${F.filter(f => LIGAS[f.tournamentId]).length}`);
   }
   // 2) odds: 1 pedido por casa e por lote de 5 ligas
-  const odds = { pinnacle: {}, 'betano.pt': {} };
-  for (const bk of MODO === 'manha' ? ['pinnacle', 'betano.pt'] : ['pinnacle'])
-    for (const lote of LOTES) lista(await get('/odds-by-tournaments', { tournamentIds: lote, bookmaker: bk })).forEach(fx => { odds[bk][fx.fixtureId] = fx; });
+  const odds = { pinnacle: {}, 'betano.pt': {} }; OUTRAS.forEach(s => { odds[s] = {}; });
+  for (const bk of MODO === 'manha' ? ['pinnacle', 'betano.pt', ...OUTRAS] : ['pinnacle'])
+    for (const lote of MODO === 'manha' ? LOTES : lotesTarde) {
+      try { lista(await get('/odds-by-tournaments', { tournamentIds: lote, bookmaker: bk })).forEach(fx => { odds[bk][fx.fixtureId] = fx; }); }
+      catch (e) { if (bk === 'pinnacle' || bk === 'betano.pt' || /limite/.test(e.message)) throw e; nota(`${bk}: ${e.message}`); }   // falhar uma casa de estudo não pára o resto
+    }
   // 3) cada jogo ainda por começar
   let novos = 0, vistos = 0;
   Object.values(odds.pinnacle).forEach(fx => {
@@ -52,12 +59,13 @@ async function recolher() {
     const old = E.jogos[id];
     if (!nm && !old) return;                                  // sem nomes não se percebe o jogo
     const betFx = odds['betano.pt'][id];
-    const A = analisar(fx, casa(fx, 'pinnacle'), betFx ? casa(betFx, 'betano.pt') : null); if (!A) return;
+    const outras = {}; OUTRAS.forEach(s => { const f = odds[s][id]; if (f) outras[s] = casa(f, s); });
+    const A = analisar(fx, casa(fx, 'pinnacle'), betFx ? casa(betFx, 'betano.pt') : null, outras); if (!A) return;
     vistos++;
     const j = old || { id, t, liga: fx.tournamentId, casa: nm.c, fora: nm.f, abre: A.J, abreEm: new Date().toISOString() };
     j.t = t; j.J = A.J; j.pin = A.pin; j.mpin = A.mpin; j.visto = new Date().toISOString();
-    if (MODO === 'manha') { j.bet = A.bet; j.mbet = A.mbet; j.val = A.val; j.betEm = new Date().toISOString(); }
-    else if (j.bet) { j.val = {}; Object.keys(j.J).forEach(s => { if (j.bet[s]) j.val[s] = r4(j.bet[s] * j.J[s] - 1); }); }   // odds da Betano da manhã contra o preço novo
+    if (MODO === 'manha') { j.bet = A.bet; j.mbet = A.mbet; j.val = A.val; j.bk = A.bk; j.betEm = new Date().toISOString(); }
+    else { if (j.bet) j.val = valores(j.bet, j.J); Object.values(j.bk || {}).forEach(b => { b.v = valores(b.o, j.J); }); }   // odds da manhã contra o preço novo
     if (!old) novos++;
     E.jogos[id] = j;
   });
@@ -137,10 +145,15 @@ function resumoDias() {
   const D = {};
   Object.values(E.jogos).forEach(j => {
     if (!j.bet || j.mbet == null) return;
-    const d = (j.betEm || j.t).slice(0, 10), x = D[d] = D[d] || { jogos: 0, margem: 0, sel: 0, acima0: 0, acima2: 0 };
+    const d = (j.betEm || j.t).slice(0, 10), x = D[d] = D[d] || { jogos: 0, margem: 0, sel: 0, acima0: 0, acima2: 0, casas: {} };
     x.jogos++; x.margem += j.mbet; Object.values(j.val || {}).forEach(v => { x.sel++; if (v >= 0) x.acima0++; if (v >= 0.02) x.acima2++; });
+    Object.entries(j.bk || {}).forEach(([slug, b]) => {
+      const c = x.casas[slug] = x.casas[slug] || { jogos: 0, margem: 0, sel: 0, acima0: 0, acima2: 0, comuns: 0, melhor: 0, pior: 0 };
+      if (b.m != null) { c.jogos++; c.margem += b.m; }
+      Object.entries(b.v || {}).forEach(([s, v]) => { c.sel++; if (v >= 0) c.acima0++; if (v >= 0.02) c.acima2++; if (j.bet && j.bet[s]) { c.comuns++; if (b.o[s] > j.bet[s]) c.melhor++; else if (b.o[s] < j.bet[s]) c.pior++; } });
+    });
   });
-  Object.entries(D).forEach(([d, x]) => { x.margem = r4(x.margem / x.jogos); E.dias[d] = x; });
+  Object.entries(D).forEach(([d, x]) => { x.margem = r4(x.margem / x.jogos); Object.values(x.casas).forEach(c => { c.margem = c.jogos ? r4(c.margem / c.jogos) : null; }); E.dias[d] = x; });
 }
 
 /* arquivo para análise: cada jogo, quando acaba, fica guardado de vez em arquivo/AAAA-MM.json */
@@ -149,7 +162,7 @@ function arquivar() {
   Object.values(E.jogos).forEach(j => {
     if (j.arq || j.res == null) return;
     const m = j.t.slice(0, 7); (novos[m] = novos[m] || []).push({ id: j.id, t: j.t, liga: (LIGAS[j.liga] || {}).n || j.liga, casa: j.casa, fora: j.fora,
-      abre: j.abre || null, fecho: j.J || null, pin: j.pin || null, bet: j.bet || null, mbet: j.mbet ?? null, mpin: j.mpin ?? null, betEm: j.betEm || null, res: j.res });
+      abre: j.abre || null, fecho: j.J || null, pin: j.pin || null, bet: j.bet || null, mbet: j.mbet ?? null, bk: j.bk || null, mpin: j.mpin ?? null, betEm: j.betEm || null, res: j.res });
     j.arq = 1;
   });
   Object.entries(novos).forEach(([m, L]) => {
@@ -176,13 +189,16 @@ function publicar() {
   const L = id => (LIGAS[id] || {}).n || '';
   const jogos = Object.values(E.jogos).filter(j => Date.parse(j.t) > agora - 3 * 3600e3 && Date.parse(j.t) < agora + 4 * 864e5)
     .sort((a, b) => Date.parse(a.t) - Date.parse(b.t))
-    .map(j => ({ id: j.id, t: j.t, liga: L(j.liga), casa: j.casa, fora: j.fora, lc: j.lc || null, lf: j.lf || null, J: j.J, pin: j.pin, bet: j.bet || null, mbet: j.mbet, mpin: j.mpin, val: j.val || null, betEm: j.betEm || null, visto: j.visto, res: j.res || null }));
+    .map(j => ({ id: j.id, t: j.t, liga: L(j.liga), casa: j.casa, fora: j.fora, lc: j.lc || null, lf: j.lf || null, J: j.J, pin: j.pin, bet: j.bet || null, mbet: j.mbet, mpin: j.mpin, val: j.val || null, bk: j.bk || null, betEm: j.betEm || null, visto: j.visto, res: j.res || null }));
   const tot = Object.values(E.dias).reduce((s, x) => ({ jogos: s.jogos + x.jogos, m: s.m + x.margem * x.jogos, sel: s.sel + x.sel, a0: s.a0 + x.acima0, a2: s.a2 + x.acima2 }), { jogos: 0, m: 0, sel: 0, a0: 0, a2: 0 });
+  const casasTot = {};
+  Object.values(E.dias).forEach(x => Object.entries(x.casas || {}).forEach(([slug, c]) => { const t = casasTot[slug] = casasTot[slug] || { jogos: 0, m: 0, sel: 0, acima0: 0, acima2: 0, comuns: 0, melhor: 0, pior: 0 }; t.jogos += c.jogos; t.m += (c.margem || 0) * c.jogos; ['sel', 'acima0', 'acima2', 'comuns', 'melhor', 'pior'].forEach(k => { t[k] += c[k] || 0; }); }));
+  Object.values(casasTot).forEach(t => { t.margem = t.jogos ? r4(t.m / t.jogos) : null; delete t.m; });
   const out = {
-    atualizado: new Date().toISOString(), modo: MODO, regra: REGRA,
+    atualizado: new Date().toISOString(), modo: MODO, regra: REGRA, casas: CASAS,
     uso: { mes, pedidos: E.uso[mes] || 0, limite: 250 },
     banca: banca(E.apostas),
-    fiscal: { jogos: tot.jogos, margem: tot.jogos ? r4(tot.m / tot.jogos) : null, selecoes: tot.sel, acima0: tot.a0, acima2: tot.a2, dias: Object.entries(E.dias).sort().slice(-30).map(([d, x]) => ({ d, ...x })) },
+    fiscal: { jogos: tot.jogos, margem: tot.jogos ? r4(tot.m / tot.jogos) : null, selecoes: tot.sel, acima0: tot.a0, acima2: tot.a2, casas: casasTot, dias: Object.entries(E.dias).sort().slice(-30).map(([d, x]) => ({ d, ...x })) },
     resultados: Object.fromEntries(Object.values(E.jogos).filter(j => j.res != null && Date.parse(j.t) > agora - 10 * 864e5).map(j => [j.id, j.res])),
     arquivo: indiceArquivo(),
     jogos, apostas: E.apostas.slice(-300).map(a => ({ ...a, liga: L(a.liga) })), notas: E.notas

@@ -7,6 +7,9 @@ export const LIGAS = {
   35: { n: 'Bundesliga', espn: 'ger.1', b: 'B' }, 34: { n: 'Ligue 1', espn: 'fra.1', b: 'B' }, 7: { n: 'Liga dos Campeões', espn: 'uefa.champions', b: 'B' },
   679: { n: 'Liga Europa', espn: 'uefa.europa', b: 'B' }, 18: { n: 'Championship', espn: 'eng.2', b: 'B' }
 };
+/* casas portuguesas: a Betano (feed .pt) conta para as apostas; a Bwin (licenciada em Portugal) entra para estudo:
+   a OddsPapi só tem o feed internacional da Bwin, que pode diferir um pouco do bwin.pt */
+export const CASAS = [{ slug: 'betano.pt', n: 'Betano', aposta: true }, { slug: 'bwin', n: 'Bwin', aposta: false }];
 export const LOTES = ['A', 'B'].map(b => Object.keys(LIGAS).filter(k => LIGAS[k].b === b).join(','));
 
 // mercados da OddsPapi (futebol): id do mercado → [ids dos resultados] e nomes das seleções (como no Zé/Boss)
@@ -52,13 +55,15 @@ export function justo(pin) {
 }
 export const margem1x2 = O => (O && O['1'] && O.X && O['2']) ? r4(1 / O['1'] + 1 / O.X + 1 / O['2'] - 1) : null;
 
-/* um jogo: preço justo, odds da Betano e o valor de cada seleção */
-export function analisar(fx, pinBk, betBk) {
+/* valor de cada seleção de uma casa contra o preço justo */
+export function valores(o, J) { const v = {}; Object.keys(J).forEach(s => { if (o && o[s]) v[s] = r4(o[s] * J[s] - 1); }); return v; }
+/* um jogo: preço justo, odds da Betano (e das outras casas) e o valor de cada seleção */
+export function analisar(fx, pinBk, betBk, outras = {}) {
   const pin = oddsDe(pinBk), { J, margem } = justo(pin);
   if (!Object.keys(J).length) return null;
-  const bet = oddsDe(betBk), val = {};
-  Object.keys(J).forEach(s => { if (bet[s]) val[s] = r4(bet[s] * J[s] - 1); });
-  return { pin, J, mpin: margem != null ? r4(margem) : null, bet, mbet: margem1x2(bet), val };
+  const bet = oddsDe(betBk), val = valores(bet, J), bk = {};
+  Object.entries(outras).forEach(([slug, b]) => { const o = oddsDe(b); if (Object.keys(o).length) bk[slug] = { o, m: margem1x2(o), v: valores(o, J) }; });
+  return { pin, J, mpin: margem != null ? r4(margem) : null, bet, mbet: margem1x2(bet), val, bk };
 }
 
 /* critério do apostador profissional (simulação) */

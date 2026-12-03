@@ -168,7 +168,7 @@ p{margin:.5em 0}
 <div id="toast"></div>
 <script>
 'use strict';
-const APP_VER = '1.1.1';
+const APP_VER = '1.2.0';
 const DATA_URL = () => `https://raw.githubusercontent.com/juliomcm-tech/mister-pro/dados/pro.json?t=${Date.now()}`;
 const MI_URL = () => `https://raw.githubusercontent.com/juliomcm-tech/mister-mi/data/mercado.json?t=${Date.now()}`;
 const $ = s => document.querySelector(s);
@@ -341,11 +341,19 @@ function viewInicio() {
     <div class="why"><span>A Pinnacle (preço justo) fica com cerca de</span><b>${pct(avg(fut.map(j => j.mpin)), 1)}</b></div>
     <div class="why"><span>Odds da Betano acima do preço justo</span><b>${F.acima0} de ${F.selecoes}</b></div>
     <div class="why"><span>Com folga de 2% (o Pro aposta)</span><b>${F.acima2}</b></div>
+    ${duelCasas()}
     <button class="btn full" style="margin-top:10px" onclick="go('fiscal')">${ic('scale')} Fiscalizar as seleções do Boss e do Mi</button></div>
   <div class="pn">${pnH(`${ic('ball')} Próximos jogos`, `${fut.length} jogos · 10 ligas`)}
     ${fut.slice(0, 3).map(j => miniRow(j)).join('') || '<div class="muted small">Sem jogos nos próximos dias.</div>'}
     <button class="btn full" style="margin-top:10px" onclick="go('jogos')">Ver todos os jogos</button></div>
   ${val.length ? `<div class="pn hl">${pnH(`${ic('gem')} Com valor agora`)}${val.map(j => miniRow(j)).join('')}</div>` : ''}`;
+}
+function duelCasas() {
+  const c = D.fiscal.casas && D.fiscal.casas.bwin; if (!c || !c.jogos) return '';
+  return `<div class="pn hl" style="padding:10px 12px;margin:10px 0 0"><b>Betano vs Bwin</b> <span class="small muted">(Bwin: estudo)</span>
+    <div class="why"><span>Margem média</span><b>${pct(D.fiscal.margem, 1)} · ${pct(c.margem, 1)}</b></div>
+    <div class="why"><span>Odds acima do justo</span><b>${D.fiscal.acima0} · ${c.acima0}</b></div>
+    <div class="why"><span>Quem paga mais (mesma seleção)</span><b>Betano ${c.pior} · Bwin ${c.melhor}</b></div></div>`;
 }
 const avg = A => { const B = A.filter(x => x != null); return B.length ? B.reduce((s, x) => s + x, 0) / B.length : null; };
 function miniRow(j) {
@@ -359,31 +367,34 @@ function viewJogos() {
   if (!JDAY || (JDAY !== 'valor' && !dias.includes(JDAY))) JDAY = dias[0];
   const L = JDAY === 'valor' ? fut.filter(temValor) : fut.filter(j => dayKey(j.t) === JDAY);
   return `<div class="tabs">${dias.map(d => `<button class="${d === JDAY ? 'on' : ''}" onclick="JDAY='${d}';render()">${dayName(d).split(',')[0].replace(/^./, c => c.toUpperCase())}</button>`).join('')}<button class="${JDAY === 'valor' ? 'on' : ''}" onclick="JDAY='valor';render()">💎 Valor</button></div>
-  <div class="pn small muted" style="padding:10px 14px">Em cada resultado: a odd da Betano, a odd justa (Pinnacle sem margem) e a diferença. <span class="pos">Verde</span> = a Betano paga acima do justo.</div>
+  <div class="pn small muted" style="padding:10px 14px">Em cada resultado: a odd da Betano e a diferença para o justo, a odd justa (Pinnacle sem margem) e a odd da Bwin (estudo). <span class="pos">Verde</span> = paga acima do justo ou mais do que a outra casa.</div>
   ${L.map(gameCard).join('') || `<div class="pn empty">${FACE('face', 1)}Nenhuma odd da Betano acima do preço justo.<br><span class="small muted">É o normal: a casa fica sempre com margem.</span></div>`}`;
 }
+const bw = (j, s) => j.bk && j.bk.bwin && j.bk.bwin.o ? j.bk.bwin.o[s] : null;
+const bwv = (j, s) => j.bk && j.bk.bwin && j.bk.bwin.v ? j.bk.bwin.v[s] : null;
 function cell(j, s, k) {
-  const ob = j.bet && j.bet[s], p = j.J && j.J[s], v = j.val && j.val[s];
-  return `<div class="oc ${v >= 0.02 ? 'val' : ''}"><div class="k">${k}</div><div class="o">${odd(ob)}</div><div class="j">justa ${fair(p)}</div><div class="d ${v >= 0 ? 'pos' : 'neg'}">${v == null ? '' : sgn(v)}</div></div>`;
+  const ob = j.bet && j.bet[s], p = j.J && j.J[s], v = j.val && j.val[s], ow = bw(j, s);
+  return `<div class="oc ${v >= 0.02 ? 'val' : ''}"><div class="k">${k} · BETANO</div><div class="o">${odd(ob)}</div><div class="d ${v >= 0 ? 'pos' : 'neg'}">${v == null ? '' : sgn(v)}</div><div class="j">justa ${fair(p)}</div>${ow ? `<div class="j">bwin <b class="${ow > ob ? 'pos' : ''}">${odd(ow)}</b></div>` : ''}</div>`;
 }
 function gameCard(j) {
   const v = temValor(j);
   return `<div class="gc" onclick="openJogo('${j.id}')"><div class="notch">${hh(j.t)} · ${esc(j.liga)}</div>
   <div class="tm"><div class="team">${logo(j.casa, j.lc)}<div class="nm">${esc(j.casa)}</div></div><div class="vsx">vs</div><div class="team">${logo(j.fora, j.lf)}<div class="nm">${esc(j.fora)}</div></div></div>
   ${j.bet ? `<div class="odds3">${cell(j, '1', '1')}${cell(j, 'X', 'X')}${cell(j, '2', '2')}</div>` : '<div class="small muted" style="text-align:center;margin-top:8px">Sem odds da Betano para este jogo.</div>'}
-  <div class="ft"><span>Betano ${pct(j.mbet, 1)} · Pinnacle ${pct(j.mpin, 1)} de margem</span>${v ? '<span class="tg gold">💎 tem valor</span>' : '<span class="tg">sem valor</span>'}</div></div>`;
+  <div class="ft"><span>Margem: Betano ${pct(j.mbet, 1)}${j.bk && j.bk.bwin ? ` · Bwin ${pct(j.bk.bwin.m, 1)}` : ''} · Pinnacle ${pct(j.mpin, 1)}</span>${v ? '<span class="tg gold">💎 tem valor</span>' : Object.values((j.bk && j.bk.bwin && j.bk.bwin.v) || {}).some(x => x >= 0.02) ? '<span class="tg wine">valor só na Bwin</span>' : '<span class="tg">sem valor</span>'}</div></div>`;
 }
 function openJogo(id) {
   const j = (D.jogos || []).find(x => x.id === id); if (!j) return;
   const ap = (D.apostas || []).find(a => a.fx === id);
   const marcas = fiscalLista().filter(x => x.j && x.j.id === id);
   const rows = SEL_ORD.filter(s => j.J && j.J[s] != null).map(s => { const v = j.val && j.val[s]; const ob = j.bet && j.bet[s]; const mk = marcas.filter(x => x.sel === s).map(x => `<span class="tg wine">${esc(x.de)}</span>`).join(' ');
-    return `<tr class="${v >= 0.02 ? 'val' : ''}"><td>${esc(selTxt(s, j))} ${mk}</td><td>${pct(j.J[s])}<br><span class="muted small">${fair(j.J[s])}</span></td><td><b>${odd(ob)}</b></td><td class="${v >= 0 ? 'pos' : 'neg'}">${v == null ? '—' : sgn(v)}</td></tr>`; }).join('');
+    const ow = bw(j, s), vw = bwv(j, s);
+    return `<tr class="${v >= 0.02 ? 'val' : ''}"><td>${esc(selTxt(s, j))} ${mk}</td><td>${pct(j.J[s])}<br><span class="muted small">${fair(j.J[s])}</span></td><td><b>${odd(ob)}</b><br><span class="small ${v >= 0 ? 'pos' : 'neg'}">${v == null ? '' : sgn(v)}</span></td><td>${ow ? `<b>${odd(ow)}</b><br><span class="small ${vw >= 0 ? 'pos' : 'neg'}">${sgn(vw)}</span>` : '—'}</td></tr>`; }).join('');
   openSheet(`${esc(j.casa)} – ${esc(j.fora)}`, `<div class="tm" style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;margin:8px 0"><div class="team">${logo(j.casa, j.lc)}</div><div class="vsx">vs</div><div class="team">${logo(j.fora, j.lf)}</div></div><div class="small muted" style="text-align:center">${dayName(dayKey(j.t))} às ${hh(j.t)} · ${esc(j.liga)}</div>
-  <div class="pn hl" style="padding:10px 12px"><table class="tbl"><thead><tr><th>Seleção</th><th>Justo</th><th>Betano</th><th>Diferença</th></tr></thead><tbody>${rows}</tbody></table>
-  <p class="small muted">Justo = Pinnacle sem a margem (a odd justa por baixo). Diferença = quanto a odd da Betano paga acima (+) ou abaixo (−) do justo. A dupla hipótese justa sai do 1X2.</p></div>
+  <div class="pn hl" style="padding:10px 12px"><table class="tbl"><thead><tr><th>Seleção</th><th>Justo</th><th>Betano</th><th>Bwin*</th></tr></thead><tbody>${rows}</tbody></table>
+  <p class="small muted">Justo = Pinnacle sem a margem (a odd justa por baixo). Por baixo de cada odd: quanto paga acima (+) ou abaixo (−) do justo. A dupla hipótese justa sai do 1X2.<br>* Bwin: feed internacional, pode diferir um pouco do bwin.pt — só para estudo; o Pro aposta na Betano.</p></div>
   <div class="opinion">${FACE('face')}<div class="small">${ap ? `Apostei <b>${eur(ap.stake)}</b> em <b>${esc(selTxt(ap.sel, j))}</b> a ${odd(ap.odd)} (justo ${fair(ap.p)}, ${sgn(ap.val)} de valor).` : temValor(j) ? 'Há valor aqui, mas fica fora das minhas regras (probabilidade muito baixa/alta ou jogo perto de começar).' : 'Aqui não aposto: a Betano não paga acima do preço justo em nenhum resultado.'}</div></div>
-  <div class="why"><span>Margem da Betano no 1X2</span><b>${pct(j.mbet, 1)}</b></div><div class="why"><span>Margem da Pinnacle no 1X2</span><b>${pct(j.mpin, 1)}</b></div>
+  <div class="why"><span>Margem da Betano no 1X2</span><b>${pct(j.mbet, 1)}</b></div>${j.bk && j.bk.bwin ? `<div class="why"><span>Margem da Bwin no 1X2</span><b>${pct(j.bk.bwin.m, 1)}</b></div>` : ''}<div class="why"><span>Margem da Pinnacle no 1X2</span><b>${pct(j.mpin, 1)}</b></div>
   <div class="why"><span>Odds da Betano lidas</span><b>${j.betEm ? ago(j.betEm) : '—'}</b></div><div class="why"><span>Preço justo atualizado</span><b>${ago(j.visto)}</b></div>
   <p class="small muted">As odds mexem: confirma sempre na Betano antes de qualquer decisão.</p>`);
 }
@@ -429,7 +440,7 @@ function viewFiscal() {
     ${L.length ? L.map(x => { const v = x.ob && x.pj ? x.ob * x.pj - 1 : null;
       return `<div class="bet" ${x.j ? `onclick="openJogo('${x.j.id}')" style="cursor:pointer"` : ''}><span class="who" style="--k:${/^Boss/.test(x.de) ? 'var(--wine)' : 'var(--gold3)'}">${ic(/^Boss/.test(x.de) ? 'shield' : 'target')}</span>
       <div class="m"><div class="t">${esc(selTxt(x.sel, x))}</div><div class="g">${esc(x.casa)} – ${esc(x.fora)} · ${dayName(dayKey(x.t))} ${hh(x.t)}</div><div class="g"><span class="tg ${/^Boss/.test(x.de) ? 'wine' : 'gold'}">${esc(x.de)}</span>${x.boletim ? ' <span class="tg wine">no boletim</span>' : ''} confiança ${pct(x.p)}</div></div>
-      <div class="v">${x.pj ? `≥ ${fair(x.pj)}<small>odd mínima justa</small>` : `—<small>${x.j ? 'sem preço justo nesta linha' : 'jogo fora das 10 ligas'}</small>`}${x.ob ? `<small>Betano ${odd(x.ob)} · <span class="${v >= 0 ? 'pos' : 'neg'}">${sgn(v)}</span></small>` : ''}</div></div>`; }).join('')
+      <div class="v">${x.pj ? `≥ ${fair(x.pj)}<small>odd mínima justa</small>` : `—<small>${x.j ? 'sem preço justo nesta linha' : 'jogo fora das 10 ligas'}</small>`}${x.ob ? `<small>Betano ${odd(x.ob)} · <span class="${v >= 0 ? 'pos' : 'neg'}">${sgn(v)}</span></small>` : ''}${x.j && bw(x.j, x.sel) ? `<small>Bwin ${odd(bw(x.j, x.sel))}</small>` : ''}</div></div>`; }).join('')
     + (fora.length ? `<p class="small muted">+ ${fora.length} seleç${fora.length > 1 ? 'ões' : 'ão'} fora das 10 ligas do Pro (${fora.map(x => esc(x.casa)).slice(0, 4).join(', ')}${fora.length > 4 ? '…' : ''}): sem preço justo.</p>` : '')
     : `<div class="empty">${FACE('face', 1)}Sem seleções de futebol do Boss (Zé) ou do Mi nas 10 ligas do Pro para os próximos dias.<br><span class="small muted">As do Boss aparecem aqui se abrires o Mister Boss neste telemóvel.</span></div>`}</div>
   ${fiscalHistPanel()}
@@ -463,10 +474,10 @@ function viewMais() {
 }
 function openHow() {
   openSheet('Como funciona', `<div class="pn"><b>1. O preço justo.</b> A Pinnacle é a casa com menos margem do mundo e as odds dela são as que melhor acertam. Tiramos-lhe a margem e fica a probabilidade justa de cada resultado.</div>
-  <div class="pn"><b>2. A odd da Betano.</b> Comparamos a odd da Betano (a única casa licenciada em Portugal que conseguimos ler) com a odd justa. Se a Betano paga mais do que o justo, há <b>valor</b>.</div>
+  <div class="pn"><b>2. As casas portuguesas.</b> Comparamos a odd da <b>Betano</b> (feed português) com a odd justa. Se paga mais do que o justo, há <b>valor</b>. A <b>Bwin</b> (também licenciada em Portugal) entra para estudo: a fonte só tem o feed internacional dela, que pode diferir um pouco do bwin.pt, por isso o Pro só aposta na Betano. Betclic, Solverde, Placard e as outras não existem na fonte de dados.</div>
   <div class="pn"><b>3. O apostador profissional.</b> O Pro só aposta (em simulação) quando há pelo menos 2% de valor. O valor apostado segue ¼ de Kelly: mais valor e mais certeza → aposta maior, nunca mais de 3% da banca.</div>
   <div class="pn"><b>4. O fiscal.</b> Para as seleções do Boss (Zé) e do Mi mostra a odd mínima justa. Abaixo dela, a aposta perde dinheiro a longo prazo, mesmo que acerte muitas vezes.</div>
-  <div class="pn"><b>5. O robô.</b> Corre às 9h (Pinnacle + Betano) e às 17h (só Pinnacle, para o preço de fecho). Confere os resultados na ESPN. Gasta cerca de 7 dos 250 pedidos grátis por dia.</div>
+  <div class="pn"><b>5. O robô.</b> Corre às 9h (Pinnacle + Betano + Bwin) e às 17h (só Pinnacle, e só se o Pro tiver apostas por começar, para o preço de fecho). Confere os resultados e busca os símbolos na ESPN. Gasta cerca de 7 dos 250 pedidos grátis por dia.</div>
   <div class="pn small muted">Nota honesta: com margens de 5–10% e só uma casa portuguesa, é raro haver valor. Se o Pro ficar semanas sem apostar, isso já é a resposta.</div>`);
 }
 function openUso() {

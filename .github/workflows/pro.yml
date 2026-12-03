@@ -1,6 +1,6 @@
 name: Mister Pro (robô)
-# Manhã: odds da Pinnacle e da Betano (5 pedidos). Tarde: só a Pinnacle, para o preço de fecho (2 pedidos).
-# ~210 pedidos por mês dos 250 grátis; o robô corta a ronda da tarde se o mês apertar.
+# Manhã: odds da Pinnacle, da Betano e da Bwin (7 pedidos). Tarde: só a Pinnacle onde o Pro tem apostas por começar (0–2 pedidos).
+# ~215 pedidos por mês dos 250 grátis; o robô corta a ronda da tarde se o mês apertar.
 on:
   schedule:
     - cron: '7 9 * * *'
