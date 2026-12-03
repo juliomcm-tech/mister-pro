@@ -80,7 +80,10 @@ svg.i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:0 0 auto}
 .gc .tm{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;padding:6px 2px 4px}
 .team{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;text-align:center}
 .team .nm{font:600 .98rem/1.15 var(--f);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.logo{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 .8rem var(--f);color:#fff;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.25),inset 0 -6px 12px rgba(0,0,0,.18);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.logo{position:relative;overflow:hidden;width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 .8rem var(--f);color:#fff;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.25),inset 0 -6px 12px rgba(0,0,0,.18);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:11%;background:#fff;border-radius:50%}
+.logo img+b{visibility:hidden}
+.logo.sm{width:30px;height:30px;flex:0 0 30px;border-width:2px;font-size:.6rem}
 .vsx{font:300 1.5rem/1 var(--f);color:var(--ink2);padding:0 4px}
 .odds3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
 .oc{border-radius:14px;background:rgba(255,255,255,.82);border:1px solid var(--gline);padding:7px 4px;text-align:center;box-shadow:0 3px 10px var(--gshade);min-width:0}
@@ -165,7 +168,7 @@ p{margin:.5em 0}
 <div id="toast"></div>
 <script>
 'use strict';
-const APP_VER = '1.0.0';
+const APP_VER = '1.1.1';
 const DATA_URL = () => `https://raw.githubusercontent.com/juliomcm-tech/mister-pro/dados/pro.json?t=${Date.now()}`;
 const MI_URL = () => `https://raw.githubusercontent.com/juliomcm-tech/mister-mi/data/mercado.json?t=${Date.now()}`;
 const $ = s => document.querySelector(s);
@@ -209,26 +212,30 @@ const ICP = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   check: '<path d="M5 12l5 5 9-10"/>',
-  minus: '<path d="M5 12h14"/>'
+  minus: '<path d="M5 12h14"/>',
+  save: '<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>'
 };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICP[n] || ''}</svg>`;
 const pnH = (t, r) => `<div class="pn-h">${t}${r ? `<span class="r">${r}</span>` : ''}</div><div class="div"></div>`;
 const FACE = (cls, big) => `<div class="${cls}"><img src="${big ? 'boneco.webp' : 'cara.webp'}" alt="Mister Pro"></div>`;
-function logo(name) {
+function logo(name, url, cls) {
   const w = String(name || '?').replace(/\b(FC|CF|SC|AC|CD|SL|AFC|SSC|US|RC|CP)\b/g, '').trim().split(/\s+/).filter(Boolean);
   const ab = (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || '?').slice(0, 3)).toUpperCase();
   let h = 0; for (const c of String(name)) h = (h * 31 + c.charCodeAt(0)) % 360;
-  return `<div class="logo" style="background:linear-gradient(160deg,hsl(${h},55%,42%),hsl(${(h + 30) % 360},60%,26%))">${esc(ab)}</div>`;
+  const img = url && /^https:\/\/a\.espncdn\.com\//.test(url) ? `<img src="${esc(url)}" alt="" loading="lazy" onerror="this.remove()">` : '';
+  return `<div class="logo ${cls || ''}" style="background:linear-gradient(160deg,hsl(${h},55%,42%),hsl(${(h + 30) % 360},60%,26%))">${img}<b>${esc(ab)}</b></div>`;
 }
 
 /* =================== dados =================== */
-let D = LS.get('data', null), MI = LS.get('mi', null), VIEW = 'inicio', JDAY = null;
+let D = LS.get('data', null), MI = LS.get('mi', null), VIEW = 'inicio', JDAY = null, NEWVER = null;
 const VIEWS = ['inicio', 'jogos', 'apostas', 'fiscal', 'mais'];
 async function refresh() {
   const b = $('#btnRefresh'); b.classList.add('spin'); document.body.classList.add('busy');
   let ok = false;
   try { const r = await fetch(DATA_URL(), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && j.atualizado) { D = j; LS.set('data', D); ok = true; } } } catch (e) {}
   try { const r = await fetch(MI_URL(), { cache: 'no-store' }); if (r.ok) { MI = await r.json(); LS.set('mi', MI); } } catch (e) {}
+  try { const r = await fetch('./index.html?v=' + Date.now(), { cache: 'no-store' }); if (r.ok) { const m = (await r.text()).match(/APP_VER = '([\d.]+)'/); NEWVER = m && m[1] !== APP_VER ? m[1] : null; } } catch (e) {}
+  guardarFiscal();
   b.classList.remove('spin'); document.body.classList.remove('busy');
   if (!ok) toast(D ? 'Sem rede: mostro os últimos dados guardados' : 'Não consegui ler os dados do Mister Pro');
   render();
@@ -266,6 +273,30 @@ function fiscalLista() {
     .sort((a, b) => (!!b.pj - !!a.pj) || (Date.parse(a.t) - Date.parse(b.t)));
 }
 
+/* histórico do fiscal: cada seleção do Boss/Mi fica guardada; até ao início do jogo atualiza, depois congela */
+const COND = { '1': (i, j) => i > j, X: (i, j) => i === j, '2': (i, j) => i < j, '1X': (i, j) => i >= j, '12': (i, j) => i !== j, X2: (i, j) => i <= j,
+  'O1.5': (i, j) => i + j > 1.5, 'U1.5': (i, j) => i + j < 1.5, 'O2.5': (i, j) => i + j > 2.5, 'U2.5': (i, j) => i + j < 2.5, 'O3.5': (i, j) => i + j > 3.5, 'U3.5': (i, j) => i + j < 3.5 };
+let FH = LS.get('fhist', {});
+function guardarFiscal() {
+  if (!D) return; const now = Date.now(); let ch = false;
+  fiscalLista().forEach(x => {
+    if (!x.j) return; const k = `${x.de.split(' ')[0]}|${x.j.id}|${x.sel}`, old = FH[k];
+    if (old && old.fz) return;
+    if (Date.parse(x.j.t) <= now) { if (old) { old.fz = 1; ch = true; } return; }
+    FH[k] = { de: x.de, id: x.j.id, casa: x.j.casa, fora: x.j.fora, liga: x.j.liga, t: x.j.t, sel: x.sel, p: x.p, pj: x.pj, ob: x.ob, boletim: x.boletim ? 1 : 0, visto: old ? old.visto : new Date().toISOString(), u: new Date().toISOString() }; ch = true;
+  });
+  const R = Object.assign({}, D.resultados || {}); (D.jogos || []).forEach(j => { if (j.res) R[j.id] = j.res; });
+  Object.values(FH).forEach(h => { if (Date.parse(h.t) <= now) h.fz = 1; const r = R[h.id]; if (Array.isArray(r) && !h.res) { h.res = r; h.ok = COND[h.sel](r[0], r[1]) ? 1 : 0; ch = true; } else if (r === 'sem' && !h.res) { h.res = 'sem'; ch = true; } });
+  const K = Object.keys(FH); if (K.length > 1500) K.sort((a, b) => Date.parse(FH[a].t) - Date.parse(FH[b].t)).slice(0, K.length - 1500).forEach(k => delete FH[k]);
+  Object.keys(FH).forEach(k => { if (Date.parse(FH[k].t) < now - 180 * 864e5) delete FH[k]; });
+  if (ch) LS.set('fhist', FH);
+}
+function fiscalStats() {
+  const H = Object.values(FH).filter(h => h.fz), dec = H.filter(h => h.ok != null), byDe = {};
+  H.forEach(h => { const d = h.de.split(' ')[0], x = byDe[d] = byDe[d] || { n: 0, dec: 0, ok: 0, pj: 0, pm: 0, abaixo: 0, comOdd: 0, v: 0 }; x.n++; if (h.ob && h.pj) { x.comOdd++; const v = h.ob * h.pj - 1; x.v += v; if (v < 0) x.abaixo++; } if (h.ok != null) { x.dec++; x.ok += h.ok; x.pj += h.pj || 0; x.pm += h.p || 0; } });
+  return { n: H.length, dec: dec.length, byDe };
+}
+
 /* =================== vistas =================== */
 function go(v) { VIEW = v; history.replaceState(null, '', '#' + v); render(); window.scrollTo(0, 0); }
 function renderTop() {
@@ -289,9 +320,16 @@ function proSays() {
   if (!F.acima2) return `Houve ${F.acima0} odds a tocar no preço justo, mas nenhuma com folga de 2%. Ainda não chega para arriscar.`;
   return `Encontrei ${F.acima2} odds da Betano acima do preço justo. Vê o separador Apostas.`;
 }
+function updBanner() {
+  return NEWVER ? `<div class="pn inst hl"><span style="color:var(--wine)">${ic('refresh')}</span><div class="t"><b>Nova versão ${esc(NEWVER)}</b><small>Toca para ficar com a versão mais recente.</small></div><button class="btn fill sm" onclick="aplicarVersao()">Atualizar</button></div>` : '';
+}
+async function aplicarVersao() {
+  try { const R = await navigator.serviceWorker?.getRegistration(); if (R) await R.update(); const K = await caches.keys(); await Promise.all(K.filter(k => k.startsWith('pro-')).map(k => caches.delete(k))); } catch (e) {}
+  location.reload();
+}
 function viewInicio() {
   const B = D.banca, F = D.fiscal, fut = jogosFut(), val = fut.filter(temValor);
-  return `${installBanner()}
+  return `${updBanner()}${installBanner()}
   <div class="pn hero">${FACE('face', 1)}<span class="tag">Banca simulada</span>
     <div class="big"><b>${eur(B.atual).replace(' €', '')}</b> €</div>
     <div class="sub">Começou com ${eur(B.inicio)}. Só aposta quando a Betano paga acima do preço justo da Pinnacle.</div>
@@ -312,7 +350,7 @@ function viewInicio() {
 const avg = A => { const B = A.filter(x => x != null); return B.length ? B.reduce((s, x) => s + x, 0) / B.length : null; };
 function miniRow(j) {
   const b = melhor(j);
-  return `<div class="bet" onclick="openJogo('${j.id}')" style="cursor:pointer"><span class="who" style="--k:var(--wine)">${ic('ball')}</span><div class="m"><div class="t">${esc(j.casa)} – ${esc(j.fora)}</div><div class="g">${dayName(dayKey(j.t))} ${hh(j.t)} · ${esc(j.liga)}</div></div>
+  return `<div class="bet" onclick="openJogo('${j.id}')" style="cursor:pointer"><span style="display:flex;flex:0 0 auto">${logo(j.casa, j.lc, 'sm')}<span style="margin-left:-8px">${logo(j.fora, j.lf, 'sm')}</span></span><div class="m"><div class="t">${esc(j.casa)} – ${esc(j.fora)}</div><div class="g">${dayName(dayKey(j.t))} ${hh(j.t)} · ${esc(j.liga)}</div></div>
   <div class="v">${b ? `<span class="${b.v >= 0 ? 'pos' : 'neg'}">${sgn(b.v)}</span>` : '—'}<small>melhor odd vs justo</small></div></div>`;
 }
 function viewJogos() {
@@ -331,7 +369,7 @@ function cell(j, s, k) {
 function gameCard(j) {
   const v = temValor(j);
   return `<div class="gc" onclick="openJogo('${j.id}')"><div class="notch">${hh(j.t)} · ${esc(j.liga)}</div>
-  <div class="tm"><div class="team">${logo(j.casa)}<div class="nm">${esc(j.casa)}</div></div><div class="vsx">vs</div><div class="team">${logo(j.fora)}<div class="nm">${esc(j.fora)}</div></div></div>
+  <div class="tm"><div class="team">${logo(j.casa, j.lc)}<div class="nm">${esc(j.casa)}</div></div><div class="vsx">vs</div><div class="team">${logo(j.fora, j.lf)}<div class="nm">${esc(j.fora)}</div></div></div>
   ${j.bet ? `<div class="odds3">${cell(j, '1', '1')}${cell(j, 'X', 'X')}${cell(j, '2', '2')}</div>` : '<div class="small muted" style="text-align:center;margin-top:8px">Sem odds da Betano para este jogo.</div>'}
   <div class="ft"><span>Betano ${pct(j.mbet, 1)} · Pinnacle ${pct(j.mpin, 1)} de margem</span>${v ? '<span class="tg gold">💎 tem valor</span>' : '<span class="tg">sem valor</span>'}</div></div>`;
 }
@@ -341,7 +379,7 @@ function openJogo(id) {
   const marcas = fiscalLista().filter(x => x.j && x.j.id === id);
   const rows = SEL_ORD.filter(s => j.J && j.J[s] != null).map(s => { const v = j.val && j.val[s]; const ob = j.bet && j.bet[s]; const mk = marcas.filter(x => x.sel === s).map(x => `<span class="tg wine">${esc(x.de)}</span>`).join(' ');
     return `<tr class="${v >= 0.02 ? 'val' : ''}"><td>${esc(selTxt(s, j))} ${mk}</td><td>${pct(j.J[s])}<br><span class="muted small">${fair(j.J[s])}</span></td><td><b>${odd(ob)}</b></td><td class="${v >= 0 ? 'pos' : 'neg'}">${v == null ? '—' : sgn(v)}</td></tr>`; }).join('');
-  openSheet(`${esc(j.casa)} – ${esc(j.fora)}`, `<div class="small muted">${dayName(dayKey(j.t))} às ${hh(j.t)} · ${esc(j.liga)}</div>
+  openSheet(`${esc(j.casa)} – ${esc(j.fora)}`, `<div class="tm" style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;margin:8px 0"><div class="team">${logo(j.casa, j.lc)}</div><div class="vsx">vs</div><div class="team">${logo(j.fora, j.lf)}</div></div><div class="small muted" style="text-align:center">${dayName(dayKey(j.t))} às ${hh(j.t)} · ${esc(j.liga)}</div>
   <div class="pn hl" style="padding:10px 12px"><table class="tbl"><thead><tr><th>Seleção</th><th>Justo</th><th>Betano</th><th>Diferença</th></tr></thead><tbody>${rows}</tbody></table>
   <p class="small muted">Justo = Pinnacle sem a margem (a odd justa por baixo). Diferença = quanto a odd da Betano paga acima (+) ou abaixo (−) do justo. A dupla hipótese justa sai do 1X2.</p></div>
   <div class="opinion">${FACE('face')}<div class="small">${ap ? `Apostei <b>${eur(ap.stake)}</b> em <b>${esc(selTxt(ap.sel, j))}</b> a ${odd(ap.odd)} (justo ${fair(ap.p)}, ${sgn(ap.val)} de valor).` : temValor(j) ? 'Há valor aqui, mas fica fora das minhas regras (probabilidade muito baixa/alta ou jogo perto de começar).' : 'Aqui não aposto: a Betano não paga acima do preço justo em nenhum resultado.'}</div></div>
@@ -363,7 +401,8 @@ function viewApostas() {
     <div class="why"><span>Em jogo agora</span><b>${B.abertas} aposta${B.abertas === 1 ? '' : 's'}</b></div>
     <div class="why"><span>«O mercado deu-nos razão» (CLV médio)</span><b>${B.clv == null ? '—' : `<span class="${B.clv >= 0 ? 'pos' : 'neg'}">${sgn(B.clv)}</span>`}</b></div>
     <p class="small muted">CLV: compara a odd que o Pro apanhou com o preço justo de fecho. Positivo de forma repetida é o sinal de um apostador profissional; ganhar ou perder poucas apostas é sorte.</p></div>
-  <div class="pn">${pnH(`${ic('list')}Apostas`, `${A.length}`)}
+  ${A.length ? boletins(A) : ''}
+  <div class="pn">${pnH(`${ic('list')}Todas as apostas`, `${A.length}`)}
     ${A.length ? A.map(a => `<div class="bet"><span class="who" style="--k:${a.res === 'ganhou' ? 'var(--pos)' : a.res === 'perdeu' ? 'var(--neg)' : 'var(--wine)'}">${ic(a.res === 'ganhou' ? 'check' : a.res === 'perdeu' ? 'x' : 'clock')}</span>
       <div class="m"><div class="t">${esc(selTxt(a.sel, a))} @ ${odd(a.odd)}</div><div class="g">${esc(a.casa)} – ${esc(a.fora)} · ${esc(a.liga)} · ${dayName(dayKey(a.t))} ${hh(a.t)}</div>
       <div class="g">justo ${fair(a.p)} · valor ${sgn(a.val)}${a.fecho ? ` · fecho ${fair(a.fecho)}` : ''}${a.placar ? ` · ${esc(a.placar)}` : ''} ${stTag(a)}</div></div>
@@ -371,8 +410,19 @@ function viewApostas() {
     : `<div class="empty">${FACE('face', 1)}<b>Ainda sem apostas.</b><br><span class="small muted">Das ${F.selecoes} odds da Betano que vi, ${F.acima2 ? F.acima2 + ' tinham' : 'nenhuma tinha'} valor suficiente. Um profissional espera.</span></div>`}</div>
   <div class="pn small muted">Regras do Pro: só aposta se a odd da Betano estiver pelo menos ${pct(D.regra.valMin)} acima do justo, com probabilidade entre ${pct(D.regra.pMin)} e ${pct(D.regra.pMax)}, até ${D.regra.maxHoras} h antes e no mínimo ${D.regra.minAntes} min antes do jogo. Valor apostado: ¼ de Kelly, no máximo ${pct(D.regra.tetoBanca)} da banca.</div>`;
 }
+/* o boletim do dia: as apostas que o Pro fez nessa ronda; congela quando começa o 1.º jogo (as odds ficam as da hora da aposta) */
+function boletins(A) {
+  const G = {}; A.forEach(a => { (G[dayKey(a.quando)] = G[dayKey(a.quando)] || []).push(a); });
+  return Object.entries(G).sort((x, y) => x[0] < y[0] ? 1 : -1).slice(0, 7).map(([d, L]) => {
+    const first = Math.min(...L.map(a => Date.parse(a.t))), fz = first <= Date.now(), dec = L.filter(a => a.res === 'ganhou' || a.res === 'perdeu');
+    const ap = L.reduce((s, a) => s + a.stake, 0), ret = L.reduce((s, a) => s + (a.res === 'ganhou' ? a.stake * a.odd : a.res === 'anulada' ? a.stake : 0), 0);
+    return `<div class="pn">${pnH(`${ic('list')}Boletim ${dayKey(Date.now()) === d ? 'de hoje' : new Date(d + 'T12:00').toLocaleDateString('pt-PT', { weekday: 'short', day: 'numeric', month: 'numeric' })}`, fz ? '🔒 congelado' : 'aberto até ao 1.º jogo')}
+      ${L.map(a => `<div class="why"><span>${esc(selTxt(a.sel, a))}<br><span class="small muted">${esc(a.casa)} – ${esc(a.fora)} · ${hh(a.t)}</span></span><b>${odd(a.odd)} ${stTag(a)}</b></div>`).join('')}
+      <div class="why"><span>Apostado · retorno${dec.length < L.length ? ' (até agora)' : ''}</span><b>${eur(ap)} · ${eur(ret)}</b></div></div>`;
+  }).join('');
+}
 function viewFiscal() {
-  const L = fiscalLista(), F = D.fiscal, ds = F.dias || [];
+  const T = fiscalLista(), L = T.filter(x => x.j), fora = T.filter(x => !x.j), F = D.fiscal, ds = F.dias || [];
   const mx = Math.max(0.12, ...ds.map(d => d.margem || 0));
   return `<div class="pn">${pnH(`${ic('scale')} Seleções do Boss e do Mi`, `${L.length}`)}
     <p class="small muted" style="margin-top:0">Para cada seleção: a <b>odd mínima justa</b>. Se a Betano pagar menos do que isso, estás a pagar margem à casa.</p>
@@ -380,12 +430,26 @@ function viewFiscal() {
       return `<div class="bet" ${x.j ? `onclick="openJogo('${x.j.id}')" style="cursor:pointer"` : ''}><span class="who" style="--k:${/^Boss/.test(x.de) ? 'var(--wine)' : 'var(--gold3)'}">${ic(/^Boss/.test(x.de) ? 'shield' : 'target')}</span>
       <div class="m"><div class="t">${esc(selTxt(x.sel, x))}</div><div class="g">${esc(x.casa)} – ${esc(x.fora)} · ${dayName(dayKey(x.t))} ${hh(x.t)}</div><div class="g"><span class="tg ${/^Boss/.test(x.de) ? 'wine' : 'gold'}">${esc(x.de)}</span>${x.boletim ? ' <span class="tg wine">no boletim</span>' : ''} confiança ${pct(x.p)}</div></div>
       <div class="v">${x.pj ? `≥ ${fair(x.pj)}<small>odd mínima justa</small>` : `—<small>${x.j ? 'sem preço justo nesta linha' : 'jogo fora das 10 ligas'}</small>`}${x.ob ? `<small>Betano ${odd(x.ob)} · <span class="${v >= 0 ? 'pos' : 'neg'}">${sgn(v)}</span></small>` : ''}</div></div>`; }).join('')
-    : `<div class="empty">${FACE('face', 1)}Sem seleções de futebol do Boss (Zé) ou do Mi para os próximos dias.<br><span class="small muted">As do Boss aparecem aqui se abrires o Mister Boss neste telemóvel.</span></div>`}</div>
+    + (fora.length ? `<p class="small muted">+ ${fora.length} seleç${fora.length > 1 ? 'ões' : 'ão'} fora das 10 ligas do Pro (${fora.map(x => esc(x.casa)).slice(0, 4).join(', ')}${fora.length > 4 ? '…' : ''}): sem preço justo.</p>` : '')
+    : `<div class="empty">${FACE('face', 1)}Sem seleções de futebol do Boss (Zé) ou do Mi nas 10 ligas do Pro para os próximos dias.<br><span class="small muted">As do Boss aparecem aqui se abrires o Mister Boss neste telemóvel.</span></div>`}</div>
+  ${fiscalHistPanel()}
   <div class="pn">${pnH(`${ic('chart')} Margem da Betano por dia`, 'últimos 30 dias')}
     <div class="bars">${ds.map(d => `<i style="height:${Math.round((d.margem || 0) / mx * 100)}%" title="${d.d}: ${pct(d.margem, 1)}"></i>`).join('')}</div>
     <div class="why"><span>Média</span><b>${pct(F.margem, 1)}</b></div>
     <div class="why"><span>Odds acima do justo (todas)</span><b>${F.acima0} de ${F.selecoes} (${pct(F.selecoes ? F.acima0 / F.selecoes : null, 1)})</b></div>
     <p class="small muted">Margem = quanto a Betano fica, em média, em cada 100 € apostados no 1X2. Nos grandes jogos portugueses costuma ser mais baixa (2–5%); nas ligas menores sobe muito.</p></div>`;
+}
+function fiscalHistPanel() {
+  const S = fiscalStats();
+  const linha = (nome, x) => !x ? '' : `<div class="pn hl" style="padding:10px 12px;margin:8px 0"><b>${nome}</b>
+    <div class="why"><span>Seleções guardadas (congeladas no início do jogo)</span><b>${x.n}</b></div>
+    <div class="why"><span>A Betano pagava abaixo do justo</span><b>${x.abaixo} de ${x.comOdd}</b></div>
+    <div class="why"><span>Diferença média da odd Betano vs justo</span><b class="${x.v >= 0 ? 'pos' : 'neg'}">${x.comOdd ? sgn(x.v / x.comOdd) : '—'}</b></div>
+    <div class="why"><span>Acertou (já decididas)</span><b>${x.dec ? `${x.ok} de ${x.dec} · ${pct(x.ok / x.dec)}` : '—'}</b></div>
+    <div class="why"><span>Prometido: Mister · preço justo</span><b>${x.dec ? `${pct(x.pm / x.dec)} · ${pct(x.pj / x.dec)}` : '—'}</b></div></div>`;
+  return `<div class="pn">${pnH(`${ic('save')} Histórico do fiscal`, 'neste telemóvel')}
+    ${S.n ? linha('Boss (Zé)', S.byDe.Boss) + linha('Mi (Polymarket/Kalshi)', S.byDe.Mi) : '<div class="small muted">Ainda vazio. Cada seleção do Boss e do Mi que aparece aqui fica guardada; quando o jogo começa, congela (odd justa e odd da Betano desse momento) e depois junta o resultado.</div>'}
+    <p class="small muted">Assim, com semanas de dados, vemos se o Mister acerta tanto como promete e quanto se perde para a margem da Betano. Vai no «Exportar dados».</p></div>`;
 }
 function viewMais() {
   return `<div class="tiles">
@@ -412,7 +476,7 @@ function openUso() {
 }
 function exportar() {
   if (!D) return toast('Sem dados para exportar');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'mister-pro', ver: APP_VER, t: Date.now(), dados: D, fiscal: fiscalLista().map(x => ({ de: x.de, jogo: x.casa + ' – ' + x.fora, hora: x.t, selecao: x.sel, p_mister: x.p, p_justa: x.pj, odd_justa: x.pj ? +(1 / x.pj).toFixed(3) : null, odd_betano: x.ob })) }, null, 1)], { type: 'application/json' }));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'mister-pro', ver: APP_VER, t: Date.now(), dados: D, historico_fiscal: Object.values(FH), fiscal: fiscalLista().map(x => ({ de: x.de, jogo: x.casa + ' – ' + x.fora, hora: x.t, selecao: x.sel, p_mister: x.p, p_justa: x.pj, odd_justa: x.pj ? +(1 / x.pj).toFixed(3) : null, odd_betano: x.ob })) }, null, 1)], { type: 'application/json' }));
   a.download = `mister-pro-${dayKey(Date.now())}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 function openSheet(title, html, short) { const b = $('#sheetBox'); b.className = 'box' + (short ? ' short' : ''); b.innerHTML = `<div class="sh"><h3>${title}</h3><button class="x" onclick="closeSheet()" aria-label="Fechar">${ic('x')}</button></div>${html}`; $('#sheet').classList.add('on'); b.scrollTop = 0; }
@@ -440,7 +504,7 @@ document.querySelectorAll('[data-ic]').forEach(el => { el.outerHTML = ic(el.data
 { const h = location.hash.slice(1); if (VIEWS.includes(h)) VIEW = h; }
 window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (VIEWS.includes(v) && v !== VIEW) { VIEW = v; render(); } });
 render(); refresh();
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>

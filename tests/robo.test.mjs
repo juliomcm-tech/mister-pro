@@ -51,21 +51,32 @@ test('robô completo com a rede simulada (manhã, tarde e conferência)', () => 
       if (u.includes('/fixtures')) return R([{ fixtureId: 'f1', tournamentId: 238, participant1Name: 'Sporting CP', participant2Name: 'Maritimo Madeira', startTime: fx.startTime }]);
       if (u.includes('bookmaker=pinnacle')) return R(u.includes('238') ? [{ ...fx, bookmakerOdds: { pinnacle: pin } }] : []);
       if (u.includes('bookmaker=betano.pt')) return R(u.includes('238') ? [{ ...fx, bookmakerOdds: { 'betano.pt': bet } }] : []);
-      if (u.includes('espn')) return R({ events: [] });
+      if (u.includes('espn')) return R({ events: process.env.ESPN_T ? [{ date: process.env.ESPN_T, competitions: [{ status: { type: { completed: true } }, competitors: [{ homeAway: 'home', score: '2', team: { displayName: 'Sporting CP', logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/2250.png' } }, { homeAway: 'away', score: '0', team: { displayName: 'Marítimo', logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/2247.png' } }] }] }] : [] });
       return { ok: false, status: 404, text: async () => 'x' };
     };`);
-  const run = m => execFileSync(process.execPath, ['--import', mock, 'robo/pro.mjs', m], { env: { ...process.env, ODDSPAPI_KEY: 'k', DADOS: dir }, encoding: 'utf8' });
+  const run = (m, x = {}) => execFileSync(process.execPath, ['--import', mock, 'robo/pro.mjs', m], { env: { ...process.env, ODDSPAPI_KEY: 'k', DADOS: dir, ...x }, encoding: 'utf8' });
   const o1 = run('manha');
   assert.match(o1, /pedidos nesta ronda: 5/);
   let pro = JSON.parse(fs.readFileSync(path.join(dir, 'pro.json')));
   assert.equal(pro.jogos.length, 1); assert.equal(pro.jogos[0].casa, 'Sporting CP');
   assert.equal(pro.apostas.length, 1); assert.equal(pro.apostas[0].sel, '1'); assert.equal(pro.uso.pedidos, 5);
   assert.ok(pro.fiscal.margem > 0.03);
-  const o2 = run('tarde'); assert.match(o2, /pedidos nesta ronda: 2/);
+  const o2 = run('tarde', { ESPN_T: t1 }); assert.match(o2, /pedidos nesta ronda: 2/); assert.match(o2, /símbolos novos/);
   pro = JSON.parse(fs.readFileSync(path.join(dir, 'pro.json')));
   assert.ok(pro.apostas[0].fecho > 0, 'fecho registado');
   assert.equal(pro.apostas.length, 1, 'a tarde não aposta');
+  assert.match(pro.jogos[0].lc, /2250/); assert.match(pro.jogos[0].lf, /2247/);
   // poupança: mês quase cheio → tarde salta
   const E = JSON.parse(fs.readFileSync(path.join(dir, 'estado.json'))); E.uso[new Date().toISOString().slice(0, 7)] = 214; fs.writeFileSync(path.join(dir, 'estado.json'), JSON.stringify(E));
   assert.match(run('tarde'), /poupança/);
+  // o jogo acaba: confere a aposta, guarda no arquivo e publica o resultado
+  const E2 = JSON.parse(fs.readFileSync(path.join(dir, 'estado.json'))); const past = new Date(Date.now() - 4 * 3600e3).toISOString();
+  E2.jogos.f1.t = past; E2.apostas[0].t = past; fs.writeFileSync(path.join(dir, 'estado.json'), JSON.stringify(E2));
+  const o4 = run('tarde', { ESPN_T: past }); assert.match(o4, /arquivo/);
+  pro = JSON.parse(fs.readFileSync(path.join(dir, 'pro.json')));
+  assert.equal(pro.apostas[0].res, 'ganhou'); assert.equal(pro.apostas[0].placar, '2-0');
+  assert.deepEqual(pro.resultados.f1, [2, 0]); assert.equal(pro.arquivo[0].jogos, 1);
+  const arq = JSON.parse(fs.readFileSync(path.join(dir, 'arquivo', past.slice(0, 7) + '.json'))); assert.equal(arq[0].casa, 'Sporting CP'); assert.ok(arq[0].abre && arq[0].bet);
+  run('tarde', { ESPN_T: past }); assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'arquivo', past.slice(0, 7) + '.json'))).length, 1, 'sem duplicados');
+  assert.ok(pro.banca.atual > 100);
 });

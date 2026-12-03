@@ -90,6 +90,8 @@ export function semelhanca(a, b) {
   let n = 0; A.forEach(w => { if (Bt.some(x => x === w || (w.length >= 4 && x.length >= 4 && (x.startsWith(w) || w.startsWith(x))))) n++; });
   return n / Math.min(A.length, Bt.length);
 }
+export const logoDe = t => (t && (t.logo || (t.logos && t.logos[0] && t.logos[0].href))) || null;
+export const chaveNome = n => toks(n).join(' ');
 /* encontrar o jogo na ESPN: mesmas equipas e hora próxima (±3 h) */
 export function acharEspn(ev, casaN, foraN, t) {
   let best = null;
@@ -99,7 +101,7 @@ export function acharEspn(ev, casaN, foraN, t) {
     if (Math.abs(Date.parse(e.date) - Date.parse(t)) > 3 * 3600e3) return;
     const nm = x => (x.team && (x.team.displayName || x.team.name || x.team.shortDisplayName)) || '';
     const s = Math.min(semelhanca(casaN, nm(h)), semelhanca(foraN, nm(a)));
-    if (s >= 0.5 && (!best || s > best.s)) best = { s, fim: !!(c.status && c.status.type && c.status.type.completed), i: +h.score, j: +a.score, estado: c.status && c.status.type && c.status.type.name };
+    if (s >= 0.5 && (!best || s > best.s)) best = { s, fim: !!(c.status && c.status.type && c.status.type.completed), i: +h.score, j: +a.score, estado: c.status && c.status.type && c.status.type.name, lc: logoDe(h.team), lf: logoDe(a.team) };
   });
   return best;
 }

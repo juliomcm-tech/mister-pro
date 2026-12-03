@@ -1,18 +1,19 @@
 /* Mister Pro — robô (simulação, sem dinheiro real).
    manhã: nomes dos jogos + odds da Pinnacle e da Betano em 10 ligas (5 pedidos)
    tarde: só a Pinnacle, para o preço de fecho (2 pedidos)
+   conferir: nenhum pedido — só resultados e símbolos (ESPN)
    Guarda tudo em dados/ (ramo «dados»): estado.json (memória do robô) e pro.json (o que a app lê). */
 import fs from 'node:fs';
-import { LIGAS, LOTES, analisar, casa, escolher, stake, banca, acharEspn, COND, REGRA, r4, r2 } from './lib.mjs';
+import { LIGAS, LOTES, analisar, casa, escolher, stake, banca, acharEspn, COND, REGRA, r4, r2, chaveNome } from './lib.mjs';
 
-const MODO = process.argv[2] === 'tarde' ? 'tarde' : 'manha';
+const MODO = ['tarde', 'conferir'].includes(process.argv[2]) ? process.argv[2] : 'manha';   // conferir: sem pedidos à OddsPapi (só ESPN)
 const K = process.env.ODDSPAPI_KEY, B = 'https://api.oddspapi.io/v4', DIR = process.env.DADOS || 'dados';
 const LIMITE_MES = 240, RESERVA_TARDE = 215;             // a tarde é a primeira a ser cortada se o mês apertar
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const agora = Date.now(), mes = new Date().toISOString().slice(0, 7);
 const ler = (f, d) => { try { return JSON.parse(fs.readFileSync(`${DIR}/${f}`, 'utf8')); } catch (e) { return d; } };
 const E = ler('estado.json', {});
-E.jogos = E.jogos || {}; E.apostas = E.apostas || []; E.nomes = E.nomes || {}; E.uso = E.uso || {}; E.dias = E.dias || {}; E.notas = [];
+E.jogos = E.jogos || {}; E.logos = E.logos || {}; E.apostas = E.apostas || []; E.nomes = E.nomes || {}; E.uso = E.uso || {}; E.dias = E.dias || {}; E.notas = [];
 const nota = s => { console.log(s); E.notas.push(s); };
 
 let n = 0;
@@ -83,22 +84,39 @@ function fecho() {
   E.apostas.forEach(a => { const j = E.jogos[a.fx]; if (j && j.J && j.J[a.sel] && Date.parse(j.visto) > Date.parse(a.quando) && Date.parse(j.visto) < Date.parse(a.t)) a.fecho = j.J[a.sel]; });
 }
 
+/* ESPN (grátis): resultados e símbolos das equipas */
+const ESPN = {};
+async function espnDia(slug, d) {
+  const k = slug + d; if (ESPN[k]) return ESPN[k];
+  try { const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${d}`); ESPN[k] = r.ok ? ((await r.json()).events || []) : []; } catch (e) { ESPN[k] = []; }
+  return ESPN[k];
+}
+const diasEspn = t => { const d0 = Date.parse(t); return [0, -1].map(k => new Date(d0 + k * 864e5).toISOString().slice(0, 10).replaceAll('-', '')); };
+async function espnJogo(liga, casaN, foraN, t) {
+  const L = LIGAS[liga]; if (!L) return null;
+  let ev = []; for (const d of diasEspn(t)) ev = ev.concat(await espnDia(L.espn, d));
+  return acharEspn(ev, casaN, foraN, t);
+}
+/* símbolos: primeiro os já conhecidos; para os que faltam, a ESPN do dia do jogo */
+async function simbolos() {
+  const faltam = Object.values(E.jogos).filter(j => Date.parse(j.t) > agora - 3 * 3600e3 && Date.parse(j.t) < agora + 4 * 864e5);
+  let novos = 0;
+  for (const j of faltam) {
+    if (!j.lc) j.lc = E.logos[chaveNome(j.casa)] || null;
+    if (!j.lf) j.lf = E.logos[chaveNome(j.fora)] || null;
+    if (j.lc && j.lf) continue;
+    const r = await espnJogo(j.liga, j.casa, j.fora, j.t); if (!r) continue;
+    if (r.lc) { j.lc = j.lc || r.lc; E.logos[chaveNome(j.casa)] = r.lc; novos++; }
+    if (r.lf) { j.lf = j.lf || r.lf; E.logos[chaveNome(j.fora)] = r.lf; novos++; }
+  }
+  if (novos) nota(`símbolos novos das equipas: ${novos}`);
+}
+
 /* conferir resultados na ESPN (grátis) */
 async function conferir() {
   const pend = E.apostas.filter(a => !a.res && Date.parse(a.t) + 2.5 * 3600e3 < agora);
   const jogosPend = Object.values(E.jogos).filter(j => j.res == null && Date.parse(j.t) + 2.5 * 3600e3 < agora && Date.parse(j.t) > agora - 6 * 864e5);
-  const cache = {};
-  const evs = async (slug, d) => {
-    const k = slug + d; if (cache[k]) return cache[k];
-    try { const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${d}`); cache[k] = r.ok ? ((await r.json()).events || []) : []; } catch (e) { cache[k] = []; }
-    return cache[k];
-  };
-  const resultado = async (liga, casaN, foraN, t) => {
-    const L = LIGAS[liga]; if (!L) return null;
-    const d0 = new Date(Date.parse(t)), ds = [0, -1].map(k => new Date(d0.getTime() + k * 864e5).toISOString().slice(0, 10).replaceAll('-', ''));
-    let ev = []; for (const d of ds) ev = ev.concat(await evs(L.espn, d));
-    return acharEspn(ev, casaN, foraN, t);
-  };
+  const resultado = espnJogo;
   for (const j of jogosPend) {
     const r = await resultado(j.liga, j.casa, j.fora, j.t);
     if (r && r.fim) j.res = [r.i, r.j];
@@ -125,25 +143,48 @@ function resumoDias() {
   Object.entries(D).forEach(([d, x]) => { x.margem = r4(x.margem / x.jogos); E.dias[d] = x; });
 }
 
+/* arquivo para análise: cada jogo, quando acaba, fica guardado de vez em arquivo/AAAA-MM.json */
+function arquivar() {
+  const novos = {};
+  Object.values(E.jogos).forEach(j => {
+    if (j.arq || j.res == null) return;
+    const m = j.t.slice(0, 7); (novos[m] = novos[m] || []).push({ id: j.id, t: j.t, liga: (LIGAS[j.liga] || {}).n || j.liga, casa: j.casa, fora: j.fora,
+      abre: j.abre || null, fecho: j.J || null, pin: j.pin || null, bet: j.bet || null, mbet: j.mbet ?? null, mpin: j.mpin ?? null, betEm: j.betEm || null, res: j.res });
+    j.arq = 1;
+  });
+  Object.entries(novos).forEach(([m, L]) => {
+    const f = `arquivo/${m}.json`, A = ler(f, []), ids = new Set(A.map(x => x.id));
+    L.forEach(x => { if (!ids.has(x.id)) A.push(x); });
+    fs.mkdirSync(`${DIR}/arquivo`, { recursive: true }); fs.writeFileSync(`${DIR}/${f}`, JSON.stringify(A));
+    nota(`arquivo ${m}: +${L.length} jogos (total ${A.length})`);
+  });
+}
+function indiceArquivo() {
+  try { return fs.readdirSync(`${DIR}/arquivo`).filter(f => /^\d{4}-\d{2}\.json$/.test(f)).sort().map(f => ({ mes: f.slice(0, 7), jogos: ler(`arquivo/${f}`, []).length })); } catch (e) { return []; }
+}
+
 function arrumar() {
   const lim = agora - 8 * 864e5;
   Object.entries(E.jogos).forEach(([k, j]) => { if (Date.parse(j.t) < lim) delete E.jogos[k]; });
   Object.entries(E.nomes).forEach(([k, x]) => { if (Date.parse(x.t) < lim) delete E.nomes[k]; });
   const dk = Object.keys(E.dias).sort(); dk.slice(0, Math.max(0, dk.length - 120)).forEach(k => delete E.dias[k]);
   Object.keys(E.uso).sort().slice(0, -6).forEach(k => delete E.uso[k]);
+  const lk = Object.keys(E.logos); if (lk.length > 1500) lk.slice(0, lk.length - 1500).forEach(k => delete E.logos[k]);
 }
 
 function publicar() {
   const L = id => (LIGAS[id] || {}).n || '';
   const jogos = Object.values(E.jogos).filter(j => Date.parse(j.t) > agora - 3 * 3600e3 && Date.parse(j.t) < agora + 4 * 864e5)
     .sort((a, b) => Date.parse(a.t) - Date.parse(b.t))
-    .map(j => ({ id: j.id, t: j.t, liga: L(j.liga), casa: j.casa, fora: j.fora, J: j.J, pin: j.pin, bet: j.bet || null, mbet: j.mbet, mpin: j.mpin, val: j.val || null, betEm: j.betEm || null, visto: j.visto, res: j.res || null }));
+    .map(j => ({ id: j.id, t: j.t, liga: L(j.liga), casa: j.casa, fora: j.fora, lc: j.lc || null, lf: j.lf || null, J: j.J, pin: j.pin, bet: j.bet || null, mbet: j.mbet, mpin: j.mpin, val: j.val || null, betEm: j.betEm || null, visto: j.visto, res: j.res || null }));
   const tot = Object.values(E.dias).reduce((s, x) => ({ jogos: s.jogos + x.jogos, m: s.m + x.margem * x.jogos, sel: s.sel + x.sel, a0: s.a0 + x.acima0, a2: s.a2 + x.acima2 }), { jogos: 0, m: 0, sel: 0, a0: 0, a2: 0 });
   const out = {
     atualizado: new Date().toISOString(), modo: MODO, regra: REGRA,
     uso: { mes, pedidos: E.uso[mes] || 0, limite: 250 },
     banca: banca(E.apostas),
     fiscal: { jogos: tot.jogos, margem: tot.jogos ? r4(tot.m / tot.jogos) : null, selecoes: tot.sel, acima0: tot.a0, acima2: tot.a2, dias: Object.entries(E.dias).sort().slice(-30).map(([d, x]) => ({ d, ...x })) },
+    resultados: Object.fromEntries(Object.values(E.jogos).filter(j => j.res != null && Date.parse(j.t) > agora - 10 * 864e5).map(j => [j.id, j.res])),
+    arquivo: indiceArquivo(),
     jogos, apostas: E.apostas.slice(-300).map(a => ({ ...a, liga: L(a.liga) })), notas: E.notas
   };
   fs.mkdirSync(DIR, { recursive: true });
@@ -151,7 +192,7 @@ function publicar() {
   fs.writeFileSync(`${DIR}/pro.json`, JSON.stringify(out));
 }
 
-try { await recolher(); } catch (e) { nota('recolha parou: ' + e.message); }
-try { apostar(); fecho(); await conferir(); resumoDias(); arrumar(); } catch (e) { nota('erro: ' + e.message); }
+try { if (MODO !== 'conferir') await recolher(); } catch (e) { nota('recolha parou: ' + e.message); }
+try { apostar(); fecho(); await conferir(); await simbolos(); arquivar(); resumoDias(); arrumar(); } catch (e) { nota('erro: ' + e.message); }
 publicar();
 console.log(`pedidos nesta ronda: ${n} · este mês: ${E.uso[mes] || 0}`);
