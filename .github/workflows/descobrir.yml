@@ -1,0 +1,25 @@
+name: Descobrir torneios e mercados
+# Corre uma vez (à mão ou quando se muda o script). Usa no máximo 4 pedidos à OddsPapi.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['robo/descobrir.mjs']
+permissions:
+  contents: write
+concurrency: { group: oddspapi, cancel-in-progress: false }
+jobs:
+  descobrir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Descobrir
+        env: { ODDSPAPI_KEY: '${{ secrets.ODDSPAPI_KEY }}' }
+        run: node robo/descobrir.mjs
+      - name: Guardar
+        run: |
+          git config user.name "mister-pro"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add verificacao && git commit -qm "descoberta: torneios e mercados" && git push -q || echo "nada para guardar"
