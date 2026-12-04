@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
-import { notificar, mensagens } from '../robo/notificar.mjs';
+import { notificar, mensagens, resumo } from '../robo/notificar.mjs';
 
 const selTxt = a => a.sel + ' ' + a.casa;
 test('textos das notificações', () => {
@@ -14,7 +14,8 @@ test('inscrições da caixa, envio, cifra e desligar', async () => {
   let caixa = [{ event: 'message', message: JSON.stringify({ sub }) }, { event: 'message', message: JSON.stringify({ sub: sub2 }) }, { event: 'open' }];
   const deps = { priv: 'segredo-teste', fetch: async () => ({ ok: true, text: async () => caixa.map(x => JSON.stringify(x)).join('\n') }),
     webpush: { setVapidDetails() {}, async sendNotification(s, body) { if (s.endpoint.endsWith('morto')) { const e = new Error('gone'); e.statusCode = 410; throw e; } enviados.push([s.endpoint, JSON.parse(body).title]); } } };
-  await notificar(dir, { novas: [{ sel: '1', casa: 'A', fora: 'B', odd: 2, bk: 'betano.pt' }], fechadas: [] }, selTxt, s => notas.push(s), deps);
+  const R1 = await notificar(dir, { novas: [{ sel: '1', casa: 'A', fora: 'B', odd: 2, bk: 'betano.pt' }], fechadas: [] }, selTxt, s => notas.push(s), deps);
+  assert.deepEqual(R1.h, [resumo(sub.endpoint)], 'resumo do telemóvel vivo (o morto saiu)');
   assert.ok(enviados.some(e => /ligadas/.test(e[1])), 'boas-vindas'); assert.ok(enviados.some(e => /apostou/.test(e[1])), 'aposta');
   const enc = fs.readFileSync(path.join(dir, 'subs.enc'), 'utf8'); assert.ok(!enc.includes('push.exemplo'), 'guardado cifrado');
   // segunda ronda: a caixa repete a mesma inscrição (não duplica) e depois pede para desligar

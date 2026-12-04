@@ -156,7 +156,7 @@ p{margin:.5em 0}
     <div class="face"><img src="cara.webp" alt="" width="46" height="46"></div>
     <div class="brand">Mister <b>Pro</b><small>apostador pro · simulação</small></div>
     <div class="grow"></div>
-    <button class="ibtn" id="btnRefresh" onclick="refresh()" aria-label="Atualizar"></button>
+    <button class="ibtn" id="btnRefresh" onclick="refresh.tocou=true;refresh()" aria-label="Atualizar"></button>
   </div>
   <div class="stats" id="chips"></div>
   <div class="upd" id="upd"></div>
@@ -173,7 +173,7 @@ p{margin:.5em 0}
 <div id="toast"></div>
 <script>
 'use strict';
-const APP_VER = '1.3.1';
+const APP_VER = '1.4.0';
 const DATA_URL = () => `https://raw.githubusercontent.com/juliomcm-tech/mister-pro/dados/pro.json?t=${Date.now()}`;
 const MI_URL = () => `https://raw.githubusercontent.com/juliomcm-tech/mister-mi/data/mercado.json?t=${Date.now()}`;
 const $ = s => document.querySelector(s);
@@ -274,18 +274,20 @@ function simLogo(name, sport) {
 }
 
 /* =================== dados =================== */
-let D = LS.get('data', null), MI = LS.get('mi', null), VIEW = 'inicio', JDAY = null, NEWVER = null;
+let D = LS.get('data', null), MI = LS.get('mi', null), VIEW = 'inicio', JDAY = null, NEWVER = null, CHECKED = 0;
 const VIEWS = ['inicio', 'jogos', 'apostas', 'fiscal', 'mais'];
 async function refresh() {
   const b = $('#btnRefresh'); b.classList.add('spin'); document.body.classList.add('busy');
-  let ok = false;
-  try { const r = await fetch(DATA_URL(), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && j.atualizado) { D = j; LS.set('data', D); ok = true; } } } catch (e) {}
+  let ok = false; const antes = D && D.atualizado;
+  try { const r = await fetch(DATA_URL(), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && j.atualizado) { D = j; LS.set('data', D); ok = true; CHECKED = Date.now(); } } } catch (e) {}
   try { const r = await fetch(MI_URL(), { cache: 'no-store' }); if (r.ok) { MI = await r.json(); LS.set('mi', MI); } } catch (e) {}
   try { const r = await fetch('./index.html?v=' + Date.now(), { cache: 'no-store' }); if (r.ok) { const m = (await r.text()).match(/APP_VER = '([\d.]+)'/); NEWVER = m && m[1] !== APP_VER ? m[1] : null; } } catch (e) {}
   guardarFiscal();
   b.classList.remove('spin'); document.body.classList.remove('busy');
   if (!ok) toast(D ? 'Sem rede: mostro os últimos dados guardados' : 'Não consegui ler os dados do Mister Pro');
-  render();
+  else if (refresh.tocou) toast(antes === D.atualizado ? `Já estás em dia · próxima ronda do robô às ${proxRonda()}` : 'Dados novos do robô ✅');
+  refresh.tocou = false;
+  render(); ensureNotif();
 }
 const jogosFut = () => (D && D.jogos || []).filter(j => Date.parse(j.t) > Date.now() - 2 * 3600e3);
 const melhor = j => { let b = null; Object.entries(j.val || {}).forEach(([s, v]) => { if (!b || v > b.v) b = { s, v }; }); return b; };
@@ -344,6 +346,13 @@ function fiscalStats() {
   return { n: H.length, dec: dec.length, byDe };
 }
 
+/* o robô passa às 1h07, 9h07, 13h07 e 17h07 (hora UTC); mostrado na hora do telemóvel */
+function proxRonda() {
+  const now = new Date(), c = [];
+  for (let d = 0; d < 2; d++) [[1, 7], [9, 7], [13, 7], [17, 7]].forEach(([h, m]) => { const t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + d, h, m)); if (t > now) c.push(t); });
+  return c[0].toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+}
+
 /* =================== vistas =================== */
 function go(v) { VIEW = v; history.replaceState(null, '', '#' + v); render(); window.scrollTo(0, 0); }
 function renderTop() {
@@ -352,7 +361,7 @@ function renderTop() {
     <span class="st" onclick="go('fiscal')">${ic('scale')} Betano cobra ${pct(F.margem, 1)}</span>
     <span class="st" onclick="go('jogos')">${ic('gem')} ${F.acima2} com valor</span>
     <span class="st" onclick="openUso()">${ic('clock')} ${D.uso.pedidos}/${D.uso.limite} pedidos</span>` : '';
-  $('#upd').textContent = D ? `Dados do robô ${ago(D.atualizado)} · ${new Date(D.atualizado).toLocaleString('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}` : '';
+  $('#upd').textContent = D ? `Robô: ${new Date(D.atualizado).toLocaleString('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} (${ago(D.atualizado)}) · próxima ronda às ${proxRonda()}${CHECKED ? ` · verificado às ${new Date(CHECKED).toLocaleTimeString('pt-PT')}` : ''}` : '';
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === VIEW));
 }
 function render() {
@@ -559,17 +568,39 @@ async function ligarNotif() {
   try {
     const R = await navigator.serviceWorker.ready;
     const sub = (await R.pushManager.getSubscription()) || await R.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUBLIC) });
+    LS.set('notif', { on: 1, t: Date.now() });   // a vontade fica guardada logo, mesmo que o envio ao robô falhe agora (a app tenta outra vez)
     const r = await fetch(CAIXA, { method: 'POST', body: JSON.stringify({ sub: sub.toJSON(), t: Date.now() }) });
     if (!r.ok) throw new Error('caixa ' + r.status);
-    LS.set('notif', { on: 1, t: Date.now() });
+    LS.set('notif', { on: 1, t: Date.now(), posted: Date.now() });
     R.showNotification('Mister Pro', { body: 'Teste: as notificações neste telemóvel funcionam ✅', icon: 'icon-192.png', tag: 'pro-teste' });
     toast('Notificações ligadas');
-  } catch (e) { toast('Não consegui ligar as notificações (sem rede?)'); }
-  await notifEstado(); openDefs(); render();
+  } catch (e) { toast('Ligadas neste telemóvel; o aviso ao robô falhou agora e a app volta a tentar sozinha'); }
+  await ensureNotif(); openDefs(); render();
 }
 async function desligarNotif() {
   try { const R = await navigator.serviceWorker.getRegistration(); const sub = R && await R.pushManager.getSubscription(); if (sub) { fetch(CAIXA, { method: 'POST', body: JSON.stringify({ off: sub.endpoint }) }).catch(() => {}); await sub.unsubscribe(); } } catch (e) {}
   LS.set('notif', { on: 0, t: Date.now() }); toast('Notificações desligadas'); await notifEstado(); openDefs(); render();
+}
+/* se ligaste as notificações, cada vez que abres a app confirma que continuam ligadas; se o telemóvel perdeu a inscrição
+   (acontece ao limpar dados, atualizar o navegador ou poupança de bateria) volta a fazê-la sozinho, e reenvia-a ao robô de 12 em 12 h até ele a ter */
+const resumoEp = async ep => { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ep)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 10); } catch (e) { return ''; } };
+let NOTIF_INFO = {};
+async function ensureNotif() {
+  const n = LS.get('notif', {});
+  if (!n.on || !pushOK()) { await notifEstado(); return; }
+  try {
+    if (Notification.permission !== 'granted') { NOTIF_INFO = { perdeu: 'autorizacao' }; await notifEstado(); if (VIEW === 'inicio') render(); return; }
+    const R = await Promise.race([navigator.serviceWorker.ready, new Promise((_, rej) => setTimeout(() => rej(new Error('sw')), 8000))]);
+    let sub = await R.pushManager.getSubscription(), nova = false;
+    if (!sub) { sub = await R.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUBLIC) }); nova = true; }
+    const h = await resumoEp(sub.endpoint), robo = !!(D && D.notif && (D.notif.h || []).includes(h));
+    NOTIF_INFO = { h, robo, nova };
+    if (!robo && (nova || !n.posted || Date.now() - n.posted > 12 * 3600e3)) {
+      const r = await fetch(CAIXA, { method: 'POST', body: JSON.stringify({ sub: sub.toJSON(), t: Date.now() }) });
+      if (r.ok) LS.set('notif', Object.assign(n, { posted: Date.now() }));
+    }
+  } catch (e) { NOTIF_INFO = { erro: String(e && e.message || e) }; }
+  await notifEstado();
 }
 async function testeNotif() { try { const R = await navigator.serviceWorker.ready; R.showNotification('Mister Pro', { body: 'Teste: está tudo a funcionar ✅', icon: 'icon-192.png', tag: 'pro-teste' }); } catch (e) { toast('Não consegui mostrar o teste'); } }
 function openDefs() {
@@ -581,10 +612,17 @@ function openDefs() {
       : on ? `✅ Ligadas neste telemóvel${n.t ? ' desde ' + new Date(n.t).toLocaleString('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''}. O robô fica a saber na próxima ronda (no máximo 8 h) e manda o aviso «Notificações ligadas».`
       : 'Desligadas. Toca no botão para ligar: o telemóvel pede autorização.'}</div>
     ${on ? `<button class="btn full" style="margin-top:10px" onclick="testeNotif()">${ic('bell')} Enviar notificação de teste</button>` : ''}</div>
+  <div class="pn small"><b>Verificação</b>
+    <div class="why"><span>Autorização do telemóvel</span><b>${!pushOK() ? 'não suportado' : Notification.permission === 'granted' ? '✅ dada' : Notification.permission === 'denied' ? '⛔ bloqueada' : '— por pedir'}</b></div>
+    <div class="why"><span>Inscrição neste telemóvel</span><b>${on ? '✅ ativa' : n.on ? '⚠️ perdeu-se' : '—'}</b></div>
+    <div class="why"><span>O robô já tem este telemóvel</span><b>${!on ? '—' : NOTIF_INFO.robo ? '✅ sim' : `⏳ ainda não (próxima ronda às ${proxRonda()})`}</b></div>
+    <div class="why"><span>App instalada no ecrã</span><b>${isStandalone() ? '✅ sim' : 'não (aberta no navegador)'}</b></div>
+    ${NOTIF_INFO.erro ? `<div class="muted">Último erro: ${esc(NOTIF_INFO.erro)}</div>` : ''}${NOTIF_INFO.perdeu ? '<div class="muted">O telemóvel retirou a autorização: toca no botão para voltar a ligar.</div>' : ''}</div>
   <div class="pn small muted">O robô passa às 1h, 9h, 13h e 17h. Os avisos chegam mesmo com a app fechada. Só recebes avisos de apostas (simulação) e resultados — nada de publicidade.</div>`, true);
 }
-async function abrirDefs() { await notifEstado(); openDefs(); }
+async function abrirDefs() { await ensureNotif(); openDefs(); }
 function notifBanner() {
+  if (NOTIF !== 'on' && LS.get('notif', {}).on && pushOK()) return `<div class="pn inst"><span style="color:var(--neg)">${ic('bell')}</span><div class="t"><b>As notificações desligaram-se</b><small>O telemóvel retirou a autorização. Toca para voltar a ligar.</small></div><button class="btn fill sm" onclick="ligarNotif()">Ligar</button></div>`;
   if (NOTIF !== 'off' || LS.get('notifHide', 0) || (isIOS() && !isStandalone())) return '';
   return `<div class="pn inst"><span style="color:var(--wine)">${ic('bell')}</span><div class="t"><b>Avisos do Mister Pro</b><small>Recebe uma notificação quando ele apostar.</small></div><button class="btn fill sm" onclick="ligarNotif()">Ligar</button><button class="x" onclick="LS.set('notifHide',1);render()" aria-label="Fechar">${ic('x')}</button></div>`;
 }
@@ -611,6 +649,7 @@ document.querySelectorAll('[data-ic]').forEach(el => { el.outerHTML = ic(el.data
 { const h = location.hash.slice(1); if (VIEWS.includes(h)) VIEW = h; }
 window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (VIEWS.includes(v) && v !== VIEW) { VIEW = v; render(); } });
 render(); simLoad(() => render()); refresh(); notifEstado().then(() => { if (VIEW === 'inicio') render(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') ensureNotif().then(() => { if (VIEW === 'inicio') render(); }); });
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>

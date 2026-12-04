@@ -42,8 +42,8 @@ export function mensagens(ev, selTxt) {
 
 export async function notificar(DIR, ev, selTxt, nota, deps = {}) {
   const priv = deps.priv || process.env.VAPID_PRIVATE;
-  if (!priv) { if ((ev.novas || []).length) nota('notificações: falta o segredo VAPID_PRIVATE'); return; }
-  let webpush = deps.webpush; try { webpush = webpush || (await import('web-push')).default; } catch (e) { nota('notificações: biblioteca web-push em falta'); return; }
+  if (!priv) { if ((ev.novas || []).length) nota('notificações: falta o segredo VAPID_PRIVATE'); return null; }
+  let webpush = deps.webpush; try { webpush = webpush || (await import('web-push')).default; } catch (e) { nota('notificações: biblioteca web-push em falta'); return null; }
   webpush.setVapidDetails('mailto:juliomcm@hotmail.com', VAPID_PUBLIC, priv);
   const file = `${DIR}/subs.enc`; let subs = lerCifrado(file, priv), mudou = false;
   // inscrições novas (e pedidos para desligar) deixados pela app na caixa do ntfy (guarda 12 h; o robô passa de 4 em 4 a 8 em 8 h)
@@ -64,4 +64,7 @@ export async function notificar(DIR, ev, selTxt, nota, deps = {}) {
   for (const msg of M) for (const s of [...subs]) if (await envia(s, msg)) ok++;
   if (mudou) gravarCifrado(file, priv, subs);
   if (novas.length || M.length) nota(`notificações: ${subs.length} telemóve${subs.length === 1 ? 'l' : 'is'}, ${novas.length} novo(s), ${ok} enviadas`);
+  // para a app saber se o robô já tem este telemóvel: só um resumo curto do endereço (não dá para enviar nada com isto)
+  return { n: subs.length, h: subs.map(s => resumo(s.endpoint)), quando: new Date().toISOString() };
 }
+export const resumo = ep => crypto.createHash('sha256').update(String(ep)).digest('hex').slice(0, 10);

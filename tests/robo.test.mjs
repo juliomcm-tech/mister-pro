@@ -56,7 +56,7 @@ test('robô completo com a rede simulada (manhã, tarde e conferência)', () => 
       if (u.includes('espn')) return R({ events: process.env.ESPN_T ? [{ date: process.env.ESPN_T, competitions: [{ status: { type: { completed: true } }, competitors: [{ homeAway: 'home', score: '2', team: { displayName: 'Sporting CP', logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/2250.png' } }, { homeAway: 'away', score: '0', team: { displayName: 'Marítimo', logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/2247.png' } }] }] }] : [] });
       return { ok: false, status: 404, text: async () => 'x' };
     };`);
-  const run = (m, x = {}) => execFileSync(process.execPath, ['--import', mock, 'robo/pro.mjs', m], { env: { ...process.env, ODDSPAPI_KEY: 'k', DADOS: dir, ...x }, encoding: 'utf8' });
+  const run = (m, x = {}) => execFileSync(process.execPath, ['--import', mock, 'robo/pro.mjs', m], { env: { ...process.env, ODDSPAPI_KEY: 'k', DADOS: dir, FORCAR: '1', ...x }, encoding: 'utf8' });
   const o1 = run('manha');
   assert.match(o1, /pedidos nesta ronda: 7/);
   let pro = JSON.parse(fs.readFileSync(path.join(dir, 'pro.json')));
@@ -82,4 +82,7 @@ test('robô completo com a rede simulada (manhã, tarde e conferência)', () => 
   const arq = JSON.parse(fs.readFileSync(path.join(dir, 'arquivo', past.slice(0, 7) + '.json'))); assert.equal(arq[0].casa, 'Sporting CP'); assert.ok(arq[0].abre && arq[0].bet);
   run('tarde', { ESPN_T: past }); assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'arquivo', past.slice(0, 7) + '.json'))).length, 1, 'sem duplicados');
   assert.ok(pro.banca.atual > 100);
+  // sem FORCAR: a mesma ronda da manhã repetida em menos de 4 h não gasta pedidos
+  const o5 = run('manha', { FORCAR: '' }); assert.match(o5, /já foi feita/); assert.match(o5, /pedidos nesta ronda: 0/);
+  assert.ok(JSON.parse(fs.readFileSync(path.join(dir, 'pro.json'))).rondas.manha);
 });

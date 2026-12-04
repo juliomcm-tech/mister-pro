@@ -1,0 +1,56 @@
+name: Relógio do Mister Pro
+# O «schedule» do GitHub falha muitas vezes (nesta conta chegou a não correr nenhuma vez numa noite).
+# Este relógio é uma corrente, como no Mister Mi: cada volta vê se há uma ronda do robô em atraso
+# (1h07 conferir · 9h07 manhã · 13h07 conferir · 17h07 tarde, hora UTC), lança-a se for preciso e marca a volta seguinte ~30 min depois.
+# Se existir o ambiente «espera» com Wait timer (Settings → Environments → espera → Wait timer: 30), a espera não ocupa máquina;
+# sem temporizador, o próprio trabalho espera. O schedule fica como rede de segurança para reacender a corrente.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 */2 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/relogio.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  volta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: espera
+    steps:
+      - name: Ronda do robô em atraso?
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          tenta() { for i in 1 2 3 4 5; do "$@" && return 0; echo "Falhou ($i): a repetir…"; sleep 15; done; return 1; }
+          agora=$(date -u +%s)
+          # o robô grava a hora de cada ronda em pro.json (rondas.manha / rondas.tarde / rondas.conferir)
+          curl -fsS "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/dados/pro.json?t=$agora" -o pro.json || echo '{}' > pro.json
+          feita() { v=$(jq -r ".rondas.$1 // \"1970-01-01T00:00:00Z\"" pro.json 2>/dev/null); date -u -d "${v:-1970-01-01T00:00:00Z}" +%s; }
+          devida=""; modo=""
+          for d in "$(date -u -d '-1 day' +%F)" "$(date -u +%F)"; do
+            for par in "01:07 conferir" "09:07 manha" "13:07 conferir" "17:07 tarde"; do
+              h=${par% *}; m=${par#* }; t=$(date -u -d "$d $h" +%s)
+              # devida há menos de 3 h e o robô ainda não fez essa ronda depois dessa hora
+              if [ "$t" -le "$agora" ] && [ $((agora - t)) -lt 10800 ] && [ "$(feita $m)" -lt "$t" ]; then devida="$d $h"; modo=$m; fi
+            done
+          done
+          # se já há uma corrida do robô a decorrer ou à espera, não lanço outra
+          ativas=$(tenta gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pro.yml/runs?per_page=5" -q '[.workflow_runs[] | select(.status != "completed")] | length') || ativas=0
+          if [ "$ativas" != "0" ]; then echo "O robô já está a correr."; modo=""; fi
+          if [ -n "$modo" ]; then echo "Ronda das $devida em atraso: lanço «$modo»."; tenta gh workflow run pro.yml --repo "$GITHUB_REPOSITORY" --ref main -f modo="$modo";
+          else echo "Nada em atraso."; fi
+      - name: Marcar a volta seguinte
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          tenta() { for i in 1 2 3 4 5; do "$@" && return 0; echo "Falhou ($i): a repetir…"; sleep 15; done; return 1; }
+          comeco=$(tenta gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" -q .run_started_at) || exit 1
+          passou=$(( $(date +%s) - $(date -d "$comeco" +%s) ))
+          alvo=1800
+          if [ "$passou" -lt "$alvo" ]; then echo "Espero $((alvo - passou)) s."; sleep $((alvo - passou)); fi
+          # só a volta mais recente continua a corrente (nunca há duas em paralelo)
+          novas=$(tenta gh api "repos/$GITHUB_REPOSITORY/actions/workflows/relogio.yml/runs?per_page=20" -q "[.workflow_runs[] | select(.id > $GITHUB_RUN_ID)] | length") || novas=0
+          if [ "$novas" != "0" ]; then echo "Há uma volta mais recente: é essa que continua."; exit 0; fi
+          tenta gh workflow run relogio.yml --repo "$GITHUB_REPOSITORY" --ref main
+          echo "Volta seguinte marcada."

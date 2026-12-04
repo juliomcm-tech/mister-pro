@@ -2,7 +2,7 @@
    - a app (index.html): rede primeiro; sem rede → a guardada
    - ícones, manifesto, imagens e tipo de letra: guardados
    - dados do robô (raw.githubusercontent.com): nunca guardados aqui (a app guarda a última cópia) */
-const VERSION = 'pro-v1.3.1';
+const VERSION = 'pro-v1.4.0';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './boneco.webp', './cara.webp', './outfit.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('pro-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -30,4 +30,15 @@ self.addEventListener('notificationclick', e => {
     for (const c of L) if (c.url.startsWith(self.registration.scope)) { c.navigate(url).catch(() => {}); return c.focus(); }
     return clients.openWindow(url);
   }));
+});
+
+/* se o navegador trocar a inscrição sozinho, a nova vai logo para o robô */
+self.addEventListener('pushsubscriptionchange', e => {
+  e.waitUntil((async () => {
+    try {
+      const k = e.oldSubscription && e.oldSubscription.options && e.oldSubscription.options.applicationServerKey;
+      const sub = e.newSubscription || (k ? await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: k }) : null);
+      if (sub) await fetch('https://ntfy.sh/mister-pro-jmcm-inscricoes-7f3k9q', { method: 'POST', body: JSON.stringify({ sub: sub.toJSON(), t: Date.now() }) });
+    } catch (x) {}
+  })());
 });

@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import { notificar } from './notificar.mjs';
 import { SEL_NOME, LIGAS, LOTES, CASAS, valores, analisar, casa, escolher, stake, banca, acharEspn, COND, REGRA, r4, r2, chaveNome } from './lib.mjs';
 
-const MODO = ['tarde', 'conferir'].includes(process.argv[2]) ? process.argv[2] : 'manha';   // conferir: sem pedidos à OddsPapi (só ESPN)
+let MODO = ['tarde', 'conferir'].includes(process.argv[2]) ? process.argv[2] : 'manha';   // conferir: sem pedidos à OddsPapi (só ESPN)
 const K = process.env.ODDSPAPI_KEY, B = 'https://api.oddspapi.io/v4', DIR = process.env.DADOS || 'dados';
 const LIMITE_MES = 232, RESERVA_TARDE = 210;   // 250 grátis menos uma folga (pedidos de testes/descobertas não entram no contador)             // a tarde é a primeira a ser cortada se o mês apertar
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -16,6 +16,12 @@ const ler = (f, d) => { try { return JSON.parse(fs.readFileSync(`${DIR}/${f}`, '
 const E = ler('estado.json', {});
 E.jogos = E.jogos || {}; E.logos = E.logos || {}; E.apostas = E.apostas || []; E.nomes = E.nomes || {}; E.uso = E.uso || {}; E.dias = E.dias || {}; E.notas = [];
 const nota = s => { console.log(s); E.notas.push(s); };
+// não repetir a ronda da manhã/tarde (e os pedidos que gasta) se o relógio e o schedule a lançarem as duas vezes
+E.rondas = E.rondas || {};
+if (MODO !== 'conferir' && E.rondas[MODO] && agora - Date.parse(E.rondas[MODO]) < 4 * 3600e3 && !process.env.FORCAR) {
+  nota(`a ronda da ${MODO} já foi feita às ${E.rondas[MODO].slice(11, 16)} UTC: agora só confiro`); MODO = 'conferir';
+}
+E.rondas[MODO] = new Date().toISOString();
 const EV = { novas: [], fechadas: [] };
 const selTxt = a => a.sel === '1' ? `${a.casa} ganha` : a.sel === '2' ? `${a.fora} ganha` : a.sel === '1X' ? `${a.casa} ou empate` : a.sel === 'X2' ? `${a.fora} ou empate` : a.sel === 'X' ? 'Empate' : a.sel === '12' ? 'Não há empate' : SEL_NOME[a.sel];
 
@@ -188,7 +194,7 @@ function arrumar() {
   const lk = Object.keys(E.logos); if (lk.length > 1500) lk.slice(0, lk.length - 1500).forEach(k => delete E.logos[k]);
 }
 
-function publicar() {
+function publicar(NT) {
   const L = id => (LIGAS[id] || {}).n || '';
   const jogos = Object.values(E.jogos).filter(j => Date.parse(j.t) > agora - 3 * 3600e3 && Date.parse(j.t) < agora + 4 * 864e5)
     .sort((a, b) => Date.parse(a.t) - Date.parse(b.t))
@@ -198,7 +204,7 @@ function publicar() {
   Object.values(E.dias).forEach(x => Object.entries(x.casas || {}).forEach(([slug, c]) => { const t = casasTot[slug] = casasTot[slug] || { jogos: 0, m: 0, sel: 0, acima0: 0, acima2: 0, comuns: 0, melhor: 0, pior: 0 }; t.jogos += c.jogos; t.m += (c.margem || 0) * c.jogos; ['sel', 'acima0', 'acima2', 'comuns', 'melhor', 'pior'].forEach(k => { t[k] += c[k] || 0; }); }));
   Object.values(casasTot).forEach(t => { t.margem = t.jogos ? r4(t.m / t.jogos) : null; delete t.m; });
   const out = {
-    atualizado: new Date().toISOString(), modo: MODO, regra: REGRA, casas: CASAS,
+    atualizado: new Date().toISOString(), modo: MODO, rondas: E.rondas, notif: NT, regra: REGRA, casas: CASAS,
     uso: { mes, pedidos: E.uso[mes] || 0, limite: 250 },
     banca: banca(E.apostas),
     fiscal: { jogos: tot.jogos, margem: tot.jogos ? r4(tot.m / tot.jogos) : null, selecoes: tot.sel, acima0: tot.a0, acima2: tot.a2, casas: casasTot, dias: Object.entries(E.dias).sort().slice(-30).map(([d, x]) => ({ d, ...x })) },
@@ -213,6 +219,6 @@ function publicar() {
 
 try { if (MODO !== 'conferir') await recolher(); } catch (e) { nota('recolha parou: ' + e.message); }
 try { apostar(); fecho(); await conferir(); await simbolos(); arquivar(); resumoDias(); arrumar(); } catch (e) { nota('erro: ' + e.message); }
-try { await notificar(DIR, EV, selTxt, nota); } catch (e) { nota('notificações: ' + e.message); }
-publicar();
+let NT = null; try { NT = await notificar(DIR, EV, selTxt, nota); } catch (e) { nota('notificações: ' + e.message); }
+publicar(NT);
 console.log(`pedidos nesta ronda: ${n} · este mês: ${E.uso[mes] || 0}`);
