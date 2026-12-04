@@ -15,7 +15,7 @@ const LIGAS = {
 const ESPN_SPORT = { football: 'soccer', basketball: 'basketball', hockey: 'hockey', american_football: 'football', baseball: 'baseball' };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* normalização — TEM de ser igual nas apps (função simNorm) */
-const STOP = new Set('fc cf sc ac as cd sd ud sad club clube de da do del la le the afc ssc us rc rcd ca cp sl vfb vfl tsg sv fk bk if calcio futebol football futbol'.split(' '));
+const STOP = new Set('fc cf sc ac as cd sd ud sad club clube de da do del la le the afc ssc us rc rcd ca cp sl vfb vfl tsg sv fk bk if calcio futebol football futbol 1 04 05'.split(' '));
 const ALIAS = { man: 'manchester', utd: 'united' };
 export const simNorm = s => { const t = String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean).map(w => ALIAS[w] || w);
   const k = t.filter(w => !STOP.has(w) && !/^(18|19|20)\d\d$/.test(w)); return (k.length ? k : t).join(' '); };
@@ -43,6 +43,14 @@ for (const [sport, ligas] of Object.entries(LIGAS)) {
     } catch (e) { out.falhas.push(lg + '(' + e.message + ')'); }
   }
 }
+/* nomes que as fontes (Polymarket, Zé, Betano…) escrevem de outra maneira */
+const OUTROS = { football: { 'inter milan': 'internazionale', 'inter': 'internazionale', 'bayern munchen': 'bayern munich', 'bayern': 'bayern munich', 'psg': 'paris saint germain',
+  'spurs': 'tottenham hotspur', 'tottenham': 'tottenham hotspur', 'wolves': 'wolverhampton wanderers', 'wolverhampton': 'wolverhampton wanderers', 'newcastle': 'newcastle united', 'west ham': 'west ham united',
+  'brighton': 'brighton hove albion', 'nottm forest': 'nottingham forest', 'leicester': 'leicester city', 'leeds': 'leeds united', 'sheffield utd': 'sheffield united', 'man united': 'manchester united',
+  'man city': 'manchester city', 'atletico': 'atletico madrid', 'atleti': 'atletico madrid', 'barca': 'barcelona', 'guimaraes': 'vitoria guimaraes', 'vitoria': 'vitoria guimaraes', 'sporting braga': 'braga',
+  'koln': 'koln', 'cologne': 'koln', 'monchengladbach': 'borussia monchengladbach', 'gladbach': 'borussia monchengladbach', 'dortmund': 'borussia dortmund', 'leverkusen': 'bayer leverkusen',
+  'frankfurt': 'eintracht frankfurt', 'roma': 'as roma', 'lazio': 'lazio', 'olympique marseille': 'marseille', 'olympique lyonnais': 'lyon', 'olympique lyon': 'lyon', 'saint etienne': 'st etienne' } };
+Object.entries(OUTROS).forEach(([sport, M]) => { const T = out.t[sport] || {}; Object.entries(M).forEach(([a, b]) => { const kb = chave(b), ka = chave(a); if (T[kb] && !(ka in T)) T[ka] = T[kb]; }); });
 out.n = Object.values(out.t).reduce((s, T) => s + Object.keys(T).length, 0);
 fs.mkdirSync(DIR, { recursive: true });
 if (out.n > 500) fs.writeFileSync(`${DIR}/simbolos.json`, JSON.stringify(out));
