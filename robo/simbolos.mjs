@@ -94,6 +94,8 @@ for (const [k, [sport, nome, pais]] of procurar) {
   if (url) { T[ck] = url; out.fontes.thesportsdb++; }
 }
 out.tsdb_procurados = feitos;
+// confirmar que a imagem abre com o «&w=80&h=80» que a app junta
+{ const u = Object.values(extra).find(Boolean); if (u) { try { const r = await fetch(u + '&w=80&h=80'); out.tsdb_teste = `${r.status} ${r.headers.get('content-type')}`; } catch (e) { out.tsdb_teste = 'falhou: ' + e.message; } } }
 out.fontes.espn = Object.values(out.t).reduce((s, T) => s + Object.values(T).filter(u => u.startsWith(ESPN_IMG)).length, 0);
 
 /* nomes que as fontes (Polymarket, Zé, Betano…) escrevem de outra maneira */
@@ -108,4 +110,5 @@ Object.entries(OUTROS).forEach(([sport, M]) => { const T = out.t[sport] || {}; O
 out.n = Object.values(out.t).reduce((s, T) => s + Object.keys(T).length, 0);
 fs.mkdirSync(DIR, { recursive: true });
 if (out.n > 500) fs.writeFileSync(`${DIR}/simbolos.json`, JSON.stringify(out));
+console.log(`teste imagem TheSportsDB: ${out.tsdb_teste || '—'}`);
 console.log(`símbolos: ${out.n} nomes · ligas ok ${out.ligas.length} · falhas: ${out.falhas.join(', ') || 'nenhuma'}`);
