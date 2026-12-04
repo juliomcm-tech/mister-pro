@@ -173,7 +173,7 @@ p{margin:.5em 0}
 <div id="toast"></div>
 <script>
 'use strict';
-const APP_VER = '1.3.0';
+const APP_VER = '1.3.1';
 const DATA_URL = () => `https://raw.githubusercontent.com/juliomcm-tech/mister-pro/dados/pro.json?t=${Date.now()}`;
 const MI_URL = () => `https://raw.githubusercontent.com/juliomcm-tech/mister-mi/data/mercado.json?t=${Date.now()}`;
 const $ = s => document.querySelector(s);
@@ -229,8 +229,48 @@ function logo(name, url, cls) {
   const w = String(name || '?').replace(/\b(FC|CF|SC|AC|CD|SL|AFC|SSC|US|RC|CP)\b/g, '').trim().split(/\s+/).filter(Boolean);
   const ab = (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || '?').slice(0, 3)).toUpperCase();
   let h = 0; for (const c of String(name)) h = (h * 31 + c.charCodeAt(0)) % 360;
-  const img = url && /^https:\/\/a\.espncdn\.com\//.test(url) ? `<img src="${esc(url)}" alt="" loading="lazy" onerror="this.remove()">` : '';
+  const img = url && /^https:\/\/(a\.espncdn\.com|r2\.thesportsdb\.com|www\.thesportsdb\.com)\//.test(url) ? `<img src="${esc(url)}" alt="" loading="lazy" onerror="this.remove()">` : '';
   return `<div class="logo ${cls || ''}" style="background:linear-gradient(160deg,hsl(${h},55%,42%),hsl(${(h + 30) % 360},60%,26%))">${img}<b>${esc(ab)}</b></div>`;
+}
+
+/* ---------- Símbolos das equipas (lista semanal da ESPN gravada pelo robô do Mister Pro; igual em todos os Misters) ---------- */
+const SIM_URL = 'https://raw.githubusercontent.com/juliomcm-tech/mister-pro/dados/simbolos.json';
+const SIM_STOP = new Set('fc cf sc ac as cd sd ud sad club clube de da do del la le the afc ssc us rc rcd ca cp sl vfb vfl tsg sv fk bk if calcio futebol football futbol 1 04 05 sk cs hsc ss uc ce usl fsv gf bc sfk fco foot'.split(' '));
+const SIM_ALIAS = { man: 'manchester', utd: 'united' };
+const SIM_GEN = new Set('united city real athletic atletico sporting town county rovers wanderers albion deportivo sport racing olympique stade union inter internacional nacional dynamo dinamo lisboa'.split(' '));
+const simNorm = s => { const t = String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean).map(w => SIM_ALIAS[w] || w);
+  const k = t.filter(w => !SIM_STOP.has(w) && !/^(18|19|20)\d\d$/.test(w)); return (k.length ? k : t).join(' '); };
+let SIM = null, SIM_C = {};
+function simLoad(onNew) {
+  try { const c = JSON.parse(localStorage.getItem('sim_v1')); if (c && c.t) { SIM = c; if (Date.now() - (c._at || 0) < 3 * 864e5) return; } } catch (e) {}
+  if (typeof fetch !== 'function') return;
+  fetch(SIM_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !j.t) return; j._at = Date.now(); SIM = j; SIM_C = {};
+    try { localStorage.setItem('sim_v1', JSON.stringify(j)); } catch (e) {}
+    if (onNew) onNew();
+  }).catch(() => {});
+}
+/* endereço do símbolo (ou null). Regras: nome exato; senão todas as palavras do nome batem e o nome da lista tem no máximo mais 1;
+   senão todas as palavras do nome da lista (com 2 ou mais) batem e o nosso tem no máximo mais 1. Nunca adivinha com uma palavra genérica. */
+function simLogo(name, sport) {
+  if (!SIM || !name) return null;
+  const sp = sport || 'football', ck = sp + '|' + name; if (ck in SIM_C) return SIM_C[ck];
+  const T = SIM.t[sp] || {}, n = simNorm(name); let p = T[n] || null;
+  if (!p) {
+    const A = n.split(' '), eq = (w, x) => w === x || (w.length >= 5 && x.length >= 5 && (x.startsWith(w) || w.startsWith(x)));
+    let best = 9;
+    for (const key in T) {
+      const B = key.split(' ');
+      const allA = A.every(w => B.some(x => eq(w, x))), allB = B.every(x => A.some(w => eq(w, x)));
+      let extra = 9;
+      if (allA && B.length - A.length <= 1 && !(A.length === 1 && SIM_GEN.has(A[0]))) extra = B.length - A.length;
+      else if (allB && B.length >= 2 && A.length - B.length <= 1) extra = A.length - B.length + 0.5;
+      if (extra < best) { best = extra; p = T[key]; }
+    }
+    // último recurso: uma palavra própria do nome (≥5 letras, não genérica) que seja sozinha o nome de um único clube da lista
+    if (!p) { const H = [...new Set(A.filter(w => w.length >= 5 && !SIM_GEN.has(w) && T[w]).map(w => T[w]))]; if (H.length === 1) p = H[0]; }
+  }
+  return (SIM_C[ck] = p ? SIM.base + p + '&w=80&h=80' : null);
 }
 
 /* =================== dados =================== */
@@ -365,7 +405,7 @@ function duelCasas() {
 const avg = A => { const B = A.filter(x => x != null); return B.length ? B.reduce((s, x) => s + x, 0) / B.length : null; };
 function miniRow(j) {
   const b = melhor(j);
-  return `<div class="bet" onclick="openJogo('${j.id}')" style="cursor:pointer"><span style="display:flex;flex:0 0 auto">${logo(j.casa, j.lc, 'sm')}<span style="margin-left:-8px">${logo(j.fora, j.lf, 'sm')}</span></span><div class="m"><div class="t">${esc(j.casa)} – ${esc(j.fora)}</div><div class="g">${dayName(dayKey(j.t))} ${hh(j.t)} · ${esc(j.liga)}</div></div>
+  return `<div class="bet" onclick="openJogo('${j.id}')" style="cursor:pointer"><span style="display:flex;flex:0 0 auto">${logo(j.casa, j.lc || simLogo(j.casa), 'sm')}<span style="margin-left:-8px">${logo(j.fora, j.lf || simLogo(j.fora), 'sm')}</span></span><div class="m"><div class="t">${esc(j.casa)} – ${esc(j.fora)}</div><div class="g">${dayName(dayKey(j.t))} ${hh(j.t)} · ${esc(j.liga)}</div></div>
   <div class="v">${b ? `<span class="${b.v >= 0 ? 'pos' : 'neg'}">${sgn(b.v)}</span>` : '—'}<small>melhor odd vs justo</small></div></div>`;
 }
 function viewJogos() {
@@ -386,7 +426,7 @@ function cell(j, s, k) {
 function gameCard(j) {
   const v = temValor(j);
   return `<div class="gc" onclick="openJogo('${j.id}')"><div class="notch">${hh(j.t)} · ${esc(j.liga)}</div>
-  <div class="tm"><div class="team">${logo(j.casa, j.lc)}<div class="nm">${esc(j.casa)}</div></div><div class="vsx">vs</div><div class="team">${logo(j.fora, j.lf)}<div class="nm">${esc(j.fora)}</div></div></div>
+  <div class="tm"><div class="team">${logo(j.casa, j.lc || simLogo(j.casa))}<div class="nm">${esc(j.casa)}</div></div><div class="vsx">vs</div><div class="team">${logo(j.fora, j.lf || simLogo(j.fora))}<div class="nm">${esc(j.fora)}</div></div></div>
   ${j.bet ? `<div class="odds3">${cell(j, '1', '1')}${cell(j, 'X', 'X')}${cell(j, '2', '2')}</div>` : '<div class="small muted" style="text-align:center;margin-top:8px">Sem odds da Betano para este jogo.</div>'}
   <div class="ft"><span>Margem: Betano ${pct(j.mbet, 1)}${j.bk && j.bk.bwin ? ` · Bwin ${pct(j.bk.bwin.m, 1)}` : ''} · Pinnacle ${pct(j.mpin, 1)}</span>${v ? '<span class="tg gold">💎 tem valor</span>' : Object.values((j.bk && j.bk.bwin && j.bk.bwin.v) || {}).some(x => x >= 0.02) ? '<span class="tg wine">valor só na Bwin</span>' : '<span class="tg">sem valor</span>'}</div></div>`;
 }
@@ -397,7 +437,7 @@ function openJogo(id) {
   const rows = SEL_ORD.filter(s => j.J && j.J[s] != null).map(s => { const v = j.val && j.val[s]; const ob = j.bet && j.bet[s]; const mk = marcas.filter(x => x.sel === s).map(x => `<span class="tg wine">${esc(x.de)}</span>`).join(' ');
     const ow = bw(j, s), vw = bwv(j, s);
     return `<tr class="${v >= 0.02 ? 'val' : ''}"><td>${esc(selTxt(s, j))} ${mk}</td><td>${pct(j.J[s])}<br><span class="muted small">${fair(j.J[s])}</span></td><td><b>${odd(ob)}</b><br><span class="small ${v >= 0 ? 'pos' : 'neg'}">${v == null ? '' : sgn(v)}</span></td><td>${ow ? `<b>${odd(ow)}</b><br><span class="small ${vw >= 0 ? 'pos' : 'neg'}">${sgn(vw)}</span>` : '—'}</td></tr>`; }).join('');
-  openSheet(`${esc(j.casa)} – ${esc(j.fora)}`, `<div class="tm" style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;margin:8px 0"><div class="team">${logo(j.casa, j.lc)}</div><div class="vsx">vs</div><div class="team">${logo(j.fora, j.lf)}</div></div><div class="small muted" style="text-align:center">${dayName(dayKey(j.t))} às ${hh(j.t)} · ${esc(j.liga)}</div>
+  openSheet(`${esc(j.casa)} – ${esc(j.fora)}`, `<div class="tm" style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;margin:8px 0"><div class="team">${logo(j.casa, j.lc || simLogo(j.casa))}</div><div class="vsx">vs</div><div class="team">${logo(j.fora, j.lf || simLogo(j.fora))}</div></div><div class="small muted" style="text-align:center">${dayName(dayKey(j.t))} às ${hh(j.t)} · ${esc(j.liga)}</div>
   <div class="pn hl" style="padding:10px 12px"><table class="tbl"><thead><tr><th>Seleção</th><th>Justo</th><th>Betano</th><th>Bwin*</th></tr></thead><tbody>${rows}</tbody></table>
   <p class="small muted">Justo = Pinnacle sem a margem (a odd justa por baixo). Por baixo de cada odd: quanto paga acima (+) ou abaixo (−) do justo. A dupla hipótese justa sai do 1X2.<br>* Bwin: feed internacional, pode diferir um pouco do bwin.pt — só para estudo; o Pro aposta na Betano.</p></div>
   <div class="opinion">${FACE('face')}<div class="small">${ap ? `Apostei <b>${eur(ap.stake)}</b> em <b>${esc(selTxt(ap.sel, j))}</b> a ${odd(ap.odd)} (justo ${fair(ap.p)}, ${sgn(ap.val)} de valor).` : temValor(j) ? 'Há valor aqui, mas fica fora das minhas regras (probabilidade muito baixa/alta ou jogo perto de começar).' : 'Aqui não aposto: a Betano não paga acima do preço justo em nenhum resultado.'}</div></div>
@@ -570,7 +610,7 @@ $('#btnRefresh').innerHTML = ic('refresh');
 document.querySelectorAll('[data-ic]').forEach(el => { el.outerHTML = ic(el.dataset.ic); });
 { const h = location.hash.slice(1); if (VIEWS.includes(h)) VIEW = h; }
 window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (VIEWS.includes(v) && v !== VIEW) { VIEW = v; render(); } });
-render(); refresh(); notifEstado().then(() => { if (VIEW === 'inicio') render(); });
+render(); simLoad(() => render()); refresh(); notifEstado().then(() => { if (VIEW === 'inicio') render(); });
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
