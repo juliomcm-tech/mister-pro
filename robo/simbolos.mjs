@@ -23,7 +23,7 @@ const chave = simNorm;
 
 // endereços completos (base vazia): a app junta «&w=80&h=80», que o combiner da ESPN usa e o TheSportsDB ignora
 const ESPN_IMG = 'https://a.espncdn.com/combiner/i?img=';
-const out = { v: 2, atualizado: new Date().toISOString(), base: '', ligas: [], falhas: [], fontes: { espn: 0, thesportsdb: 0 }, t: {} };
+const out = { v: 3, atualizado: new Date().toISOString(), base: '', ligas: [], falhas: [], fontes: { espn: 0, thesportsdb: 0 }, t: {} };
 for (const [sport, ligas] of Object.entries(LIGAS)) {
   const T = out.t[sport] = {};
   for (const lg of ligas) {
@@ -50,7 +50,8 @@ for (const [sport, ligas] of Object.entries(LIGAS)) {
 const TSDB = 'https://www.thesportsdb.com/api/v1/json/123';
 const MAX_TSDB = 60;
 const antigo = (() => { try { return JSON.parse(fs.readFileSync(`${DIR}/simbolos.json`, 'utf8')); } catch (e) { return null; } })();
-const extra = (antigo && antigo.extra) || {};            // { "football|nome": url ou "" (não encontrado) }
+const extra = {};                                         // { "football|nome": url ou "" (não encontrado) }
+if (antigo && antigo.extra) Object.entries(antigo.extra).forEach(([k, v]) => { if (v || antigo.v === out.v) extra[k] = v; });   // versão nova: volta a procurar os que falharam
 out.extra = extra;
 const TSDB_SPORT = { football: 'Soccer', basketball: 'Basketball' };
 const procurar = new Map();                                  // chave → [desporto, nome, país]
@@ -58,20 +59,39 @@ try { const E = JSON.parse(fs.readFileSync(`${DIR}/estado.json`, 'utf8')); Objec
   .forEach(x => [x.c, x.f].forEach(n => { if (n) procurar.set('football|' + chave(n), ['football', n, x.l === 238 || x.l === 239 ? 'Portugal' : null]); })); } catch (e) {}
 try { const r = await fetch('https://raw.githubusercontent.com/juliomcm-tech/mister-mi/data/polymarket.json'); const P = r.ok ? await r.json() : {};
   (P.games || []).forEach(g => { if (TSDB_SPORT[g.sport]) (g.teams || []).forEach(n => { const k = g.sport + '|' + chave(n); if (!procurar.has(k)) procurar.set(k, [g.sport, n, null]); }); }); } catch (e) {}
+/* a mesma procura que as apps fazem (simLogo): se a app já encontra, não vale a pena perguntar ao TheSportsDB */
+const GEN = new Set('united city real athletic atletico sporting town county rovers wanderers albion deportivo sport racing olympique stade union inter internacional nacional dynamo dinamo lisboa'.split(' '));
+function appEncontra(T, name) {
+  const n = chave(name); if (T[n]) return true;
+  const A = n.split(' '), eq = (w, x) => w === x || (w.length >= 5 && x.length >= 5 && (x.startsWith(w) || w.startsWith(x)));
+  for (const key in T) { const B = key.split(' ');
+    if (A.every(w => B.some(x => eq(w, x))) && B.length - A.length <= 1 && !(A.length === 1 && GEN.has(A[0]))) return true;
+    if (B.every(x => A.some(w => eq(w, x))) && B.length >= 2 && A.length - B.length <= 1) return true; }
+  return new Set(A.filter(w => w.length >= 5 && !GEN.has(w) && T[w]).map(w => T[w])).size === 1;
+}
 let feitos = 0;
 for (const [k, [sport, nome, pais]] of procurar) {
   const T = out.t[sport] = out.t[sport] || {}, ck = chave(nome);
-  if (T[ck]) continue;                                       // a ESPN já tem
+  if (appEncontra(T, nome)) continue;                        // a ESPN já tem (ou a app encontra)
   if (k in extra) { if (extra[k]) T[ck] = extra[k]; continue; }   // já procurado noutra semana
   if (feitos >= MAX_TSDB) continue;
-  feitos++; await sleep(2200);
-  try {
-    const r = await fetch(`${TSDB}/searchteams.php?t=${encodeURIComponent(nome)}`); const J = r.ok ? await r.json() : null;
-    const L = ((J && J.teams) || []).filter(t => t.strSport === TSDB_SPORT[sport] && t.strBadge && (!pais || t.strCountry === pais));
-    const t = L[0];
-    extra[k] = t ? t.strBadge.replace(/^http:/, 'https:') + '/small?s=1' : '';
-    if (extra[k]) { T[ck] = extra[k]; out.fontes.thesportsdb++; }
-  } catch (e) { out.falhas.push('tsdb:' + nome); }
+  // tenta o nome completo, depois o nome sem siglas e, por fim, a palavra mais própria do nome (ex.: «Académica de Coimbra» → «academica»)
+  const palavras = ck.split(' '), propria = palavras.filter(w => w.length >= 5 && !GEN.has(w))[0];
+  const tentativas = [...new Set([nome, ck, propria].filter(Boolean))];
+  let url = '';
+  for (const q of tentativas) {
+    if (feitos >= MAX_TSDB) break;
+    feitos++; await sleep(2200);
+    try {
+      const r = await fetch(`${TSDB}/searchteams.php?t=${encodeURIComponent(q)}`); const J = r.ok ? await r.json() : null;
+      const L = ((J && J.teams) || []).filter(t => t.strSport === TSDB_SPORT[sport] && t.strBadge && (!pais || t.strCountry === pais) && !/women|feminin|u19|u21|u23/i.test(t.strTeam + ' ' + (t.strLeague || '')));
+      // «Porto B»: só aceita uma equipa B se o nome pedido também for B
+      const isB = / b$/.test(ck), t = L.find(x => / b$/i.test(chave(x.strTeam)) === isB);
+      if (t) { url = t.strBadge.replace(/^http:/, 'https:') + '/small?s=1'; break; }
+    } catch (e) { out.falhas.push('tsdb:' + q); }
+  }
+  extra[k] = url;
+  if (url) { T[ck] = url; out.fontes.thesportsdb++; }
 }
 out.tsdb_procurados = feitos;
 out.fontes.espn = Object.values(out.t).reduce((s, T) => s + Object.values(T).filter(u => u.startsWith(ESPN_IMG)).length, 0);
