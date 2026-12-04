@@ -45,28 +45,35 @@ for (const [sport, ligas] of Object.entries(LIGAS)) {
     } catch (e) { out.falhas.push(lg + '(' + e.message + ')'); }
   }
 }
-/* ligas que a ESPN não tem (Liga Portugal 2, Liga 3, Euroliga…): TheSportsDB, base de dados aberta e grátis (chave pública de teste) */
+/* equipas que a ESPN não tem (Liga Portugal 2, Euroliga…): procura nome a nome no TheSportsDB (base aberta e grátis, chave pública de teste).
+   Só procura os nomes que as apps mostram mesmo (jogos do Pro e do Mi) e guarda o que encontrou para as semanas seguintes. */
 const TSDB = 'https://www.thesportsdb.com/api/v1/json/123';
-const TSDB_LIGAS = { football: [['c', 'Portugal']], basketball: [['n', 'EuroLeague'], ['n', 'Euroleague Basketball'], ['n', 'Spanish Liga ACB'], ['n', 'German BBL']] };
-async function tsdb(u) { await sleep(2200); const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
-for (const [sport, pedidos] of Object.entries(TSDB_LIGAS)) {
-  const T = out.t[sport] = out.t[sport] || {};
-  for (const [tipo, v] of pedidos) {
-    try {
-      let nomes = [v];
-      if (tipo === 'c') { const L = await tsdb(`${TSDB}/search_all_leagues.php?c=${encodeURIComponent(v)}&s=Soccer`); nomes = ((L && (L.countries || L.countrys || L.leagues)) || []).map(x => x.strLeague).filter(Boolean); out.tsdb_ligas_pt = nomes; }
-      for (const lg of nomes) {
-        const J = await tsdb(`${TSDB}/search_all_teams.php?l=${encodeURIComponent(lg)}`); const teams = (J && J.teams) || []; let n = 0;
-        teams.forEach(t => {
-          if (!t.strBadge) return; const url = t.strBadge.replace(/^http:/, 'https:') + '/small?s=1';
-          [t.strTeam, t.strTeamShort, ...String(t.strTeamAlternate || '').split(',')].map(x => x && x.trim()).filter(Boolean)
-            .forEach(nm => { const k = chave(nm); if (k && !(k in T)) { T[k] = url; n++; out.fontes.thesportsdb++; } });
-        });
-        out.ligas.push(`tsdb:${lg}:${teams.length}/${n}`);
-      }
-    } catch (e) { out.falhas.push(`tsdb:${v}(${e.message})`); }
-  }
+const MAX_TSDB = 60;
+const antigo = (() => { try { return JSON.parse(fs.readFileSync(`${DIR}/simbolos.json`, 'utf8')); } catch (e) { return null; } })();
+const extra = (antigo && antigo.extra) || {};            // { "football|nome": url ou "" (não encontrado) }
+out.extra = extra;
+const TSDB_SPORT = { football: 'Soccer', basketball: 'Basketball' };
+const procurar = new Map();                                  // chave → [desporto, nome, país]
+try { const E = JSON.parse(fs.readFileSync(`${DIR}/estado.json`, 'utf8')); Object.values(E.nomes || {}).concat(Object.values(E.jogos || {}).map(j => ({ c: j.casa, f: j.fora, l: j.liga })))
+  .forEach(x => [x.c, x.f].forEach(n => { if (n) procurar.set('football|' + chave(n), ['football', n, x.l === 238 || x.l === 239 ? 'Portugal' : null]); })); } catch (e) {}
+try { const r = await fetch('https://raw.githubusercontent.com/juliomcm-tech/mister-mi/data/polymarket.json'); const P = r.ok ? await r.json() : {};
+  (P.games || []).forEach(g => { if (TSDB_SPORT[g.sport]) (g.teams || []).forEach(n => { const k = g.sport + '|' + chave(n); if (!procurar.has(k)) procurar.set(k, [g.sport, n, null]); }); }); } catch (e) {}
+let feitos = 0;
+for (const [k, [sport, nome, pais]] of procurar) {
+  const T = out.t[sport] = out.t[sport] || {}, ck = chave(nome);
+  if (T[ck]) continue;                                       // a ESPN já tem
+  if (k in extra) { if (extra[k]) T[ck] = extra[k]; continue; }   // já procurado noutra semana
+  if (feitos >= MAX_TSDB) continue;
+  feitos++; await sleep(2200);
+  try {
+    const r = await fetch(`${TSDB}/searchteams.php?t=${encodeURIComponent(nome)}`); const J = r.ok ? await r.json() : null;
+    const L = ((J && J.teams) || []).filter(t => t.strSport === TSDB_SPORT[sport] && t.strBadge && (!pais || t.strCountry === pais));
+    const t = L[0];
+    extra[k] = t ? t.strBadge.replace(/^http:/, 'https:') + '/small?s=1' : '';
+    if (extra[k]) { T[ck] = extra[k]; out.fontes.thesportsdb++; }
+  } catch (e) { out.falhas.push('tsdb:' + nome); }
 }
+out.tsdb_procurados = feitos;
 out.fontes.espn = Object.values(out.t).reduce((s, T) => s + Object.values(T).filter(u => u.startsWith(ESPN_IMG)).length, 0);
 
 /* nomes que as fontes (Polymarket, Zé, Betano…) escrevem de outra maneira */
