@@ -21,7 +21,9 @@ export const simNorm = s => { const t = String(s || '').normalize('NFD').replace
   const k = t.filter(w => !STOP.has(w) && !/^(18|19|20)\d\d$/.test(w)); return (k.length ? k : t).join(' '); };
 const chave = simNorm;
 
-const out = { v: 1, atualizado: new Date().toISOString(), base: 'https://a.espncdn.com/combiner/i?img=', ligas: [], falhas: [], t: {} };
+// endereços completos (base vazia): a app junta «&w=80&h=80», que o combiner da ESPN usa e o TheSportsDB ignora
+const ESPN_IMG = 'https://a.espncdn.com/combiner/i?img=';
+const out = { v: 2, atualizado: new Date().toISOString(), base: '', ligas: [], falhas: [], fontes: { espn: 0, thesportsdb: 0 }, t: {} };
 for (const [sport, ligas] of Object.entries(LIGAS)) {
   const T = out.t[sport] = {};
   for (const lg of ligas) {
@@ -34,7 +36,7 @@ for (const [sport, ligas] of Object.entries(LIGAS)) {
       let n = 0;
       teams.forEach(({ team: t }) => {
         const href = t && (t.logos || [])[0] && t.logos[0].href; if (!href) return;
-        const path = href.replace(/^https?:\/\/[^/]+/, '');
+        const path = ESPN_IMG + href.replace(/^https?:\/\/[^/]+/, '');
         const nomes = [t.displayName, t.shortDisplayName, t.name, t.location && t.name && t.location !== t.name ? `${t.location} ${t.name}` : null];
         if (sport !== 'football') nomes.push(t.nickname, t.abbreviation);   // NBA/NHL/NFL: «Lakers», «LAL»
         nomes.filter(Boolean).forEach(nm => { const k = chave(nm); if (k && !(k in T)) { T[k] = path; n++; } });
@@ -43,6 +45,30 @@ for (const [sport, ligas] of Object.entries(LIGAS)) {
     } catch (e) { out.falhas.push(lg + '(' + e.message + ')'); }
   }
 }
+/* ligas que a ESPN não tem (Liga Portugal 2, Liga 3, Euroliga…): TheSportsDB, base de dados aberta e grátis (chave pública de teste) */
+const TSDB = 'https://www.thesportsdb.com/api/v1/json/123';
+const TSDB_LIGAS = { football: [['c', 'Portugal']], basketball: [['n', 'EuroLeague'], ['n', 'Euroleague Basketball'], ['n', 'Spanish Liga ACB'], ['n', 'German BBL']] };
+async function tsdb(u) { await sleep(2200); const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
+for (const [sport, pedidos] of Object.entries(TSDB_LIGAS)) {
+  const T = out.t[sport] = out.t[sport] || {};
+  for (const [tipo, v] of pedidos) {
+    try {
+      let nomes = [v];
+      if (tipo === 'c') { const L = await tsdb(`${TSDB}/search_all_leagues.php?c=${encodeURIComponent(v)}&s=Soccer`); nomes = ((L && (L.countries || L.countrys || L.leagues)) || []).map(x => x.strLeague).filter(Boolean); out.tsdb_ligas_pt = nomes; }
+      for (const lg of nomes) {
+        const J = await tsdb(`${TSDB}/search_all_teams.php?l=${encodeURIComponent(lg)}`); const teams = (J && J.teams) || []; let n = 0;
+        teams.forEach(t => {
+          if (!t.strBadge) return; const url = t.strBadge.replace(/^http:/, 'https:') + '/small?s=1';
+          [t.strTeam, t.strTeamShort, ...String(t.strTeamAlternate || '').split(',')].map(x => x && x.trim()).filter(Boolean)
+            .forEach(nm => { const k = chave(nm); if (k && !(k in T)) { T[k] = url; n++; out.fontes.thesportsdb++; } });
+        });
+        out.ligas.push(`tsdb:${lg}:${teams.length}/${n}`);
+      }
+    } catch (e) { out.falhas.push(`tsdb:${v}(${e.message})`); }
+  }
+}
+out.fontes.espn = Object.values(out.t).reduce((s, T) => s + Object.values(T).filter(u => u.startsWith(ESPN_IMG)).length, 0);
+
 /* nomes que as fontes (Polymarket, Zé, Betano…) escrevem de outra maneira */
 const OUTROS = { football: { 'inter milan': 'internazionale', 'inter': 'internazionale', 'bayern munchen': 'bayern munich', 'bayern': 'bayern munich', 'psg': 'paris saint germain',
   'spurs': 'tottenham hotspur', 'tottenham': 'tottenham hotspur', 'wolves': 'wolverhampton wanderers', 'wolverhampton': 'wolverhampton wanderers', 'newcastle': 'newcastle united', 'west ham': 'west ham united',
