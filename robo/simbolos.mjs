@@ -1,0 +1,49 @@
+/* Símbolos das equipas para todos os Misters (Mi, Zé, Boss, Pro…): lista das equipas de cada liga na ESPN (grátis, sem chave).
+   Corre uma vez por semana e grava dados/simbolos.json:  { t: { football: { "<nome normalizado>": "/i/teamlogos/…png" }, basketball: {…}, … } }
+   As apps procuram o nome da equipa (com a mesma normalização) e mostram https://a.espncdn.com/combiner/i?img=<caminho>&w=80&h=80 */
+import fs from 'node:fs';
+
+const DIR = process.env.DADOS || 'dados';
+// por ordem de prioridade: se dois clubes dão o mesmo nome, fica o da liga que aparece primeiro
+const LIGAS = {
+  football: ['por.1', 'por.2', 'por.taca.portugal', 'eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1', 'uefa.champions', 'uefa.europa', 'uefa.europa.conf',
+    'eng.2', 'eng.3', 'eng.4', 'sco.1', 'esp.2', 'ita.2', 'ger.2', 'fra.2', 'ned.1', 'ned.2', 'bel.1', 'tur.1', 'gre.1', 'aut.1', 'sui.1', 'den.1', 'nor.1', 'swe.1',
+    'rus.1', 'ukr.1', 'cze.1', 'pol.1', 'rou.1', 'cro.1', 'srb.1', 'cyp.1', 'isr.1', 'ksa.1', 'usa.1', 'mex.1', 'bra.1', 'arg.1', 'jpn.1', 'aus.1', 'chn.1',
+    'conmebol.libertadores', 'eng.fa', 'eng.league_cup', 'esp.copa_del_rey', 'ita.coppa_italia', 'ger.dfb_pokal', 'fra.coupe_de_france', 'uefa.nations', 'fifa.world', 'fifa.worldq.uefa'],
+  basketball: ['nba', 'wnba'], hockey: ['nhl'], american_football: ['nfl'], baseball: ['mlb']
+};
+const ESPN_SPORT = { football: 'soccer', basketball: 'basketball', hockey: 'hockey', american_football: 'football', baseball: 'baseball' };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+/* normalização — TEM de ser igual nas apps (função simNorm) */
+const STOP = new Set('fc cf sc ac as cd sd ud sad club clube de da do del la le the afc ssc us rc rcd ca cp sl vfb vfl tsg sv fk bk if calcio futebol football futbol'.split(' '));
+const ALIAS = { man: 'manchester', utd: 'united' };
+export const simNorm = s => { const t = String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean).map(w => ALIAS[w] || w);
+  const k = t.filter(w => !STOP.has(w) && !/^(18|19|20)\d\d$/.test(w)); return (k.length ? k : t).join(' '); };
+const chave = simNorm;
+
+const out = { v: 1, atualizado: new Date().toISOString(), base: 'https://a.espncdn.com/combiner/i?img=', ligas: [], falhas: [], t: {} };
+for (const [sport, ligas] of Object.entries(LIGAS)) {
+  const T = out.t[sport] = {};
+  for (const lg of ligas) {
+    await sleep(250);
+    try {
+      const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${ESPN_SPORT[sport]}/${lg}/teams?limit=500`);
+      if (!r.ok) { out.falhas.push(lg); continue; }
+      const j = await r.json();
+      const teams = ((((j.sports || [])[0] || {}).leagues || [])[0] || {}).teams || [];
+      let n = 0;
+      teams.forEach(({ team: t }) => {
+        const href = t && (t.logos || [])[0] && t.logos[0].href; if (!href) return;
+        const path = href.replace(/^https?:\/\/[^/]+/, '');
+        const nomes = [t.displayName, t.shortDisplayName, t.name, t.location && t.name && t.location !== t.name ? `${t.location} ${t.name}` : null];
+        if (sport !== 'football') nomes.push(t.nickname, t.abbreviation);   // NBA/NHL/NFL: «Lakers», «LAL»
+        nomes.filter(Boolean).forEach(nm => { const k = chave(nm); if (k && !(k in T)) { T[k] = path; n++; } });
+      });
+      if (n) out.ligas.push(`${lg}:${teams.length}`); else out.falhas.push(lg + '(vazia)');
+    } catch (e) { out.falhas.push(lg + '(' + e.message + ')'); }
+  }
+}
+out.n = Object.values(out.t).reduce((s, T) => s + Object.keys(T).length, 0);
+fs.mkdirSync(DIR, { recursive: true });
+if (out.n > 500) fs.writeFileSync(`${DIR}/simbolos.json`, JSON.stringify(out));
+console.log(`símbolos: ${out.n} nomes · ligas ok ${out.ligas.length} · falhas: ${out.falhas.join(', ') || 'nenhuma'}`);
