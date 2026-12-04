@@ -106,5 +106,19 @@ out.tsdb_procurados = feitos;
     Object.values(out.t).forEach(T => Object.keys(T).forEach(k => { const v = fix(T[k]); if (v) T[k] = v; else delete T[k]; }));
   }
 }
+out.fontes.espn = Object.values(out.t).reduce((s, T) => s + Object.values(T).filter(u => u.startsWith(ESPN_IMG)).length, 0);
+
+/* nomes que as fontes (Polymarket, Zé, Betano…) escrevem de outra maneira */
+const OUTROS = { football: { 'inter milan': 'internazionale', 'inter': 'internazionale', 'bayern munchen': 'bayern munich', 'bayern': 'bayern munich', 'psg': 'paris saint germain',
+  'spurs': 'tottenham hotspur', 'tottenham': 'tottenham hotspur', 'wolves': 'wolverhampton wanderers', 'wolverhampton': 'wolverhampton wanderers', 'newcastle': 'newcastle united', 'west ham': 'west ham united',
+  'brighton': 'brighton hove albion', 'nottm forest': 'nottingham forest', 'leicester': 'leicester city', 'leeds': 'leeds united', 'sheffield utd': 'sheffield united', 'man united': 'manchester united',
+  'man city': 'manchester city', 'atletico': 'atletico madrid', 'atleti': 'atletico madrid', 'barca': 'barcelona', 'guimaraes': 'vitoria guimaraes', 'vitoria': 'vitoria guimaraes', 'sporting braga': 'braga',
+  'koln': 'koln', 'cologne': 'koln', 'monchengladbach': 'borussia monchengladbach', 'gladbach': 'borussia monchengladbach', 'dortmund': 'borussia dortmund', 'leverkusen': 'bayer leverkusen',
+  'frankfurt': 'eintracht frankfurt', 'roma': 'as roma', 'lazio': 'lazio', 'olympique marseille': 'marseille', 'olympique lyonnais': 'lyon', 'olympique lyon': 'lyon', 'saint etienne': 'st etienne', 'sport lisboa benfica': 'benfica', 'espanyol barcelona': 'espanyol', 'koln': 'cologne', 'real racing': 'racing santander',
+  'deportivo coruna': 'deportivo', 'deportivo a coruna': 'deportivo', 'altach': 'rheindorf altach', 'basaksehir': 'istanbul basaksehir', 'rams basaksehir': 'istanbul basaksehir', 'al qadisiyah': 'al qadsiah' } };
+Object.entries(OUTROS).forEach(([sport, M]) => { const T = out.t[sport] || {}; Object.entries(M).forEach(([a, b]) => { const kb = chave(b), ka = chave(a); if (T[kb] && !(ka in T)) T[ka] = T[kb]; }); });
+out.n = Object.values(out.t).reduce((s, T) => s + Object.keys(T).length, 0);
+fs.mkdirSync(DIR, { recursive: true });
+if (out.n > 500) fs.writeFileSync(`${DIR}/simbolos.json`, JSON.stringify(out));
 console.log(`teste imagem TheSportsDB: ${(out.tsdb_teste || []).join(' | ') || '—'}`);
 console.log(`símbolos: ${out.n} nomes · ligas ok ${out.ligas.length} · falhas: ${out.falhas.join(', ') || 'nenhuma'}`);
