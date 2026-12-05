@@ -173,7 +173,7 @@ p{margin:.5em 0}
 <div id="toast"></div>
 <script>
 'use strict';
-const APP_VER = '1.4.1';
+const APP_VER = '1.5.0';
 const DATA_URL = () => `https://raw.githubusercontent.com/juliomcm-tech/mister-pro/dados/pro.json?t=${Date.now()}`;
 const MI_URL = () => `https://raw.githubusercontent.com/juliomcm-tech/mister-mi/data/mercado.json?t=${Date.now()}`;
 const $ = s => document.querySelector(s);
@@ -218,6 +218,7 @@ const ICP = {
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   check: '<path d="M5 12l5 5 9-10"/>',
   minus: '<path d="M5 12h14"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
   bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>',
   gear: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
   save: '<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>'
@@ -450,6 +451,7 @@ function openJogo(id) {
   <div class="pn hl" style="padding:10px 12px"><table class="tbl"><thead><tr><th>Seleção</th><th>Justo</th><th>Betano</th><th>Bwin*</th></tr></thead><tbody>${rows}</tbody></table>
   <p class="small muted">Justo = Pinnacle sem a margem (a odd justa por baixo). Por baixo de cada odd: quanto paga acima (+) ou abaixo (−) do justo. A dupla hipótese justa sai do 1X2.<br>* Bwin: feed internacional, pode diferir um pouco do bwin.pt — só para estudo; o Pro aposta na Betano.</p></div>
   <div class="opinion">${FACE('face')}<div class="small">${ap ? `Apostei <b>${eur(ap.stake)}</b> em <b>${esc(selTxt(ap.sel, j))}</b> a ${odd(ap.odd)} (justo ${fair(ap.p)}, ${sgn(ap.val)} de valor).` : temValor(j) ? 'Há valor aqui, mas fica fora das minhas regras (probabilidade muito baixa/alta ou jogo perto de começar).' : 'Aqui não aposto: a Betano não paga acima do preço justo em nenhum resultado.'}</div></div>
+  ${ap ? `<button class="btn fill full" style="margin:10px 0" onclick="partilhar(null, '${esc(ap.fx)}')">${ic('share')} Partilhar esta aposta</button>` : ''}
   <div class="why"><span>Margem da Betano no 1X2</span><b>${pct(j.mbet, 1)}</b></div>${j.bk && j.bk.bwin ? `<div class="why"><span>Margem da Bwin no 1X2</span><b>${pct(j.bk.bwin.m, 1)}</b></div>` : ''}<div class="why"><span>Margem da Pinnacle no 1X2</span><b>${pct(j.mpin, 1)}</b></div>
   <div class="why"><span>Odds da Betano lidas</span><b>${j.betEm ? ago(j.betEm) : '—'}</b></div><div class="why"><span>Preço justo atualizado</span><b>${ago(j.visto)}</b></div>
   <p class="small muted">As odds mexem: confirma sempre na Betano antes de qualquer decisão.</p>`);
@@ -485,8 +487,81 @@ function boletins(A) {
     const ap = L.reduce((s, a) => s + a.stake, 0), ret = L.reduce((s, a) => s + (a.res === 'ganhou' ? a.stake * a.odd : a.res === 'anulada' ? a.stake : 0), 0);
     return `<div class="pn">${pnH(`${ic('list')}Boletim ${dayKey(Date.now()) === d ? 'de hoje' : new Date(d + 'T12:00').toLocaleDateString('pt-PT', { weekday: 'short', day: 'numeric', month: 'numeric' })}`, fz ? '🔒 congelado' : 'aberto até ao 1.º jogo')}
       ${L.map(a => `<div class="why"><span>${esc(selTxt(a.sel, a))}<br><span class="small muted">${esc(a.casa)} – ${esc(a.fora)} · ${hh(a.t)}</span></span><b>${odd(a.odd)} <span class="small muted">${a.bk === 'bwin' ? 'Bwin' : 'Betano'}</span> ${stTag(a)}</b></div>`).join('')}
-      <div class="why"><span>Apostado · retorno${dec.length < L.length ? ' (até agora)' : ''}</span><b>${eur(ap)} · ${eur(ret)}</b></div></div>`;
+      <div class="why"><span>Apostado · retorno${dec.length < L.length ? ' (até agora)' : ''}</span><b>${eur(ap)} · ${eur(ret)}</b></div>
+      <button class="btn fill full" style="margin-top:10px" onclick="partilhar('${d}')">${ic('share')} Partilhar o boletim</button></div>`;
   }).join('');
+}
+/* ---------- partilhar: imagem vertical (1080 px) com as cores do Pro, pronta para WhatsApp/Facebook/Instagram ---------- */
+const casaNome = a => a.bk === 'bwin' ? 'Bwin' : 'Betano';
+function textoBoletim(L, titulo) {
+  return `🎩 ${titulo}\n` + L.map((a, i) => `${i + 1}) ${dayName(dayKey(a.t))} ${hh(a.t)} · ${selTxt(a.sel, a)} (${a.casa} – ${a.fora}) @ ${odd(a.odd)} ${casaNome(a)} · justo ${fair(a.p)} · valor ${sgn(a.val)}${a.res ? ' · ' + a.res + (a.placar ? ' ' + a.placar : '') : ''}`).join('\n')
+    + `\nSó aposta quando a casa paga acima do preço justo. Simulação · +18`;
+}
+async function imagemBoletim(L, titulo, sub) {
+  const W = 1080, cardH = 190, gapC = 22, top = 560, H = Math.max(1080, top + L.length * (cardH + gapC) + 240);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
+  try { await document.fonts.load('800 40px Outfit'); await document.fonts.ready; } catch (e) {}
+  const F = (w, z) => `${w} ${z}px Outfit, system-ui, sans-serif`;
+  const rr = (X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
+  const fit = (t, w, font) => { t = String(t); x.font = font; if (x.measureText(t).width <= w) return t; while (t.length > 3 && x.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; };
+  const gold = (a, b) => { const g = x.createLinearGradient(a, 0, b, 0); g.addColorStop(0, '#fff3c8'); g.addColorStop(.45, '#e8c26c'); g.addColorStop(1, '#b3812a'); return g; };
+  // fundo bordô com brilho dourado e losangos discretos
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#9a2f40'); g.addColorStop(.42, '#561020'); g.addColorStop(1, '#1c050b'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const glow = x.createRadialGradient(W * .78, 140, 10, W * .78, 140, 640); glow.addColorStop(0, 'rgba(240,212,142,.35)'); glow.addColorStop(1, 'rgba(240,212,142,0)'); x.fillStyle = glow; x.fillRect(0, 0, W, 820);
+  x.strokeStyle = 'rgba(240,212,142,.08)'; x.lineWidth = 2; for (let i = -H; i < W + H; i += 90) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 520, 520); x.stroke(); x.beginPath(); x.moveTo(i + 520, 0); x.lineTo(i, 520); x.stroke(); }
+  // cabeçalho: o Pro + marca + data
+  try { const im = new Image(); im.src = 'boneco.webp'; await im.decode(); x.save(); x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 26; x.shadowOffsetY = 8; x.drawImage(im, 52, 40, 140, 140); x.restore(); } catch (e) {}
+  x.fillStyle = '#fff'; x.font = F(300, 46); x.fillText('Mister', 212, 108); const mw = x.measureText('Mister ').width; x.font = F(800, 46); x.fillStyle = '#f0d48e'; x.fillText('Pro', 212 + mw, 108);
+  x.font = F(600, 21); x.fillStyle = 'rgba(255,255,255,.78)'; x.fillText('A P O S T A D O R   P R O F I S S I O N A L', 214, 144);
+  const chip = sub.toUpperCase(); x.font = F(700, 26); const cw = x.measureText(chip).width + 52;
+  rr(W - 60 - cw, 78, cw, 58, 29); x.fillStyle = 'rgba(255,255,255,.12)'; x.fill(); x.strokeStyle = 'rgba(240,212,142,.75)'; x.lineWidth = 2; x.stroke(); x.fillStyle = '#fff'; x.fillText(chip, W - 60 - cw + 26, 116);
+  // título + mostrador do valor médio
+  const vm = L.reduce((t, a) => t + a.val, 0) / L.length;
+  x.fillStyle = '#fff'; x.font = F(800, 88); const tl = titulo.split('|'); x.fillText(tl[0], 60, 318); if (tl[1]) x.fillText(tl[1], 60, 410);
+  x.font = F(500, 30); x.fillStyle = 'rgba(255,255,255,.88)'; x.fillText(`${L.length} aposta${L.length === 1 ? '' : 's'} · só com a casa a pagar acima do justo`, 62, 470);
+  const cx = W - 200, cy = 360, R = 112;
+  x.lineCap = 'round'; x.lineWidth = 24; x.strokeStyle = 'rgba(255,255,255,.14)'; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.stroke();
+  x.strokeStyle = gold(cx - R, cx + R); x.beginPath(); x.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, Math.max(.04, vm * 10))); x.stroke(); x.lineCap = 'butt';
+  x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = F(800, 62); x.fillText(sgn(vm), cx, cy + 18); x.font = F(600, 22); x.fillStyle = 'rgba(255,255,255,.8)'; x.fillText('VALOR MÉDIO', cx, cy + 56); x.textAlign = 'left';
+  // um cartão por aposta
+  L.forEach((a, i) => {
+    const y = top + i * (cardH + gapC);
+    x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 26; x.shadowOffsetY = 10; rr(50, y, W - 100, cardH, 30); x.fillStyle = '#fbf8f5'; x.fill(); x.restore();
+    x.save(); rr(50, y, W - 100, cardH, 30); x.clip(); x.fillStyle = gold(50, 64); x.fillRect(50, y, 14, cardH); x.restore();
+    const tm = `${dayName(dayKey(a.t))} · ${hh(a.t)}`; x.font = F(700, 24); const tw = x.measureText(tm).width + 28;
+    rr(92, y + 26, tw, 40, 20); x.fillStyle = '#5c1523'; x.fill(); x.fillStyle = '#fff'; x.fillText(tm, 106, y + 54);
+    x.fillStyle = '#8a6a70'; x.font = F(600, 22); x.fillText(fit(String(a.liga || '').toUpperCase(), 560 - tw, F(600, 22)), 92 + tw + 14, y + 54);
+    x.fillStyle = '#2a0d14'; x.fillText(fit(selTxt(a.sel, a), 600, F(700, 38)), 92, y + 108);
+    x.fillStyle = '#7d6268'; x.fillText(fit(`${a.casa} – ${a.fora}`, 600, F(400, 24)), 92, y + 142);
+    x.fillStyle = '#9a7b40'; x.font = F(600, 22); x.fillText(`justo ${fair(a.p)} · valor ${sgn(a.val)}`, 92, y + 172);
+    x.textAlign = 'right'; x.fillStyle = '#7a1a2c'; x.font = F(800, 64); x.fillText(odd(a.odd), W - 84, y + 96);
+    x.font = F(700, 22); x.fillStyle = '#8a6a70'; x.fillText(casaNome(a).toUpperCase(), W - 84, y + 128);
+    const st = a.res === 'ganhou' ? ['GANHOU ' + (a.placar || ''), '#1e7a46'] : a.res === 'perdeu' ? ['PERDEU ' + (a.placar || ''), '#b3263a'] : a.res === 'anulada' ? ['ANULADA', '#7d6268'] : [Date.parse(a.t) < Date.now() ? 'A DECORRER' : 'ABERTA', '#c9993a'];
+    x.font = F(800, 20); const sw = x.measureText(st[0]).width + 26; rr(W - 84 - sw, y + 142, sw, 34, 17); x.fillStyle = st[1]; x.fill(); x.fillStyle = '#fff'; x.fillText(st[0], W - 84 - 13, y + 166);
+    x.textAlign = 'left';
+  });
+  // rodapé
+  const fy = H - 160; x.strokeStyle = 'rgba(240,212,142,.8)'; x.lineWidth = 3; x.beginPath(); x.moveTo(W / 2 - 90, fy); x.lineTo(W / 2 + 90, fy); x.stroke();
+  x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = F(600, 30); x.fillText('Preço justo da Pinnacle contra a odd da casa portuguesa.', W / 2, fy + 52);
+  x.fillStyle = 'rgba(255,255,255,.72)'; x.font = F(400, 24); x.fillText(`Banca simulada: ${eur(D.banca.atual)} · Simulação, sem dinheiro real · +18`, W / 2, fy + 94); x.textAlign = 'left';
+  return new Promise(res => cv.toBlob(res, 'image/png'));
+}
+async function partilhar(dia, fx) {
+  const A = (D && D.apostas) || [];
+  const L = fx ? A.filter(a => a.fx === fx) : A.filter(a => dayKey(a.quando) === dia);
+  if (!L.length) return toast('Não há apostas para partilhar');
+  const k = fx ? dayKey(L[0].t) : dia, titulo = L.length === 1 ? 'Aposta|do Pro' : 'Boletim|do Pro', sub = new Date(k + 'T12:00').toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'short' });
+  toast('A preparar a imagem…');
+  const txt = textoBoletim(L, `Mister Pro · ${titulo.replace('|', ' ')} · ${sub}`);
+  try {
+    const blob = await imagemBoletim(L, titulo, sub), file = new File([blob], `mister-pro-${k}.png`, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: txt }); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    toast('Imagem guardada nas transferências');
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+    try { await navigator.clipboard.writeText(txt); toast('Copiado como texto'); } catch (e2) { window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank'); }
+  }
 }
 function viewFiscal() {
   const T = fiscalLista(), L = T.filter(x => x.j), fora = T.filter(x => !x.j), F = D.fiscal, ds = F.dias || [];
