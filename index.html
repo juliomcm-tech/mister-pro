@@ -173,7 +173,7 @@ p{margin:.5em 0}
 <div id="toast"></div>
 <script>
 'use strict';
-const APP_VER = '1.4.0';
+const APP_VER = '1.4.1';
 const DATA_URL = () => `https://raw.githubusercontent.com/juliomcm-tech/mister-pro/dados/pro.json?t=${Date.now()}`;
 const MI_URL = () => `https://raw.githubusercontent.com/juliomcm-tech/mister-mi/data/mercado.json?t=${Date.now()}`;
 const $ = s => document.querySelector(s);
@@ -602,6 +602,15 @@ async function ensureNotif() {
   } catch (e) { NOTIF_INFO = { erro: String(e && e.message || e) }; }
   await notifEstado();
 }
+/* o pedido vai para a caixa do ntfy; o relógio do robô vê-o (de 30 em 30 min) e o robô manda uma notificação a sério, de fora */
+async function pedirTeste() {
+  try {
+    const R = await navigator.serviceWorker.ready, sub = await R.pushManager.getSubscription();
+    if (!sub) return toast('Liga primeiro as notificações');
+    const r = await fetch(CAIXA, { method: 'POST', body: JSON.stringify({ sub: sub.toJSON(), teste: sub.endpoint, t: Date.now() }) });
+    toast(r.ok ? 'Pedido enviado: o robô manda o teste em até 30 minutos' : 'Não consegui enviar o pedido');
+  } catch (e) { toast('Não consegui enviar o pedido (sem rede?)'); }
+}
 async function testeNotif() { try { const R = await navigator.serviceWorker.ready; R.showNotification('Mister Pro', { body: 'Teste: está tudo a funcionar ✅', icon: 'icon-192.png', tag: 'pro-teste' }); } catch (e) { toast('Não consegui mostrar o teste'); } }
 function openDefs() {
   const on = NOTIF === 'on', n = LS.get('notif', {});
@@ -611,11 +620,13 @@ function openDefs() {
       : NOTIF === 'negado' ? 'As notificações estão bloqueadas para este site. Ativa-as nas definições do navegador (cadeado ao lado do endereço → Notificações) e volta aqui.'
       : on ? `✅ Ligadas neste telemóvel${n.t ? ' desde ' + new Date(n.t).toLocaleString('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''}. O robô fica a saber na próxima ronda (no máximo 8 h) e manda o aviso «Notificações ligadas».`
       : 'Desligadas. Toca no botão para ligar: o telemóvel pede autorização.'}</div>
-    ${on ? `<button class="btn full" style="margin-top:10px" onclick="testeNotif()">${ic('bell')} Enviar notificação de teste</button>` : ''}</div>
+    ${on ? `<button class="btn full" style="margin-top:10px" onclick="testeNotif()">${ic('bell')} Teste neste telemóvel (já)</button>
+    <button class="btn full" style="margin-top:8px" onclick="pedirTeste()">${ic('refresh')} Pedir um teste ao robô (chega em até 30 min)</button>` : ''}</div>
   <div class="pn small"><b>Verificação</b>
     <div class="why"><span>Autorização do telemóvel</span><b>${!pushOK() ? 'não suportado' : Notification.permission === 'granted' ? '✅ dada' : Notification.permission === 'denied' ? '⛔ bloqueada' : '— por pedir'}</b></div>
     <div class="why"><span>Inscrição neste telemóvel</span><b>${on ? '✅ ativa' : n.on ? '⚠️ perdeu-se' : '—'}</b></div>
     <div class="why"><span>O robô já tem este telemóvel</span><b>${!on ? '—' : NOTIF_INFO.robo ? '✅ sim' : `⏳ ainda não (próxima ronda às ${proxRonda()})`}</b></div>
+    ${NOTIF_INFO.h ? `<div class="why"><span>Código deste telemóvel</span><b>${esc(NOTIF_INFO.h.slice(0, 4).toUpperCase())}</b></div>` : ''}
     <div class="why"><span>App instalada no ecrã</span><b>${isStandalone() ? '✅ sim' : 'não (aberta no navegador)'}</b></div>
     ${NOTIF_INFO.erro ? `<div class="muted">Último erro: ${esc(NOTIF_INFO.erro)}</div>` : ''}${NOTIF_INFO.perdeu ? '<div class="muted">O telemóvel retirou a autorização: toca no botão para voltar a ligar.</div>' : ''}</div>
   <div class="pn small muted">O robô passa às 1h, 9h, 13h e 17h. Os avisos chegam mesmo com a app fechada. Só recebes avisos de apostas (simulação) e resultados — nada de publicidade.</div>`, true);

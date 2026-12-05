@@ -39,7 +39,16 @@ jobs:
           # se já há uma corrida do robô a decorrer ou à espera, não lanço outra
           ativas=$(tenta gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pro.yml/runs?per_page=5" -q '[.workflow_runs[] | select(.status != "completed")] | length') || ativas=0
           if [ "$ativas" != "0" ]; then echo "O robô já está a correr."; modo=""; fi
-          if [ -n "$modo" ]; then echo "Ronda das $devida em atraso: lanço «$modo»."; tenta gh workflow run pro.yml --repo "$GITHUB_REPOSITORY" --ref main -f modo="$modo";
+          # sem ronda marcada, mas há trabalho que não gasta pedidos? → «conferir» (no máximo 1 por hora)
+          if [ -z "$modo" ] && [ "$ativas" = "0" ] && [ $((agora - $(feita conferir))) -gt 3300 ]; then
+            # apostas do Pro já acabadas (2,5 h depois do início) e ainda sem resultado
+            porconferir=$(jq --argjson now "$agora" '[.apostas[]? | select((.res // "") == "" and ((.t | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601) + 9000) < $now)] | length' pro.json 2>/dev/null || echo 0)
+            # mensagens novas na caixa das notificações (telemóvel ligado agora ou pedido de teste)
+            caixa=$(curl -fsS "https://ntfy.sh/mister-pro-jmcm-inscricoes-7f3k9q/json?poll=1&since=35m" 2>/dev/null | grep -c '"event":"message"' || true)
+            if [ "${porconferir:-0}" != "0" ]; then modo=conferir; echo "Há $porconferir aposta(s) acabada(s) por conferir."; fi
+            if [ "${caixa:-0}" != "0" ]; then modo=conferir; echo "Há $caixa mensagem(ns) nova(s) na caixa das notificações."; fi
+          fi
+          if [ -n "$modo" ]; then echo "Lanço «$modo» ${devida:+(ronda das $devida)}."; tenta gh workflow run pro.yml --repo "$GITHUB_REPOSITORY" --ref main -f modo="$modo";
           else echo "Nada em atraso."; fi
       - name: Marcar a volta seguinte
         env: { GH_TOKEN: '${{ github.token }}' }

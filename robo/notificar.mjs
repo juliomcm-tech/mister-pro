@@ -47,19 +47,21 @@ export async function notificar(DIR, ev, selTxt, nota, deps = {}) {
   webpush.setVapidDetails('mailto:juliomcm@hotmail.com', VAPID_PUBLIC, priv);
   const file = `${DIR}/subs.enc`; let subs = lerCifrado(file, priv), mudou = false;
   // inscrições novas (e pedidos para desligar) deixados pela app na caixa do ntfy (guarda 12 h; o robô passa de 4 em 4 a 8 em 8 h)
-  const novas = [];
+  const novas = [], testes = [];
   try {
     const r = await (deps.fetch || fetch)(`https://ntfy.sh/${CAIXA}/json?poll=1&since=all`);
     const t = r.ok ? await r.text() : '';
     t.split('\n').filter(Boolean).forEach(l => { try { const m = JSON.parse(l); if (m.event !== 'message') return; const x = JSON.parse(m.message);
+      if (x.teste) testes.push(x.teste);
       if (x.off) { const n0 = subs.length; subs = subs.filter(s => s.endpoint !== x.off); if (subs.length !== n0) mudou = true; return; }
       if (x.sub && x.sub.endpoint && x.sub.keys && !subs.some(s => s.endpoint === x.sub.endpoint)) { subs.push(x.sub); novas.push(x.sub); mudou = true; } } catch (e) {} });
   } catch (e) { nota('notificações: caixa do ntfy sem resposta'); }
   const envia = async (s, msg) => {
-    try { await webpush.sendNotification(s, JSON.stringify(msg), { TTL: 12 * 3600 }); return true; }
+    try { await webpush.sendNotification(s, JSON.stringify(msg), { TTL: 12 * 3600, urgency: 'high' }); return true; }
     catch (e) { if (e.statusCode === 404 || e.statusCode === 410) { subs = subs.filter(x => x.endpoint !== s.endpoint); mudou = true; } return false; }
   };
   for (const s of novas) await envia(s, { title: '🔔 Notificações do Mister Pro ligadas', body: 'Vais receber um aviso quando o Pro apostar e quando houver resultados.', url: './#inicio', tag: 'pro-ok' });
+  for (const ep of [...new Set(testes)]) { const s = subs.find(x => x.endpoint === ep); if (s) await envia(s, { title: '🔔 Teste do robô do Mister Pro', body: 'Chegou! As notificações deste telemóvel estão a funcionar ✅', url: './#inicio', tag: 'pro-teste-robo' }); }
   const M = mensagens(ev, selTxt); let ok = 0;
   for (const msg of M) for (const s of [...subs]) if (await envia(s, msg)) ok++;
   if (mudou) gravarCifrado(file, priv, subs);

@@ -22,6 +22,9 @@ test('inscrições da caixa, envio, cifra e desligar', async () => {
   enviados.length = 0; caixa = [{ event: 'message', message: JSON.stringify({ sub }) }];
   await notificar(dir, { novas: [], fechadas: [{ res: 'ganhou', stake: 1, odd: 2 }] }, selTxt, s => notas.push(s), deps);
   assert.deepEqual(enviados.map(e => e[1]), ['✅ Resultados do Mister Pro'], 'só uma inscrição viva, sem boas-vindas repetidas');
+  enviados.length = 0; caixa = [{ event: 'message', message: JSON.stringify({ sub, teste: sub.endpoint }) }];
+  await notificar(dir, { novas: [], fechadas: [] }, selTxt, s => notas.push(s), deps);
+  assert.deepEqual(enviados.map(e => e[1]), ['🔔 Teste do robô do Mister Pro'], 'teste pedido pela app');
   enviados.length = 0; caixa = [{ event: 'message', message: JSON.stringify({ off: sub.endpoint }) }];
   await notificar(dir, { novas: [{ sel: 'X', casa: 'A', fora: 'B', odd: 3, bk: 'betano.pt' }], fechadas: [] }, selTxt, s => notas.push(s), deps);
   assert.equal(enviados.length, 0, 'desligado');
