@@ -12,6 +12,7 @@
 <style>
 @font-face{font-family:"Outfit";src:url("outfit.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{
+  --bet-c:#7a1a2c;
   --ink:#2a0d14; --ink2:#4d2a31; --mut:#7d6268; --mut2:#a8949a;
   --glass:rgba(255,255,255,.64); --glass2:rgba(255,255,255,.84); --gline:rgba(255,255,255,.92); --gshade:rgba(58,10,22,.18);
   --wine:#7a1a2c; --wine2:#a3304a; --deep:#3a0a16; --gold:#c9993a; --gold2:#f0d48e; --gold3:#8a6420;
@@ -173,7 +174,7 @@ p{margin:.5em 0}
 <div id="toast"></div>
 <script>
 'use strict';
-const APP_VER = '1.5.1';
+const APP_VER = '1.5.2';
 const DATA_URL = () => `https://raw.githubusercontent.com/juliomcm-tech/mister-pro/dados/pro.json?t=${Date.now()}`;
 const MI_URL = () => `https://raw.githubusercontent.com/juliomcm-tech/mister-mi/data/mercado.json?t=${Date.now()}`;
 const $ = s => document.querySelector(s);
@@ -273,6 +274,52 @@ function simLogo(name, sport) {
   }
   return (SIM_C[ck] = p ? SIM.base + p + '&w=80&h=80' : null);
 }
+
+/* ---------- 🎟️ Betano ↗ (igual em todos os Misters) ----------
+   Abre o jogo na Betano (endereço que o robô do Mister Pro guarda junto com as odds; só futebol das ligas dele)
+   ou, se não houver, a página da Betano; e copia o nome do jogo para colar na pesquisa da app.
+   Nunca aposta sozinho: quem confirma a aposta é sempre o Júlio. */
+const BET_PRO = 'https://raw.githubusercontent.com/juliomcm-tech/mister-pro/dados/pro.json';
+let BET_L = null;
+function betLoad(force) {
+  try { BET_L = JSON.parse(localStorage.getItem('betano_links_v1')); } catch (e) {}
+  if (!force && BET_L && Date.now() - BET_L.at < 2 * 3600e3) return;
+  if (typeof fetch !== 'function') return;
+  fetch(BET_PRO + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j) return;
+    BET_L = { at: Date.now(), j: (j.jogos || []).filter(x => x.bl).map(x => [x.casa, x.fora, x.t, x.bl]) };
+    try { localStorage.setItem('betano_links_v1', JSON.stringify(BET_L)); } catch (e) {}
+  }).catch(() => {});
+}
+const betTok = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/)
+  .filter(w => w.length >= 3 && !/^(fc|cf|sc|ac|cd|sad|club|clube|the|afc|ssc|calcio|futebol|football)$/.test(w));
+const betIgual = (a, b) => { const A = betTok(a), B = betTok(b); return A.some(w => B.some(x => x === w || (w.length >= 5 && x.length >= 5 && (x.startsWith(w) || w.startsWith(x))))); };
+function betUrl(casa, fora, t) {
+  const T = t ? new Date(t).getTime() : NaN;
+  const j = ((BET_L && BET_L.j) || []).find(x => (isNaN(T) || Math.abs(Date.parse(x[2]) - T) < 4 * 3600e3) && betIgual(x[0], casa) && betIgual(x[1], fora));
+  return j && /^https:\/\/www\.betano\.pt\//.test(j[3]) ? j[3] : null;
+}
+async function betCopy(txt) {
+  try { await navigator.clipboard.writeText(txt); return true; } catch (e) {}
+  try { const a = document.createElement('textarea'); a.value = txt; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); return true; } catch (e) { return false; }
+}
+function betAviso(m) { try { if (typeof toast === 'function') return toast(m); } catch (e) {} try { if (typeof showToast === 'function') return showToast(m); } catch (e) {} }
+async function betAbrir(casa, fora, t) {
+  const url = betUrl(casa, fora, t), q = [casa, fora].filter(Boolean).join(' ');
+  await betCopy(q);
+  betAviso(url ? `A abrir o jogo na Betano · «${q}» copiado` : `Copiei «${q}»: cola na pesquisa da Betano`);
+  window.open(url || 'https://www.betano.pt/', '_blank', 'noopener');
+}
+const betAttr = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* botão; t = hora do jogo (some depois do apito). «jogo» pode ser «Casa – Fora» num só texto */
+function betBtn(casa, fora, t, extra) {
+  if (t && new Date(t).getTime() < Date.now()) return '';
+  if (fora == null && /\s[–-]\s/.test(String(casa))) { const p = String(casa).split(/\s+[–-]\s+/); casa = p[0]; fora = p[1]; }
+  return `<button type="button" class="bet-btn" ${extra || ''} onclick="event.stopPropagation();betAbrir(${betAttr(JSON.stringify(casa || ''))},${betAttr(JSON.stringify(fora || ''))},${betAttr(JSON.stringify(t || ''))})">🎟️ <span><i>B</i>etano</span> ↗</button>`;
+}
+const BET_CSS = '.bet-btn{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;border-radius:999px;padding:6px 12px;min-height:34px;font:700 .82rem/1 inherit;font-family:inherit;cursor:pointer;background:#fff;color:var(--bet-c,#222);border:2px solid var(--bet-c,#222);box-shadow:0 2px 6px rgba(0,0,0,.18);white-space:nowrap}'
+  + '.bet-btn i{color:#ff7a00;font-style:italic;font-weight:900}.bet-btn:active{transform:scale(.97)}';
+(function () { try { if (!document.getElementById('betCss')) { const s = document.createElement('style'); s.id = 'betCss'; s.textContent = BET_CSS; document.head.appendChild(s); } } catch (e) {} betLoad(); })();
 
 /* =================== dados =================== */
 let D = LS.get('data', null), MI = LS.get('mi', null), VIEW = 'inicio', JDAY = null, NEWVER = null, CHECKED = 0;
@@ -486,7 +533,7 @@ function boletins(A) {
     const first = Math.min(...L.map(a => Date.parse(a.t))), fz = first <= Date.now(), dec = L.filter(a => a.res === 'ganhou' || a.res === 'perdeu');
     const ap = L.reduce((s, a) => s + a.stake, 0), ret = L.reduce((s, a) => s + (a.res === 'ganhou' ? a.stake * a.odd : a.res === 'anulada' ? a.stake : 0), 0);
     return `<div class="pn">${pnH(`${ic('list')}Boletim ${dayKey(Date.now()) === d ? 'de hoje' : new Date(d + 'T12:00').toLocaleDateString('pt-PT', { weekday: 'short', day: 'numeric', month: 'numeric' })}`, fz ? '🔒 congelado' : 'aberto até ao 1.º jogo')}
-      ${L.map(a => `<div class="why"><span>${esc(selTxt(a.sel, a))}<br><span class="small muted">${esc(a.casa)} – ${esc(a.fora)} · ${hh(a.t)}</span></span><b>${odd(a.odd)} <span class="small muted">${a.bk === 'bwin' ? 'Bwin' : 'Betano'}</span> ${stTag(a)}</b></div>`).join('')}
+      ${L.map(a => `<div class="why"><span>${esc(selTxt(a.sel, a))}<br><span class="small muted">${esc(a.casa)} – ${esc(a.fora)} · ${hh(a.t)}</span>${a.bk !== 'bwin' ? `<br><span style="display:inline-block;margin-top:5px">${betBtn(a.casa, a.fora, a.t)}</span>` : ''}</span><b>${odd(a.odd)} <span class="small muted">${a.bk === 'bwin' ? 'Bwin' : 'Betano'}</span> ${stTag(a)}</b></div>`).join('')}
       <div class="why"><span>Apostado · retorno${dec.length < L.length ? ' (até agora)' : ''}</span><b>${eur(ap)} · ${eur(ret)}</b></div>
       <button class="btn fill full" style="margin-top:10px" onclick="partilhar('${d}')">${ic('share')} Partilhar o boletim</button></div>`;
   }).join('');
