@@ -201,7 +201,7 @@ function publicar(NT) {
   const L = id => (LIGAS[id] || {}).n || '';
   const jogos = Object.values(E.jogos).filter(j => Date.parse(j.t) > agora - 3 * 3600e3 && Date.parse(j.t) < agora + 4 * 864e5)
     .sort((a, b) => Date.parse(a.t) - Date.parse(b.t))
-    .map(j => ({ id: j.id, t: j.t, liga: L(j.liga), casa: j.casa, fora: j.fora, lc: j.lc || null, lf: j.lf || null, J: j.J, pin: j.pin, bet: j.bet || null, mbet: j.mbet, mpin: j.mpin, val: j.val || null, bk: j.bk || null, betEm: j.betEm || null, visto: j.visto, res: j.res || null }));
+    .map(j => ({ id: j.id, t: j.t, liga: L(j.liga), casa: j.casa, fora: j.fora, lc: j.lc || null, lf: j.lf || null, J: j.J, pin: j.pin, bet: j.bet || null, mbet: j.mbet, mpin: j.mpin, val: j.val || null, bk: j.bk || null, betEm: j.betEm || null, visto: j.visto, res: j.res || null, bl: j.bl || null }));
   const tot = Object.values(E.dias).reduce((s, x) => ({ jogos: s.jogos + x.jogos, m: s.m + x.margem * x.jogos, sel: s.sel + x.sel, a0: s.a0 + x.acima0, a2: s.a2 + x.acima2 }), { jogos: 0, m: 0, sel: 0, a0: 0, a2: 0 });
   const casasTot = {};
   Object.values(E.dias).forEach(x => Object.entries(x.casas || {}).forEach(([slug, c]) => { const t = casasTot[slug] = casasTot[slug] || { jogos: 0, m: 0, sel: 0, acima0: 0, acima2: 0, comuns: 0, melhor: 0, pior: 0 }; t.jogos += c.jogos; t.m += (c.margem || 0) * c.jogos; ['sel', 'acima0', 'acima2', 'comuns', 'melhor', 'pior'].forEach(k => { t[k] += c[k] || 0; }); }));
