@@ -74,6 +74,9 @@ async function recolher() {
     const j = old || { id, t, liga: fx.tournamentId, casa: nm.c, fora: nm.f, abre: A.J, abreEm: new Date().toISOString() };
     j.t = t; j.J = A.J; j.pin = A.pin; j.mpin = A.mpin; j.visto = new Date().toISOString();
     if (MODO === 'manha') { j.bet = A.bet; j.mbet = A.mbet; j.val = A.val; j.bk = A.bk; j.betEm = new Date().toISOString(); }
+    // endereço do jogo na Betano (vem junto com as odds, não gasta pedidos): a Ada e o Boss usam-no no botão «Betano»
+    const bl = betFx && betFx.bookmakerOdds && betFx.bookmakerOdds['betano.pt'] && betFx.bookmakerOdds['betano.pt'].fixturePath;
+    if (typeof bl === 'string' && /^https:\/\/www\.betano\.pt\//.test(bl)) j.bl = bl;
     else { if (j.bet) j.val = valores(j.bet, j.J); Object.values(j.bk || {}).forEach(b => { b.v = valores(b.o, j.J); }); }   // odds da manhã contra o preço novo
     if (!old) novos++;
     E.jogos[id] = j;
